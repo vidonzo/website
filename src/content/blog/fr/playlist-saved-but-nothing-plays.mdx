@@ -1,0 +1,148 @@
+---
+title: "La playlist est enregistrée mais rien ne se lit : le diagnostic dans l'ordre"
+description: "Une liste de chaînes vide et une chaîne qui refuse de démarrer sont deux pannes différentes aux causes différentes. Voici comment les distinguer avant de toucher aux réglages."
+urlSlug: playlist-enregistree-mais-rien-ne-se-lit
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["depannage", "playlists"]
+keywords: ["playlist iptv ne charge pas", "chaînes iptv n'apparaissent pas", "erreur connexion xtream", "lien m3u ne fonctionne pas"]
+heroImageAlt: "Une playlist qui arrive comme une liasse de pages, une feuille du milieu dessinée vierge tandis que les autres portent des lignes."
+---
+
+La version agaçante de ce problème est celle qui n'affiche aucun message
+d'erreur. La source s'enregistre. L'application a l'air satisfaite. Et puis soit
+la liste est vide, soit la liste est impeccable et aucune chaîne que vous touchez
+ne fait quoi que ce soit.
+
+Ce ne sont pas les mêmes pannes, et la façon la plus rapide de gâcher une soirée
+est de les traiter comme une seule. Ajouter une playlist passe par quatre étapes
+distinctes, et chacune casse d'une manière reconnaissable :
+
+1. **La récupération** — l'application demande la playlist à un serveur.
+2. **L'analyse** — l'application lit ce qui est revenu.
+3. **La demande de flux** — l'application demande la vidéo d'une chaîne.
+4. **Le décodage** — l'appareil transforme cette vidéo en image.
+
+Déterminez d'abord à quelle étape vous êtes bloqué. Tout ce qui suit n'a de sens
+qu'après.
+
+## Étape 1 : la récupération — rien n'arrive
+
+Le signe distinctif est un échec à l'instant même où vous enregistrez la source :
+erreur de connexion, délai dépassé, ou un refus qui arrive avant que vous ayez
+cligné des yeux.
+
+**Le lien a expiré ou a été changé.** Les fournisseurs modifient les noms de
+serveur et réémettent les liens, parfois selon un calendrier et parfois sans
+prévenir. Qu'une URL ait marché le mois dernier et échoue aujourd'hui, sans que
+rien n'ait changé de votre côté, est la norme, pas l'exception.
+
+**L'hôte comporte une différence minime.** Sous Xtream, le champ hôte veut
+exactement ce que votre fournisseur vous a donné — schéma et port compris, rien
+de plus. Les deux erreurs courantes : une adresse copiée depuis le navigateur qui
+a ramassé un chemin en route, et la barre oblique finale ajoutée ou supprimée.
+`http://` et `https://` ne sont pas non plus interchangeables : un serveur à
+l'écoute sur l'un ne répondra tout simplement pas sur l'autre.
+
+**Le nom ne se résout pas, ou l'hôte est inaccessible depuis ce réseau.** Essayez
+la même source sur une autre connexion — les données mobiles au lieu du Wi-Fi
+domestique est le test le plus rapide. Si ça marche sur l'une et pas sur l'autre,
+votre playlist n'a rien d'anormal, et un proxy est précisément l'outil qui existe
+pour cela.
+
+## Étape 2 : l'analyse — quelque chose est arrivé, mais pas une playlist
+
+Ici, le signe est le silencieux : la source s'enregistre apparemment sans
+problème et la liste des chaînes est vide, ou presque.
+
+C'est en général un serveur qui répond par une *page d'erreur* au lieu d'une
+playlist. Un abonnement expiré, une limite dépassée ou un nom d'utilisateur mal
+saisi produisent souvent une réponse HTTP parfaitement valide contenant le HTML
+qui le dit. L'application a récupéré quelque chose, donc la récupération a
+réussi ; il n'y avait pas de chaînes dedans, donc la liste est vide. Cette
+combinaison — enregistrement réussi, zéro chaîne — pointe ici presque à chaque
+fois.
+
+L'autre symptôme de cette étape est visuel et sans ambiguïté : les chaînes sont
+toutes là, mais les noms se sont effondrés en points d'interrogation et en
+caractères accentués absurdes. C'est une discordance d'encodage de texte, et
+c'est [toute la différence entre M3U et M3U8](/fr/blog/m3u-ou-m3u8/).
+
+## Étape 3 : la demande de flux — liste impeccable, rien ne démarre
+
+C'est la catégorie qui met le plus en difficulté, parce que tout *a l'air*
+correct. Liste complète, catégories remplies, logos chargés. Vous touchez une
+chaîne, un indicateur tourne, puis rien — et surtout : **chaque** chaîne se
+comporte de façon identique.
+
+Cette uniformité est le diagnostic. Quand toutes les chaînes échouent de la même
+manière et à la même vitesse, le problème est dans votre accès, pas dans un flux.
+
+**Quelqu'un d'autre regarde.** Les abonnements imposent une limite de connexions
+simultanées, souvent une ou deux. Si un autre appareil de la maison — ou un que
+vous avez oublié allumé dans une autre pièce — occupe la connexion, votre chaîne
+est refusée. C'est de loin la cause la plus fréquente du « la liste est là et
+rien ne se lit », et elle est invisible parce que rien ne vous le signale.
+
+**L'abonnement a expiré.** Certains serveurs continuent de servir la liste des
+chaînes après la fin du compte et ne refusent que les flux. La liste que vous
+regardez peut être un souvenir.
+
+**Le compte est rattaché à un endroit où vous n'êtes pas.** Certains fournisseurs
+lient l'accès à une adresse ou à une région : un flux qui se lit chez vous est
+refusé sur une autre connexion, tandis que la liste se charge normalement.
+
+**Tout fonctionne mais le serveur est chargé.** Cela se reconnaît au moment : ça
+se concentre le soir, ça frappe d'abord les chaînes populaires, et cela ressemble
+davantage à [des coupures qu'à un refus](/fr/blog/regler-le-buffering-iptv/).
+
+## Étape 4 : le décodage — la plupart se lisent, quelques-unes non
+
+Si la liste se lit et que seules certaines chaînes résistent, vous avez quitté le
+territoire de cet article. Une panne qui touche *certaines* chaînes et pas
+d'autres n'est presque jamais l'accès et presque jamais le réseau : elle relève
+de [ce que votre appareil sait décoder](/fr/blog/pourquoi-certaines-chaines-ne-se-lisent-pas/).
+
+## Le tableau des symptômes
+
+| Ce que vous voyez | L'étape qui a échoué |
+|---|---|
+| Erreur dès l'enregistrement de la source | Récupération |
+| La source s'enregistre, la liste est vide | Analyse — le plus souvent une page d'erreur |
+| Les noms de chaînes sont illisibles | Analyse — encodage du texte |
+| Liste complète, chaque chaîne échoue aussitôt | Demande de flux — souvent la limite de connexions |
+| Liste complète, tout bloque le soir | Demande de flux — charge du serveur |
+| La plupart se lisent, quelques-unes refusent | Décodage |
+
+## Quoi changer, et dans quel ordre
+
+Changez une chose à la fois et retestez après chacune. À peu près par ordre de
+fréquence où c'est la réponse :
+
+1. **Arrêtez la lecture partout ailleurs**, puis réessayez. Libérez la connexion
+   avant de toucher à quoi que ce soit d'autre.
+2. **Ressaisissez la source à la main** plutôt que de la coller, en surveillant la
+   barre finale et le schéma.
+3. **Essayez sur un autre réseau.** Cela sépare en une étape vous-et-votre-opérateur
+   de votre fournisseur.
+4. **Demandez à votre fournisseur si le lien a changé.** Ce n'est pas une défaite :
+   la rotation des liens est banale, et aucune quantité d'investigation locale ne
+   la corrige.
+
+## Ce que le lecteur contrôle et ce qu'il ne contrôle pas
+
+Un lecteur ne peut pas fabriquer un accès qu'on lui a refusé, et il ne devrait pas
+faire semblant : le comportement honnête est un échec net, pas un indicateur qui
+tourne sans jamais aboutir.
+
+Ce qu'il peut faire, c'est rendre le diagnostic possible. Garder plusieurs sources
+côte à côte permet de tester l'une contre l'autre au lieu de deviner. Un cache
+réglable permet d'échanger de la latence contre de la stabilité sur une ligne
+seulement faible, pas cassée. La prise en charge d'un proxy contourne un réseau
+qui bloque l'hôte, pas un fournisseur qui vous refuse. Et la reprise automatique
+fait qu'une connexion coupée trois secondes retrouve le flux au lieu de vous
+renvoyer dans une liste.
+
+Rien de tout cela ne répare un abonnement expiré. C'est la différence entre savoir
+laquelle des quatre étapes a échoué et changer des réglages au hasard jusqu'à ce
+qu'il se passe quelque chose.

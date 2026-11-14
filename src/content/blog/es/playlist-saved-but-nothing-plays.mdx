@@ -1,0 +1,144 @@
+---
+title: "La lista se guardó, pero no se reproduce nada: diagnóstico por orden"
+description: "Una lista de canales vacía y un canal que no arranca son fallos distintos con causas distintas. Así los distingues antes de cambiar nada."
+urlSlug: la-lista-se-guarda-pero-no-reproduce
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["solución de problemas", "listas"]
+keywords: ["lista iptv no carga", "no aparecen los canales iptv", "error de acceso xtream", "enlace m3u no funciona"]
+heroImageAlt: "Una lista de reproducción que llega como un fajo de páginas, con una hoja del centro dibujada en blanco mientras las demás llevan filas."
+---
+
+La versión frustrante de este problema es la que no da ningún mensaje de error.
+La fuente se guarda. La app parece satisfecha. Y entonces, o la lista está vacía,
+o la lista es perfecta y ningún canal que toques hace nada.
+
+No son el mismo fallo, y la forma más rápida de perder una noche es tratarlos
+como uno solo. Añadir una lista implica cuatro pasos distintos, y cada uno falla
+de una manera reconocible:
+
+1. **La descarga de la lista** — la app pide la lista a un servidor.
+2. **El análisis** — la app lee lo que ha llegado.
+3. **La petición de emisión** — la app pide el vídeo de un canal.
+4. **La descodificación** — el dispositivo convierte ese vídeo en imagen.
+
+Averigua primero en qué paso estás atascado. Todo lo que sigue solo tiene sentido
+después de eso.
+
+## Paso 1: la petición de la lista — no llega nada
+
+La señal es un fallo inmediato al guardar la fuente: un error de conexión, un
+tiempo de espera agotado o un rechazo que aparece antes de que puedas
+parpadear.
+
+**El enlace caducó o rotó.** Los proveedores cambian nombres de servidor y
+reemiten enlaces, a veces con calendario y a veces sin avisar. Que una URL
+funcionara el mes pasado y falle hoy, sin que hayas cambiado nada por tu parte,
+es lo normal, no lo raro.
+
+**El servidor está escrito con una diferencia mínima.** En Xtream, el campo de
+servidor quiere exactamente lo que te dio tu proveedor: esquema y puerto
+incluidos, nada más. Los dos errores habituales son pegar una dirección copiada
+del navegador después de que haya recogido una ruta por el camino, y añadir o
+quitar la barra final. `http://` y `https://` tampoco son intercambiables: un
+servidor que escucha en uno sencillamente no responderá en el otro.
+
+**El nombre no resuelve, o el servidor no es accesible desde esta red.** Prueba
+la misma fuente en otra conexión: datos móviles en lugar del wifi de casa es la
+prueba más rápida. Si funciona en una y en la otra no, tu lista no tiene nada
+malo, y un proxy es exactamente la herramienta que existe para esto.
+
+## Paso 2: el análisis — llega algo, pero no es una lista
+
+Aquí la señal es la silenciosa: la fuente se guarda aparentemente bien y la lista
+de canales está vacía, o casi.
+
+Normalmente esto es un servidor respondiendo con una *página de error* en lugar de
+una lista. Una suscripción caducada, un límite superado o un usuario mal escrito
+suelen producir una respuesta HTTP perfectamente válida que contiene un HTML que
+lo dice. La app descargó algo, así que la petición tuvo éxito; dentro no había
+canales, así que la lista está vacía. Esa combinación — guardado correcto, cero
+canales — apunta aquí casi siempre.
+
+El otro síntoma de esta fase es visual e inconfundible: los canales están todos,
+pero los nombres se han convertido en interrogantes y basura acentuada. Eso es un
+desajuste de codificación de texto, y es
+[toda la diferencia entre M3U y M3U8](/es/blog/diferencia-m3u-y-m3u8/).
+
+## Paso 3: la petición de emisión — la lista es perfecta, no arranca nada
+
+Esta es la categoría que más cuesta, porque todo *parece* correcto. La lista está
+completa, las categorías llenas, los logotipos cargados. Pulsas un canal, sale un
+indicador girando, y luego nada — y lo decisivo: **todos** los canales se
+comportan igual.
+
+Esa uniformidad es el diagnóstico. Cuando todos los canales fallan de la misma
+manera y a la misma velocidad, el problema está en tu cuenta, no en ninguna
+emisión.
+
+**Hay otra persona viendo.** Las suscripciones traen un límite de conexiones
+simultáneas, a menudo una o dos. Si otro dispositivo de la casa — o uno que
+olvidaste dejar puesto en otra habitación — mantiene la conexión, tu canal se
+rechaza. Es con diferencia la causa más común de «la lista está y no se reproduce
+nada», y es invisible porque nada te lo dice.
+
+**La suscripción venció.** Algunos servidores siguen sirviendo la lista de canales
+después de que la cuenta caduque y rechazan solo las emisiones. La lista que
+estás mirando puede ser un recuerdo.
+
+**La cuenta está atada a un sitio donde no estás.** Algunos proveedores vinculan
+el acceso a una dirección o región, así que una emisión que va en casa se rechaza
+en otra conexión mientras la lista carga con normalidad.
+
+**Todo está en pie pero el servidor está saturado.** Se distingue por el horario:
+se concentra por la tarde, afecta antes a los canales populares y parece más
+[un corte que un rechazo](/es/blog/solucionar-cortes-iptv/).
+
+## Paso 4: la descodificación — casi todo va, unos pocos no
+
+Si la lista se reproduce y hay canales concretos que no, has salido del territorio
+de este artículo. Un fallo que golpea a *algunos* canales y no a otros casi nunca
+es la cuenta y casi nunca es la red: es
+[lo que tu dispositivo puede descodificar](/es/blog/por-que-algunos-canales-no-se-reproducen/).
+
+## La tabla de síntomas
+
+| Lo que ves | El paso que falló |
+|---|---|
+| Error nada más guardar la fuente | Petición de la lista |
+| La fuente se guarda, la lista está vacía | Análisis — normalmente una página de error |
+| Los nombres de canal salen ilegibles | Análisis — codificación de texto |
+| Lista completa, todos los canales fallan al instante | Petición de emisión — normalmente el límite de conexiones |
+| Lista completa, por la tarde se atasca todo | Petición de emisión — carga del servidor |
+| Casi todos van, unos pocos se niegan | Descodificación |
+
+## Qué cambiar, y en qué orden
+
+Cambia una cosa cada vez y vuelve a probar después de cada una. Más o menos por
+la frecuencia con que resulta ser la respuesta:
+
+1. **Detén la reproducción en todos los demás sitios** y vuelve a intentarlo.
+   Libera la conexión antes de tocar nada más.
+2. **Vuelve a introducir la fuente a mano** en vez de pegarla, vigilando la barra
+   final y el esquema.
+3. **Prueba en otra red.** Esto separa a-ti-y-tu-operadora de tu-proveedor en un
+   solo paso.
+4. **Pregunta a tu proveedor si el enlace ha cambiado.** No es una derrota: la
+   rotación de enlaces es rutina, y ninguna cantidad de diagnóstico local la
+   arregla.
+
+## Qué controla el reproductor y qué no
+
+Un reproductor no puede inventarse un acceso que le han denegado, y no debería
+fingir lo contrario: el comportamiento honesto es un fallo claro, no un indicador
+girando que nunca se resuelve.
+
+Lo que sí puede hacer es hacer posible el diagnóstico. Mantener varias fuentes
+una al lado de otra permite contrastar una con otra en vez de adivinar. Una caché
+ajustable permite cambiar latencia por estabilidad en una línea que solo es débil,
+no rota. El soporte de proxy te saca de una red que bloquea el servidor, no de un
+proveedor que te rechaza. Y la recuperación automática hace que una conexión que
+cae tres segundos vuelva a la emisión en lugar de devolverte a una lista.
+
+Nada de eso arregla una suscripción caducada. Es la diferencia entre saber cuál
+de los cuatro pasos falló y cambiar ajustes al azar hasta que pase algo.

@@ -1,0 +1,133 @@
+---
+title: "Quanti dati consuma davvero un'ora di TV in diretta"
+description: "Il bitrate è l'unico numero che conta, e il calcolo sta in una riga. Quanto costa un'ora a ogni qualità, e perché la diretta non può risparmiare."
+urlSlug: quanti-dati-consuma-la-tv-in-diretta
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["riproduzione", "tecnica"]
+keywords: ["consumo dati iptv", "quanti giga consuma lo streaming all'ora", "iptv dati mobili", "quanto consuma vedere la tv online"]
+heroImageAlt: "Un contatore dati disegnato come una barra che si riempie accanto a un flusso in riproduzione; la barra sale con costanza mentre scorre l'immagine."
+---
+
+La risoluzione è il numero che tutti citano ed è quello sbagliato su cui
+ragionare. Un flusso in 1080p può essere da 4 Mbps o da 9 Mbps a seconda di come
+è stato codificato, e i due ti costano quantità di dati molto diverse per
+un'immagine identica a vedersi.
+
+Il numero che determina la tua bolletta è il **bitrate**: quanti bit al secondo
+trasporta il flusso. Tutto il resto discende da lì.
+
+## Il calcolo, in una riga
+
+Moltiplica il bitrate in Mbps per **450** e ottieni i megabyte all'ora.
+
+È tutto il calcolo. Un flusso da 6 Mbps fa 2.700 MB — circa 2,7 GB — per ogni ora
+in cui va. (Con il gigabyte decimale con cui conta il tuo operatore, non con
+quello binario che mostra il gestore file.)
+
+| Flusso tipico | Bitrate | All'ora | Due ore |
+|---|---|---|---|
+| SD, intorno ai 480p | ~1,5 Mbps | ~0,7 GB | ~1,4 GB |
+| 720p | ~3 Mbps | ~1,4 GB | ~2,7 GB |
+| 1080p, ordinario | ~6 Mbps | ~2,7 GB | ~5,4 GB |
+| 1080p, bitrate alto | ~8 Mbps | ~3,6 GB | ~7,2 GB |
+| 4K | ~20 Mbps | ~9 GB | ~18 GB |
+
+I canali in diretta variano più di quanto suggerisca questa tabella, soprattutto
+verso l'alto nello sport, dove il movimento rapido costringe l'encoder a spendere
+più bit. Prendi i numeri come l'ordine di grandezza giusto, non come un
+preventivo.
+
+Tre ore di 1080p al giorno fanno circa 8 GB, cioè grosso modo **240 GB al mese** —
+ed è il motivo per cui questa domanda smette di essere astratta nel momento in cui
+la connessione ha un tetto.
+
+## Perché un flusso in diretta non può risparmiare
+
+Un servizio on demand distribuisce più codifiche dello stesso film e scende a una
+più piccola quando la tua linea arranca. È il motivo per cui le app di streaming
+sopravvivono a un Wi-Fi scadente diventando sfocate invece di fermarsi.
+
+Un canale in diretta di solito non ha quella scala. C'è una codifica, prodotta una
+volta, inviata a tutti. Non c'è niente di più piccolo su cui ripiegare, quindi
+quando la linea non regge il bitrate il flusso non si ammorbidisce: 
+[si ferma](/it/blog/risolvere-buffering-iptv/). È la differenza più pesante tra
+[un lettore e un servizio di streaming](/it/blog/lettore-iptv-o-app-di-streaming/)
+per chiunque abbia una connessione limitata, e non è qualcosa che il lettore possa
+risolvere. Ha soltanto ciò che il flusso offre.
+
+Dove un fornitore offre lo stesso canale in più di una qualità, vale la pena
+cercare quell'opzione. È l'unica leva che cambia il numero in modo sostanziale.
+
+## Dove finisce il resto dei dati
+
+Oltre il 95% è video. Gli altri componenti vale la pena conoscerli solo per
+smettere di sospettarne:
+
+- **La guida programmi** è un file di testo, di solito qualche megabyte
+  compresso, scaricato una o due volte al giorno.
+  [La sua dimensione](/it/blog/come-funziona-la-guida-epg/) è irrilevante accanto
+  a venti minuti di video.
+- **I loghi dei canali e le locandine** arrivano in blocco la prima volta che
+  scorri una lista grande, e poi restano in cache. Si notano una volta e mai più.
+- **Il traffico di pubblicità e analytics**, nei lettori che se lo portano dietro,
+  è piccolo in assoluto e peggiore di quanto la sua dimensione suggerisca, perché
+  compete con il video su una linea che già arranca.
+  [Un lettore che non ha né l'uno né l'altro](/it/blog/senza-pubblicita-ne-tracciamento/)
+  spende ogni byte per l'immagine.
+
+## Il buffer non ti costa dati — lo zapping sì
+
+Una preoccupazione diffusa è che un'impostazione di cache ampia consumi più dati.
+Non è così. Un buffer legge *in anticipo* rispetto a dove stai guardando: gli
+stessi byte arrivano comunque, solo prima. Scambiare latenza per stabilità è
+gratis in termini di dati, e su una linea instabile è l'impostazione più utile che
+ci sia.
+
+L'abitudine costosa è lo zapping, e nessuno la conta. Ogni cambio di canale
+scarica qualche secondo di video prima che compaia il primo fotogramma, e se vai
+oltre quei secondi sono comunque pagati. Trenta cambi di canale su un flusso da
+6 Mbps, con cinque secondi di pre-buffer ciascuno, fanno poco più di 100 MB spesi
+per video che non hai mai visto.
+
+Lo spreco davvero grosso, però, è il flusso che nessuno sta guardando. Un lettore
+lasciato acceso in un'altra stanza costa 2,7 GB all'ora esattamente come se ci
+fossi seduto davanti: più dati di una serata di visione consapevole, spesi per una
+stanza vuota.
+
+## Sui dati mobili
+
+Il calcolo diventa spietato in fretta. Un piano da 20 GB al mese contiene grosso
+modo:
+
+- **7 ore** di 1080p a 6 Mbps
+- **14 ore** di 720p
+- **poco più di 2 ore** di 4K
+
+Fare tethering verso un portatile o un televisore non cambia nulla: sono gli
+stessi byte. E il 4K sul telefono è lo spreco più evidente di tutta la tabella:
+lo schermo di un telefono non risolve quel dettaglio in più alla distanza di un
+braccio, quindi stai pagando quattro volte i dati per un'immagine che i tuoi occhi
+buttano via.
+
+Due cose aiutano davvero. Scegli la variante SD o 720p dove il fornitore la offre.
+E preferisci, quando puoi scegliere,
+[un codec moderno](/it/blog/perche-alcuni-canali-non-partono/): l'HEVC trasporta
+più o meno la stessa immagine a circa metà del bitrate dell'H.264, il che dimezza
+ogni riga qui sopra.
+
+## Banda e dati non sono la stessa cosa
+
+Un'ultima distinzione, perché confonderle causa parecchia preoccupazione inutile.
+La **banda** è quanto è veloce la tua linea: se quei 6 Mbps riescono ad arrivare,
+con costanza e senza interruzioni. I **dati** sono il totale che si accumula nel
+corso del mese.
+
+Una linea in fibra ha abbondanza della prima e di solito nessun limite sui
+secondi. Una connessione mobile ha spesso velocità a sufficienza e un tetto duro
+sul totale. E un [collegamento Wi-Fi debole](/it/blog/iptv-si-blocca-su-wifi/) può
+fallire sulla prima senza consumare più dati di uno perfetto: il fatto che il
+flusso si blocchi non significa che abbia smesso di costarti.
+
+Sapere quale delle due scarseggia ti dice a quale rimedio allungare la mano: un
+percorso radio migliore, oppure un numero più piccolo nella tabella.

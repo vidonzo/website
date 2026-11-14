@@ -1,0 +1,139 @@
+---
+title: "Afspeellijst opgeslagen, maar er speelt niets: diagnose op volgorde"
+description: "Een lege zenderlijst en een zender die niet start zijn verschillende storingen met verschillende oorzaken. Zo onderscheid je ze voordat je iets aanpast."
+urlSlug: afspeellijst-opgeslagen-maar-niets-speelt
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["problemen-oplossen", "afspeellijsten"]
+keywords: ["iptv afspeellijst laadt niet", "zenders verschijnen niet iptv", "xtream inloggen mislukt", "m3u link werkt niet"]
+heroImageAlt: "Een afspeellijst die als een stapel pagina's binnenkomt, met één blad in het midden leeg getekend terwijl de rest regels draagt."
+---
+
+De vervelende variant van dit probleem is de variant zonder enige foutmelding. De bron
+wordt opgeslagen. De app oogt tevreden. En dan is óf de lijst leeg, óf de lijst is
+onberispelijk en doet geen enkele zender die je aanraakt iets.
+
+Dit zijn niet dezelfde storingen, en de snelste manier om een avond te verspillen is ze
+als één behandelen. Een afspeellijst toevoegen doorloopt vier afzonderlijke stappen, en
+elke stap gaat op een herkenbare manier stuk:
+
+1. **Ophalen** — de app vraagt een server om de afspeellijst.
+2. **Uitlezen** — de app leest wat er terugkwam.
+3. **Streamverzoek** — de app vraagt om de video van één zender.
+4. **Decoderen** — het apparaat maakt van die video een beeld.
+
+Bepaal eerst bij welke stap je vastloopt. Alles wat volgt slaat pas daarna ergens op.
+
+## Stap 1: ophalen — er komt niets binnen
+
+Het kenmerk is een fout op het moment dat je de bron opslaat: een verbindingsfout, een
+time-out, of een weigering die er is voordat je met je ogen kunt knipperen.
+
+**De link is verlopen of gewisseld.** Aanbieders wijzigen servernamen en geven links
+opnieuw uit, soms volgens schema en soms zonder waarschuwing. Dat een URL vorige maand
+werkte en vandaag faalt terwijl er aan jouw kant niets veranderde, is de norm en niet de
+uitzondering.
+
+**De host staat er net verkeerd.** Bij Xtream wil het hostveld precies wat je aanbieder je
+gaf — inclusief schema en poort, en verder niets. De twee gangbare fouten: een adres dat
+uit de browser is gekopieerd en onderweg een pad heeft opgepikt, en een toegevoegde of
+verwijderde slash aan het eind. Ook `http://` en `https://` zijn niet uitwisselbaar; een
+server die op de een luistert, antwoordt op de ander simpelweg niet.
+
+**De naam wordt niet omgezet, of de host is vanaf dit netwerk niet bereikbaar.** Probeer
+dezelfde bron op een andere verbinding — mobiele data in plaats van thuiswifi is de snelste
+test. Werkt het op de een en niet op de ander, dan mankeert je afspeellijst niets, en een
+proxy is precies het gereedschap dat daarvoor bestaat.
+
+## Stap 2: uitlezen — er kwam iets binnen, maar geen afspeellijst
+
+Hier is het kenmerk de stille: de bron slaat schijnbaar zonder problemen op en de
+zenderlijst is leeg, of vrijwel leeg.
+
+Meestal is dit een server die met een *foutpagina* antwoordt in plaats van met een
+afspeellijst. Een verlopen abonnement, een overschreden limiet of een vertypte
+gebruikersnaam levert vaak een volkomen geldig HTTP-antwoord op met daarin HTML die dat
+meldt. De app heeft iets opgehaald, dus het ophalen slaagde; er zaten geen zenders in, dus
+de lijst is leeg. Die combinatie — opslaan gelukt, nul zenders — wijst vrijwel altijd
+hierheen.
+
+Het andere symptoom van deze stap is visueel en onmiskenbaar: de zenders zijn er allemaal,
+maar de namen zijn uiteengevallen in vraagtekens en rommeltekens. Dat is een mismatch in
+tekstcodering, en dat is
+[het hele verschil tussen M3U en M3U8](/nl/blog/m3u-of-m3u8-verschil/).
+
+## Stap 3: streamverzoek — de lijst is perfect, er start niets
+
+Dit is de categorie waar mensen het meest mee worstelen, omdat alles er *goed uitziet*.
+Volledige lijst, gevulde categorieën, geladen logo's. Je tikt een zender aan, er komt een
+draaiende indicator, en dan niets — en doorslaggevend: **elke** zender gedraagt zich
+identiek.
+
+Die eenvormigheid is de diagnose. Wanneer alle zenders op dezelfde manier en met dezelfde
+snelheid falen, ligt het probleem bij je toegang en niet bij een stream.
+
+**Iemand anders kijkt.** Abonnementen komen met een limiet op gelijktijdige verbindingen,
+vaak één of twee. Houdt een ander apparaat in huis — of eentje dat je in een andere kamer
+vergat uit te zetten — de verbinding bezet, dan wordt jouw zender geweigerd. Dit is
+veruit de meest voorkomende oorzaak van "de lijst staat er en er speelt niets", en het is
+onzichtbaar omdat niets het je vertelt.
+
+**Het abonnement is afgelopen.** Sommige servers blijven de zenderlijst leveren nadat het
+account is verlopen en weigeren alleen de streams. De lijst waar je naar kijkt kan een
+herinnering zijn.
+
+**Het account hangt vast aan een plek waar jij niet bent.** Sommige aanbieders koppelen
+toegang aan een adres of regio; een stream die thuis speelt wordt op een andere verbinding
+geweigerd, terwijl de lijst gewoon laadt.
+
+**Alles draait, maar de server heeft het druk.** Herkenbaar aan de timing: het hoopt zich
+'s avonds op, treft populaire zenders het eerst, en lijkt meer op
+[haperen dan op weigeren](/nl/blog/iptv-buffering-oplossen/).
+
+## Stap 4: decoderen — het meeste speelt, een paar niet
+
+Speelt de lijst wel en zijn het alleen bepaalde zenders die het niet doen, dan ben je
+buiten het terrein van dit artikel. Een storing die *sommige* zenders raakt en andere niet
+is bijna nooit de toegang en bijna nooit het netwerk — het gaat om
+[wat jouw apparaat kan decoderen](/nl/blog/waarom-sommige-zenders-niet-spelen/).
+
+## De symptomentabel
+
+| Wat je ziet | De gefaalde stap |
+|---|---|
+| Fout meteen bij het opslaan van de bron | Ophalen |
+| Bron slaat op, lijst is leeg | Uitlezen — meestal een foutpagina |
+| Zendernamen zien er verminkt uit | Uitlezen — tekstcodering |
+| Volle lijst, elke zender faalt direct | Streamverzoek — meestal de verbindingslimiet |
+| Volle lijst, 's avonds loopt alles vast | Streamverzoek — serverbelasting |
+| Het meeste speelt, een paar weigeren | Decoderen |
+
+## Wat te wijzigen, en in welke volgorde
+
+Wijzig één ding tegelijk en test na elke stap. Ruwweg op volgorde van hoe vaak het het
+antwoord blijkt:
+
+1. **Stop het afspelen op alle andere plekken** en probeer het opnieuw. Maak de verbinding
+   vrij voordat je iets anders aanraakt.
+2. **Voer de bron met de hand in** in plaats van te plakken, met aandacht voor de slash aan
+   het eind en het schema.
+3. **Test op een ander netwerk.** Dat scheidt in één stap jou-en-je-provider van je
+   aanbieder.
+4. **Vraag je aanbieder of de link is gewijzigd.** Dat is geen nederlaag: links wisselen is
+   routine, en geen hoeveelheid speurwerk aan jouw kant verhelpt dat.
+
+## Wat de speler bepaalt en wat niet
+
+Een speler kan geen toegang verzinnen die hem is geweigerd, en hoort ook niet te doen alsof
+dat kan: eerlijk gedrag is een duidelijke fout, geen draaiende indicator die nooit ergens
+uitkomt.
+
+Wat hij wél kan, is diagnose mogelijk maken. Meerdere bronnen naast elkaar bewaren laat je
+de een tegen de ander toetsen in plaats van gokken. Een instelbare cache laat je latency
+inruilen voor stabiliteit op een lijn die alleen zwak is, niet kapot. Proxy-ondersteuning
+komt langs een netwerk dat de host blokkeert, niet langs een aanbieder die je weigert. En
+automatisch herstel betekent dat een verbinding die drie seconden wegviel de stream weer
+oppakt in plaats van je terug te werpen in een lijst.
+
+Niets daarvan repareert een verlopen abonnement. Het is het verschil tussen weten welke
+van de vier stappen faalde en lukraak instellingen omgooien tot er iets gebeurt.

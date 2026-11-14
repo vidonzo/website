@@ -1,0 +1,124 @@
+---
+title: "Codec chứ không phải kết nối: vì sao kênh này chạy mà kênh kế tiếp thì không"
+description: "Khi phần lớn danh sách chạy tốt mà dăm kênh nhất định không chịu, mạng hiếm khi là thủ phạm. Lỗi thường nằm ở thứ mà thiết bị của bạn giải mã được."
+urlSlug: vi-sao-mot-so-kenh-khong-phat
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["khắc phục sự cố", "kỹ thuật"]
+keywords: ["kênh iptv không phát được", "hevc không phát", "iptv có hình không có tiếng", "codec không hỗ trợ iptv"]
+heroImageAlt: "Một hàng ô kênh với hai ô bị làm mờ, bên dưới là con chip giải mã thiếu mất hai khối."
+---
+
+Có một dạng lỗi khiến người ta chạy ra chỗ router mà chẳng vì lý do gì: chín mươi mấy
+kênh chạy mượt mà, còn bốn hay năm kênh thì không chịu — vẫn đúng bốn năm kênh đó, lần
+nào cũng vậy, vào bất kỳ giờ nào trong ngày, cả trên Wi-Fi lẫn dữ liệu di động.
+
+Chính sự đều đặn ấy là toàn bộ chẩn đoán. Vấn đề mạng là vấn đề *thời điểm*: nó dịch
+chuyển, tối đến thì nặng hơn, và đánh vào bất cứ thứ gì bạn đang xem lúc đó. Còn lỗi cứ
+bám theo đúng những kênh cụ thể và biến mất khi bạn mở chúng trên thiết bị khác thì
+chẳng liên quan gì tới mạng. Nó liên quan tới việc giải mã.
+
+## Phần mở rộng tệp không nói gì về video
+
+Luồng phát đến bên trong một *vùng chứa*: `.ts`, một danh sách phân đoạn `.m3u8`, hoặc
+thứ gì đó [được một giao thức bọc lại](/vi/blog/giao-thuc-streaming-la-gi/). Vùng chứa
+là một cái hộp. Nó cho biết các mảnh được xếp thế nào, và tuyệt nhiên không nói gì về
+thứ nằm bên trong chúng.
+
+Bên trong có ít nhất hai thứ được mã hóa riêng: một luồng hình và một hoặc nhiều luồng
+tiếng, mỗi thứ theo *codec* của riêng nó. Thiết bị của bạn phải hiểu cả hai. Và rất
+thường nó hiểu cái này mà không hiểu cái kia — vì thế các lỗi hiện ra kỳ quặc hơn một cú
+từ chối đơn thuần.
+
+## Các codec hình, theo thứ tự bạn sẽ gặp
+
+**H.264 (AVC)** là mặt sàn phổ quát. Mọi điện thoại, máy tính bảng và hộp tivi mười lăm
+năm trở lại đây đều giải mã nó bằng phần cứng. Một kênh H.264 mà không chạy thì đang gặp
+vấn đề khác.
+
+**HEVC (H.265)** là chỗ rắc rối bắt đầu. Nó cắt một nửa băng thông cho cùng chất lượng
+hình, nên nhà cung cấp dùng cho luồng HD và 4K, và mức hỗ trợ thì thực sự không đồng
+đều. Điện thoại đời mới xử lý bằng phần cứng không chớp mắt. Hộp tivi rẻ tiền thường hỗ
+trợ ở một số độ phân giải và hồ sơ nhất định mà không hỗ trợ ở các mức khác — một khác
+biệt chẳng giao diện nào từng giải thích, và là lý do cùng một chiếc hộp phát được kênh
+HEVC này rồi nghẹn ở kênh kế tiếp.
+
+**MPEG-2** là trường hợp cũ kỹ, vẫn còn trong những luồng bắt nguồn từ hạ tầng phát sóng
+đời trước. Nó xưa và nhẹ nhàng, còn chip di động hiện đại thì lặng lẽ bỏ hỗ trợ phần
+cứng cho nó vì chẳng còn gì khác cần đến.
+
+**AV1** hiệu quả, mới hơn, và hiếm trong truyền hình trực tiếp. Nếu gặp thì là trên một
+thiết bị rất mới — hoặc bạn sẽ chẳng gặp.
+
+## Lỗi kinh điển nằm ở phần tiếng
+
+**AAC** an toàn ở mọi nơi. Còn **AC-3 và E-AC-3** — Dolby Digital và Digital Plus — thì
+cực kỳ phổ biến trong các luồng truyền hình, vì đó là thứ phát sóng mang theo, và chúng
+là lời giải thích thường gặp cho triệu chứng khó hiểu nhất: hình hoàn hảo mà im lặng
+tuyệt đối.
+
+Nếu một kênh có hình mà không tiếng trong khi các kênh khác vẫn ổn, đừng nhìn vào âm
+lượng. Hãy xem luồng đó có luồng tiếng thứ hai không;
+[đổi luồng tiếng](/vi/blog/phu-de-va-luong-am-thanh/) thường rơi trúng một lựa chọn AAC
+và kêu ngay lập tức.
+
+## Đọc triệu chứng
+
+| Điều đang xảy ra | Chỗ hỏng |
+|---|---|
+| Có tiếng, hình đen | Codec hình không được hỗ trợ, hoặc bộ giải mã từ chối |
+| Có hình, hoàn toàn không tiếng | Codec tiếng — thường là AC-3 hoặc E-AC-3 |
+| Khối màu xanh, hồng hoặc nhòe loang | Bộ giải mã phần cứng nhận thứ chỉ hỗ trợ một nửa |
+| Vệt ngang răng lược khi có chuyển động | Nguồn xen dòng, chưa khử xen dòng |
+| Chạy nhưng khựng liên tục, máy nóng | Đã rơi xuống giải mã phần mềm |
+| Chạy trên điện thoại, hỏng trên hộp tivi | Bộ giải mã của hộp cũ hơn và hẹp hơn |
+| Màn hình đen rồi một lỗi gọn gàng | Bộ giải mã còn chẳng khởi động nổi |
+
+Dòng áp chót đáng được nhấn mạnh, vì đó là phép thử kết thúc gần như mọi tranh cãi.
+**Hãy mở kênh khó chịu đó trên một thiết bị khác.** Nếu ở đó nó chạy, danh sách, quyền
+truy cập và kết nối của bạn đều chẳng sai chỗ nào, và không thiết lập nào trên thiết bị
+đầu tiên gọi ra được một bộ giải mã mà con chip của nó không có.
+
+## Giải mã phần cứng và phần mềm, cùng cái giá đi kèm
+
+Mọi thiết bị đều có một khối chức năng cố định giải mã một danh sách định dạng cụ thể ở
+những độ phân giải cụ thể. Nó nhanh, gần như không làm nóng máy, và danh sách của nó đã
+bị đóng băng từ lúc xuất xưởng. Mọi thứ nằm ngoài đó phải được giải mã bằng phần mềm
+trên CPU — thứ kham được gần như mọi định dạng từng được nghĩ ra, đổi lại là nhiệt, pin
+và, quá một độ phân giải nào đó, là chính tính khả thi. Một chiếc điện thoại giải mã
+1080p bằng phần mềm có thể xoay xở được. Cũng chiếc đó sẽ không giải mã 4K bằng phần
+mềm, và nó sẽ nói rõ điều ấy trong vài giây.
+
+Đó là lời giải thích thật cho hai chuyện mà nếu không thì trông như phép màu: vì sao một
+chiếc hộp tivi năm tuổi lại chịu thua ở những kênh mà chiếc điện thoại hai tuổi phát
+chẳng bình luận gì, và vì sao trình phát này làm được ở chỗ trình phát kia bỏ cuộc. Một
+trình phát dựng trên bộ giải mã phần mềm rộng thì có chỗ để hạ cánh. Vidonzo dựng trên
+libmpv chính vì vậy: giải mã phần cứng ở nơi con chip kham nổi, và phía sau là một bộ
+máy phát được thứ mà các trình phát hẹp hơn từ chối.
+
+## Xen dòng, thứ khiếm khuyết chẳng ai gọi tên
+
+Một số luồng vẫn là 1080**i** chứ không phải 1080p: mỗi khung hình đến dưới dạng hai nửa
+khung từ hai khoảnh khắc hơi lệch nhau. Ở bất cứ đâu có chuyển động — máy quay lia, quả
+bóng, đám đông — 1080i chưa khử xen dòng sẽ hiện những vệt răng lược ngang mảnh dọc rìa
+các vật đang di chuyển.
+
+Đó không phải hư hỏng, không phải kết nối của bạn, và cũng không phải codec. Đó là một
+kỹ thuật phát sóng sáu mươi năm tuổi gặp màn hình quét liên tục, và cách chữa thuộc về
+bộ khử xen dòng của trình phát — không phải thứ gì bạn đổi được ở luồng phát.
+
+## Điều không trình phát nào sửa nổi
+
+Ba thứ đơn giản là nằm ngoài tầm với của ứng dụng, và biết chúng để bạn thôi tìm kiếm:
+
+- **Một bộ giải mã mà chip của bạn không có**, ở độ phân giải kênh đó cần. Rơi xuống phần
+  mềm kéo giãn được giới hạn, nhưng không bãi bỏ được vật lý.
+- **Một luồng bị mã hóa tệ ngay từ nguồn.** Nếu bộ mã hóa của nhà cung cấp đang cho ra
+  luồng hỏng, mọi trình phát trên mọi thiết bị đều hiện đúng những vết lỗi ấy.
+- **Một kênh đơn giản là đã chết.** Luồng không trả về gì cả thì không phải chuyện codec;
+  chuyện đó thuộc về
+  [chẩn đoán danh sách và quyền truy cập](/vi/blog/da-luu-danh-sach-nhung-khong-phat/).
+
+Ranh giới hữu ích là thế này: **tất cả** các kênh đều hỏng là câu hỏi về quyền truy cập
+hoặc mạng. **Một số** kênh hỏng, một cách đều đặn, trên một thiết bị, là câu hỏi về giải
+mã — và ngay khi bạn biết mình đang gặp cái nào, cách chữa thôi còn là chuyện đoán mò.

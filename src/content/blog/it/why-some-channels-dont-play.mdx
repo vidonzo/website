@@ -1,0 +1,132 @@
+---
+title: "Codec, non connessione: perché un canale parte e il successivo no"
+description: "Quando quasi tutta la lista funziona e una manciata di canali si rifiuta, la rete raramente c'entra. Il guasto sta di solito in ciò che il tuo dispositivo sa decodificare."
+urlSlug: perche-alcuni-canali-non-partono
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["risoluzione problemi", "tecnica"]
+keywords: ["canale iptv non parte", "hevc non si riproduce", "iptv video senza audio", "codec non supportato iptv"]
+heroImageAlt: "Una fila di riquadri dei canali con due sbiaditi e, sotto, un chip decodificatore a cui mancano due blocchi."
+---
+
+C'è uno schema di guasto che manda le persone davanti al router senza motivo:
+novanta e passa canali partono benissimo e quattro o cinque si rifiutano — gli
+stessi quattro o cinque, ogni volta, a qualsiasi ora, sia in Wi-Fi sia in dati
+mobili.
+
+Quella costanza è l'intera diagnosi. Un problema di rete è un problema di
+*tempo*: si sposta, peggiora la sera, colpisce qualunque cosa tu stia guardando in
+quel momento. Un guasto che insegue sempre gli stessi canali e sparisce quando li
+apri su un altro dispositivo non ha niente a che vedere con la rete. Ha a che
+vedere con la decodifica.
+
+## L'estensione del file non dice nulla sul video
+
+Un flusso arriva dentro un *contenitore*: `.ts`, una lista di segmenti `.m3u8`, o
+qualcosa
+[che un protocollo avvolge](/it/blog/protocolli-di-streaming-spiegati/). Il
+contenitore è una scatola. Dice come sono ordinati i pezzi e assolutamente nulla
+su cosa ci sia dentro.
+
+Dentro ci sono almeno due cose codificate separatamente: una traccia video e una o
+più tracce audio, ciascuna nel proprio *codec*. Il tuo dispositivo deve capirle
+entrambe. Spesso ne capisce una e non l'altra — ed è il motivo per cui i guasti
+risultano più strani di un semplice rifiuto.
+
+## I codec video, nell'ordine in cui li incontrerai
+
+**H.264 (AVC)** è il pavimento universale. Ogni telefono, tablet e box TV degli
+ultimi quindici anni lo decodifica in hardware. Un canale H.264 che non parte ha
+un altro problema.
+
+**HEVC (H.265)** è dove cominciano i guai. Dimezza la banda a parità di immagine,
+quindi i fornitori lo usano per i flussi HD e 4K, e il supporto è davvero
+disomogeneo. I telefoni recenti lo gestiscono in hardware senza battere ciglio. I
+box TV economici spesso lo supportano ad alcune risoluzioni e profili e ad altri
+no — una distinzione che nessuna interfaccia spiega mai, e il motivo per cui uno
+stesso box riproduce un canale HEVC e si strozza sul successivo.
+
+**MPEG-2** è il caso ereditato, ancora trasportato da flussi che discendono da
+infrastrutture di trasmissione più vecchie. È antico e poco esigente, e i chip
+mobili moderni hanno silenziosamente abbandonato il supporto hardware perché non
+serve più a nient'altro.
+
+**AV1** è efficiente, più recente e raro nella TV in diretta. Se lo incontri, sarà
+su un dispositivo molto nuovo — oppure non lo incontrerai.
+
+## Il guasto classico abita nell'audio
+
+**AAC** è sicuro ovunque. **AC-3 ed E-AC-3** — Dolby Digital e Digital Plus — sono
+estremamente diffusi nei flussi televisivi, perché è ciò che trasporta la
+trasmissione, e sono la spiegazione abituale del sintomo più sconcertante di
+tutti: un'immagine perfetta e silenzio totale.
+
+Se un canale riproduce il video senza audio mentre gli altri vanno bene, non
+guardare il volume. Guarda se il flusso offre una seconda traccia audio:
+[cambiare traccia](/it/blog/sottotitoli-e-tracce-audio/) finisce spesso su
+un'alternativa in AAC che parte immediatamente.
+
+## Leggere i sintomi
+
+| Cosa succede | Dove si è rotto |
+|---|---|
+| L'audio va, il video è nero | Codec video non supportato, o rifiutato dal decoder |
+| Il video va, audio del tutto assente | Codec audio — di solito AC-3 o E-AC-3 |
+| Blocchi verdi, rosa o spalmati | Al decoder hardware è arrivato qualcosa che supporta a metà |
+| Righe orizzontali a pettine sul movimento | Sorgente interlacciata, non deinterlacciata |
+| Parte ma singhiozza in continuazione e il dispositivo scotta | È caduto sulla decodifica software |
+| Va sul telefono, fallisce sul box TV | Il box ha il set di decoder più vecchio e ristretto |
+| Schermo nero, poi un errore pulito | Il decoder non si è proprio avviato |
+
+La penultima riga merita enfasi, perché è il test che chiude quasi ogni
+discussione. **Apri il canale che non va su un altro dispositivo.** Se lì parte,
+non c'è niente che non va nella tua playlist, nel tuo accesso o nella tua
+connessione, e nessuna impostazione sul primo dispositivo evocherà un decoder che
+il suo chip non ha.
+
+## Decodifica hardware e software, e lo scambio tra le due
+
+Ogni dispositivo ha un blocco a funzione fissa che decodifica un elenco preciso di
+formati a risoluzioni precise. È veloce, scalda appena l'apparecchio, e il suo
+elenco è stato congelato in fabbrica. Tutto ciò che ne resta fuori va decodificato
+via software sulla CPU — che regge quasi ogni formato mai inventato, al prezzo di
+calore, batteria e, oltre una certa risoluzione, pura fattibilità. Un telefono che
+decodifica 1080p in software può cavarsela. Lo stesso telefono non decodificherà
+il 4K in software, e te lo farà capire in pochi secondi.
+
+È la spiegazione reale di due cose che altrimenti sembrano magia: perché un box TV
+di cinque anni fa fallisce su canali che un telefono di due anni fa riproduce
+senza commenti, e perché un lettore riesce dove un altro si arrende. Un lettore
+costruito su un decoder software ampio ha dove ripiegare. Vidonzo è costruito su
+libmpv proprio per questo: decodifica hardware dove il chip la regge, e dietro un
+motore che riproduce ciò che i lettori più ristretti rifiutano.
+
+## L'interlacciamento, l'artefatto che nessuno nomina
+
+Alcuni flussi sono ancora 1080**i** e non 1080p: ogni fotogramma arriva come due
+mezzi fotogrammi presi in istanti leggermente diversi. Su tutto ciò che si muove —
+una panoramica, un pallone, una folla — il 1080i non deinterlacciato mostra una
+fine pettinatura orizzontale sui bordi degli oggetti in movimento.
+
+Non è un danno, non è la tua connessione e non è il codec. È una tecnica di
+trasmissione di sessant'anni fa che incontra uno schermo progressivo, e il rimedio
+spetta al deinterlacciatore del lettore, non a qualcosa che tu possa cambiare del
+flusso.
+
+## Cosa nessun lettore può risolvere
+
+Tre cose sono semplicemente fuori dalla portata dell'app, e vale la pena saperlo
+per smettere di cercare:
+
+- **Un decoder che il tuo chip non ha**, alla risoluzione che il canale richiede.
+  Il ripiego software allunga il limite, ma non abroga la fisica.
+- **Un flusso codificato male all'origine.** Se l'encoder del fornitore produce un
+  flusso rotto, ogni lettore su ogni dispositivo mostrerà gli stessi artefatti.
+- **Un canale semplicemente morto.** Un flusso che non restituisce nulla non è un
+  problema di codec: appartiene alla
+  [diagnosi di playlist e accesso](/it/blog/playlist-salvata-ma-non-parte-nulla/).
+
+Il confine utile è questo: **tutti** i canali che falliscono sono una questione di
+accesso o di rete. **Alcuni** canali che falliscono, in modo costante, su un
+dispositivo, sono una questione di decodifica — e nel momento in cui sai quale
+delle due hai davanti, il rimedio smette di essere una scommessa.

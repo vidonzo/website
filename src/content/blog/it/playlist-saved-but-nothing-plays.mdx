@@ -1,0 +1,144 @@
+---
+title: "Playlist salvata, ma non parte niente: la diagnosi in ordine"
+description: "Una lista canali vuota e un canale che non parte sono guasti diversi con cause diverse. Ecco come distinguerli prima di cambiare qualsiasi impostazione."
+urlSlug: playlist-salvata-ma-non-parte-nulla
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["risoluzione problemi", "playlist"]
+keywords: ["playlist iptv non carica", "canali iptv non compaiono", "errore accesso xtream", "link m3u non funziona"]
+heroImageAlt: "Una playlist che arriva come una risma di fogli, con una pagina centrale disegnata vuota mentre le altre portano righe."
+---
+
+La versione irritante di questo problema è quella che non dà alcun messaggio di
+errore. La sorgente si salva. L'app sembra soddisfatta. E poi o la lista è vuota,
+oppure la lista è perfetta e nessun canale che tocchi fa alcunché.
+
+Non sono lo stesso guasto, e il modo più rapido di buttare via una serata è
+trattarli come se lo fossero. Aggiungere una playlist attraversa quattro passaggi
+distinti, e ognuno si rompe in un modo riconoscibile:
+
+1. **Il recupero** — l'app chiede la playlist a un server.
+2. **L'analisi** — l'app legge ciò che è tornato indietro.
+3. **La richiesta del flusso** — l'app chiede il video di un singolo canale.
+4. **La decodifica** — il dispositivo trasforma quel video in un'immagine.
+
+Stabilisci prima a quale passaggio sei fermo. Tutto ciò che segue ha senso solo
+dopo.
+
+## Passaggio 1: il recupero — non arriva niente
+
+Il segno distintivo è un errore nell'istante in cui salvi la sorgente: errore di
+connessione, timeout, o un rifiuto che arriva prima che tu faccia in tempo a
+sbattere le palpebre.
+
+**Il link è scaduto o è stato ruotato.** I fornitori cambiano nomi di server e
+riemettono i link, a volte a calendario e a volte senza preavviso. Che un URL
+funzionasse il mese scorso e fallisca oggi, senza che tu abbia cambiato nulla, è
+la normalità, non l'eccezione.
+
+**L'host è scritto con una differenza minima.** In Xtream il campo host vuole
+esattamente ciò che ti ha dato il fornitore — schema e porta inclusi, nient'altro.
+I due errori comuni: un indirizzo copiato dal browser che per strada si è portato
+dietro un percorso, e la barra finale aggiunta o tolta. Anche `http://` e
+`https://` non sono intercambiabili: un server in ascolto sull'uno semplicemente
+non risponderà sull'altro.
+
+**Il nome non si risolve, o l'host non è raggiungibile da questa rete.** Prova la
+stessa sorgente su un'altra connessione — dati mobili al posto del Wi-Fi di casa è
+il test più veloce. Se funziona sull'una e non sull'altra, la tua playlist non ha
+niente che non va, e un proxy è esattamente lo strumento che esiste per questo.
+
+## Passaggio 2: l'analisi — è arrivato qualcosa, ma non è una playlist
+
+Qui il segno è quello silenzioso: la sorgente si salva apparentemente senza
+problemi e la lista canali è vuota, o quasi.
+
+Di solito è un server che risponde con una *pagina di errore* invece che con una
+playlist. Un abbonamento scaduto, un limite superato o un nome utente scritto male
+producono spesso una risposta HTTP perfettamente valida contenente l'HTML che lo
+dice. L'app ha scaricato qualcosa, quindi il recupero è riuscito; dentro non
+c'erano canali, quindi la lista è vuota. Quella combinazione — salvataggio
+riuscito, zero canali — punta qui quasi ogni volta.
+
+L'altro sintomo di questa fase è visivo e inconfondibile: i canali ci sono tutti,
+ma i nomi si sono sbriciolati in punti interrogativi e accenti impazziti. È una
+discordanza di codifica del testo, ed è
+[l'intera differenza tra M3U e M3U8](/it/blog/m3u-o-m3u8/).
+
+## Passaggio 3: la richiesta del flusso — lista perfetta, non parte nulla
+
+È la categoria che mette più in difficoltà, perché tutto *sembra* giusto. Lista
+completa, categorie piene, loghi caricati. Tocchi un canale, compare un
+indicatore che gira, e poi niente — e soprattutto: **ogni** canale si comporta in
+modo identico.
+
+Quell'uniformità è la diagnosi. Quando tutti i canali falliscono allo stesso modo
+e con la stessa rapidità, il problema è nel tuo accesso, non in un flusso.
+
+**Sta guardando qualcun altro.** Gli abbonamenti hanno un limite di connessioni
+simultanee, spesso una o due. Se un altro dispositivo in casa — o uno che hai
+dimenticato acceso in un'altra stanza — tiene occupata la connessione, il tuo
+canale viene rifiutato. È di gran lunga la causa più comune di «la lista c'è e non
+parte niente», ed è invisibile perché nessuno te lo dice.
+
+**L'abbonamento è scaduto.** Alcuni server continuano a servire la lista canali
+dopo la scadenza dell'account e rifiutano soltanto i flussi. La lista che stai
+guardando potrebbe essere un ricordo.
+
+**L'account è legato a un luogo dove non sei.** Alcuni fornitori vincolano
+l'accesso a un indirizzo o a una regione, così un flusso che parte a casa viene
+rifiutato su un'altra connessione mentre la lista si carica normalmente.
+
+**Va tutto, ma il server è sotto carico.** Si riconosce dagli orari: si concentra
+la sera, colpisce prima i canali popolari e assomiglia più a
+[un'interruzione che a un rifiuto](/it/blog/risolvere-buffering-iptv/).
+
+## Passaggio 4: la decodifica — quasi tutto parte, qualcosa no
+
+Se la lista parte e sono canali specifici a non partire, sei uscito dal territorio
+di questo articolo. Un guasto che colpisce *alcuni* canali e non altri non è quasi
+mai l'accesso e non è quasi mai la rete: riguarda
+[ciò che il tuo dispositivo sa decodificare](/it/blog/perche-alcuni-canali-non-partono/).
+
+## La tabella dei sintomi
+
+| Cosa vedi | Il passaggio fallito |
+|---|---|
+| Errore appena salvi la sorgente | Recupero |
+| La sorgente si salva, la lista è vuota | Analisi — di solito una pagina di errore |
+| I nomi dei canali sono illeggibili | Analisi — codifica del testo |
+| Lista completa, ogni canale fallisce subito | Richiesta del flusso — di solito il limite di connessioni |
+| Lista completa, la sera si blocca tutto | Richiesta del flusso — carico del server |
+| Quasi tutti partono, alcuni rifiutano | Decodifica |
+
+## Cosa cambiare, e in che ordine
+
+Cambia una cosa per volta e riprova dopo ciascuna. Grosso modo in ordine di quanto
+spesso è la risposta:
+
+1. **Ferma la riproduzione ovunque altro** e riprova. Libera la connessione prima
+   di toccare qualsiasi altra cosa.
+2. **Reinserisci la sorgente a mano** invece di incollarla, occhio alla barra
+   finale e allo schema.
+3. **Prova su un'altra rete.** Separa in un colpo solo te-e-il-tuo-operatore dal
+   tuo fornitore.
+4. **Chiedi al fornitore se il link è cambiato.** Non è una sconfitta: la
+   rotazione dei link è ordinaria amministrazione, e nessuna quantità di indagine
+   locale la risolve.
+
+## Cosa controlla il lettore e cosa no
+
+Un lettore non può inventarsi un accesso che gli è stato negato, e non dovrebbe
+fingere il contrario: il comportamento onesto è un errore chiaro, non un
+indicatore che gira e non si risolve mai.
+
+Quello che può fare è rendere possibile la diagnosi. Tenere più sorgenti
+affiancate permette di verificarne una contro l'altra invece di tirare a indovinare.
+Una cache regolabile permette di scambiare latenza per stabilità su una linea che
+è solo debole, non rotta. Il supporto proxy aggira una rete che blocca l'host, non
+un fornitore che ti rifiuta. E il recupero automatico fa sì che una connessione
+caduta per tre secondi ritrovi il flusso invece di rispedirti in una lista.
+
+Niente di tutto ciò ripara un abbonamento scaduto. È la differenza tra sapere
+quale dei quattro passaggi è fallito e cambiare impostazioni a caso finché non
+succede qualcosa.

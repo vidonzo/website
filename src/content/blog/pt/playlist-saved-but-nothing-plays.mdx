@@ -1,0 +1,139 @@
+---
+title: "A lista salvou, mas nada reproduz: diagnóstico na ordem certa"
+description: "Uma lista de canais vazia e um canal que não abre são falhas diferentes, com causas diferentes. Veja como distinguir antes de mexer em qualquer ajuste."
+urlSlug: lista-salva-mas-nada-reproduz
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["problemas", "listas"]
+keywords: ["lista iptv não carrega", "canais não aparecem iptv", "erro de login xtream", "link m3u não funciona"]
+heroImageAlt: "Uma lista chegando como um maço de páginas, com uma folha do meio desenhada em branco enquanto as outras têm linhas."
+---
+
+A versão irritante desse problema é a que não dá mensagem de erro nenhuma. A
+fonte salva. O app parece satisfeito. E aí ou a lista está vazia, ou a lista está
+impecável e nenhum canal que você toca faz coisa alguma.
+
+Não são a mesma falha, e o jeito mais rápido de perder uma noite é tratar as duas
+como uma só. Adicionar uma lista passa por quatro etapas distintas, e cada uma
+quebra de um jeito reconhecível:
+
+1. **A busca** — o app pede a lista a um servidor.
+2. **A leitura** — o app interpreta o que voltou.
+3. **O pedido de transmissão** — o app pede o vídeo de um canal.
+4. **A decodificação** — o aparelho transforma esse vídeo em imagem.
+
+Descubra primeiro em qual etapa você travou. Tudo que vem a seguir só faz sentido
+depois disso.
+
+## Etapa 1: a busca — não chega nada
+
+A marca registrada é uma falha no instante em que você salva a fonte: erro de
+conexão, tempo esgotado, ou uma recusa que chega antes de você piscar.
+
+**O link venceu ou foi trocado.** Provedores mudam nomes de servidor e reemitem
+links, às vezes com aviso e às vezes sem nenhum. Uma URL que funcionava mês
+passado falhar hoje, sem nada ter mudado do seu lado, é o normal — não a exceção.
+
+**O host está escrito com uma diferença mínima.** No Xtream, o campo de host quer
+exatamente o que o provedor te deu — com esquema e porta, e nada além. Os dois
+erros comuns: um endereço copiado do navegador que pegou um caminho pelo trajeto,
+e a barra final acrescentada ou removida. `http://` e `https://` também não são
+intercambiáveis; um servidor escutando em um simplesmente não responde no outro.
+
+**O nome não resolve, ou o host não é alcançável desta rede.** Teste a mesma fonte
+em outra conexão — dados móveis no lugar do Wi-Fi de casa é o teste mais rápido.
+Se funciona numa e não na outra, sua lista não tem defeito algum, e proxy é
+exatamente a ferramenta que existe para isso.
+
+## Etapa 2: a leitura — chegou algo, mas não é uma lista
+
+Aqui a marca é a silenciosa: a fonte salva aparentemente sem problema e a lista
+de canais está vazia, ou quase.
+
+Isso normalmente é um servidor respondendo com uma *página de erro* em vez de uma
+lista. Uma assinatura vencida, um limite estourado ou um usuário digitado errado
+costumam produzir uma resposta HTTP perfeitamente válida contendo o HTML que diz
+isso. O app baixou alguma coisa, então a busca deu certo; não havia canais lá
+dentro, então a lista está vazia. Essa combinação — salvou com sucesso, zero
+canais — aponta para cá quase sempre.
+
+O outro sintoma dessa etapa é visual e inconfundível: os canais estão todos lá,
+mas os nomes desabaram em pontos de interrogação e acentos embaralhados. Isso é
+incompatibilidade de codificação de texto, e é
+[toda a diferença entre M3U e M3U8](/pt/blog/m3u-ou-m3u8/).
+
+## Etapa 3: o pedido de transmissão — lista impecável, nada começa
+
+Essa é a categoria que mais confunde, porque tudo *parece* certo. Lista completa,
+categorias cheias, logos carregados. Você toca num canal, aparece um indicador
+girando, e então nada — e o decisivo: **todos** os canais se comportam
+exatamente igual.
+
+Essa uniformidade é o diagnóstico. Quando todos os canais falham do mesmo jeito e
+na mesma velocidade, o problema está no seu acesso, não em transmissão nenhuma.
+
+**Tem outra pessoa assistindo.** Assinaturas trazem um limite de conexões
+simultâneas, muitas vezes uma ou duas. Se outro aparelho da casa — ou um que você
+esqueceu ligado em outro cômodo — está segurando a conexão, seu canal é recusado.
+É de longe a causa mais comum de "a lista está aí e nada reproduz", e é invisível
+porque nada te avisa.
+
+**A assinatura venceu.** Alguns servidores continuam servindo a lista de canais
+depois que a conta expira e recusam apenas as transmissões. A lista que você está
+olhando pode ser uma lembrança.
+
+**A conta está presa a um lugar onde você não está.** Alguns provedores amarram o
+acesso a um endereço ou região; uma transmissão que abre em casa é recusada em
+outra conexão, enquanto a lista carrega normalmente.
+
+**Está tudo de pé, mas o servidor está sobrecarregado.** Dá para reconhecer pelo
+horário: concentra-se à noite, atinge primeiro os canais populares e parece mais
+[travamento do que recusa](/pt/blog/iptv-travando-como-resolver/).
+
+## Etapa 4: a decodificação — a maioria abre, algumas não
+
+Se a lista reproduz e só canais específicos não, você saiu do território deste
+texto. Uma falha que atinge *alguns* canais e não outros quase nunca é o acesso e
+quase nunca é a rede: é
+[o que o seu aparelho consegue decodificar](/pt/blog/por-que-alguns-canais-nao-abrem/).
+
+## A tabela de sintomas
+
+| O que você vê | A etapa que falhou |
+|---|---|
+| Erro assim que salva a fonte | Busca |
+| A fonte salva, a lista fica vazia | Leitura — normalmente uma página de erro |
+| Nomes de canal aparecem corrompidos | Leitura — codificação de texto |
+| Lista completa, todo canal falha na hora | Pedido de transmissão — normalmente o limite de conexões |
+| Lista completa, à noite tudo trava | Pedido de transmissão — carga do servidor |
+| A maioria abre, algumas recusam | Decodificação |
+
+## O que mudar, e em que ordem
+
+Mude uma coisa por vez e teste depois de cada uma. Mais ou menos na ordem de com
+que frequência é a resposta:
+
+1. **Pare a reprodução em todos os outros lugares** e tente de novo. Libere a
+   conexão antes de mexer em qualquer outra coisa.
+2. **Digite a fonte à mão** em vez de colar, prestando atenção na barra final e no
+   esquema.
+3. **Teste em outra rede.** Isso separa você-e-sua-operadora do seu provedor em um
+   passo só.
+4. **Pergunte ao provedor se o link mudou.** Não é derrota: troca de link é
+   rotina, e nenhuma investigação do seu lado conserta isso.
+
+## O que o player controla e o que não controla
+
+Um player não consegue inventar um acesso que lhe foi negado, e não deveria fingir
+que consegue: o comportamento honesto é uma falha clara, não um indicador girando
+que nunca chega a lugar nenhum.
+
+O que ele pode fazer é tornar o diagnóstico possível. Manter várias fontes lado a
+lado permite testar uma contra a outra em vez de adivinhar. Um cache ajustável
+permite trocar latência por estabilidade numa linha apenas fraca, não quebrada.
+Suporte a proxy contorna uma rede que bloqueia o host, não um provedor que te
+recusa. E a recuperação automática faz uma conexão que caiu por três segundos
+voltar para a transmissão em vez de te jogar de volta numa lista.
+
+Nada disso conserta uma assinatura vencida. É a diferença entre saber qual das
+quatro etapas falhou e ficar mudando ajustes ao acaso até alguma coisa acontecer.

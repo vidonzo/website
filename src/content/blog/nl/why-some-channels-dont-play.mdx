@@ -1,0 +1,125 @@
+---
+title: "Codecs, geen verbinding: waarom de ene zender speelt en de volgende niet"
+description: "Als het merendeel van de lijst werkt en een handvol zenders weigert, is het netwerk zelden de schuldige. De fout zit meestal in wat jouw apparaat kan decoderen."
+urlSlug: waarom-sommige-zenders-niet-spelen
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["problemen-oplossen", "techniek"]
+keywords: ["iptv zender speelt niet", "hevc speelt niet af", "iptv wel beeld geen geluid", "codec niet ondersteund iptv"]
+heroImageAlt: "Een rij zendertegels waarvan er twee zijn uitgegrijsd, met daaronder een decoderchip waaraan twee blokken ontbreken."
+---
+
+Er bestaat een storingspatroon dat mensen zonder reden naar de router stuurt: negentig
+zoveel zenders spelen vlekkeloos, en vier of vijf weigeren — dezelfde vier of vijf, elke
+keer, op elk moment van de dag, zowel op wifi als op mobiele data.
+
+Juist die bestendigheid is de hele diagnose. Een netwerkprobleem is een *tijdprobleem*: het
+schuift op, wordt 's avonds erger, en treft wat je op dat moment toevallig kijkt. Een
+storing die dezelfde specifieke zenders achtervolgt en verdwijnt zodra je ze op een ander
+apparaat opent, heeft niets met het netwerk te maken. Ze heeft met decoderen te maken.
+
+## De bestandsextensie zegt niets over de video
+
+Een stream komt binnen in een *container*: `.ts`, een `.m3u8`-segmentenlijst, of iets
+[waar een protocol omheen zit](/nl/blog/streamingprotocollen-uitgelegd/). De container is
+een doos. Hij vertelt hoe de stukken zijn gerangschikt en volstrekt niets over wat erin zit.
+
+Daarin zitten minstens twee apart gecodeerde dingen: een videospoor en een of meer
+audiosporen, elk in zijn eigen *codec*. Je apparaat moet ze allebei begrijpen. En vaak
+begrijpt het het ene en het andere niet — daarom vallen de storingen vreemder uit dan een
+simpele weigering.
+
+## Videocodecs, in de volgorde waarin je ze tegenkomt
+
+**H.264 (AVC)** is de universele vloer. Elke telefoon, tablet en tv-kastje van de
+afgelopen vijftien jaar decodeert dit in hardware. Een H.264-zender die niet speelt heeft
+een ander probleem.
+
+**HEVC (H.265)** is waar het gedoe begint. Het halveert de bandbreedte bij hetzelfde beeld,
+dus aanbieders gebruiken het voor HD- en 4K-streams, en de ondersteuning is werkelijk
+ongelijk. Recente telefoons doen het in hardware zonder blikken of blozen. Goedkope
+tv-kastjes ondersteunen het vaak in sommige resoluties en profielen en in andere niet — een
+onderscheid dat geen enkele interface ooit uitlegt, en de reden dat hetzelfde kastje de ene
+HEVC-zender afspeelt en op de volgende vastloopt.
+
+**MPEG-2** is het erfgeval, nog altijd meegedragen door streams die afstammen van oudere
+uitzendinfrastructuur. Het is stokoud en weinig veeleisend, en moderne mobiele chips hebben
+de hardwareondersteuning stilletjes laten vallen omdat niets anders het nog nodig heeft.
+
+**AV1** is efficiënt, nieuwer en zeldzaam bij live televisie. Kom je het tegen, dan op een
+zeer recent apparaat — of je komt het helemaal niet tegen.
+
+## De klassieke storing zit in de audio
+
+**AAC** is overal veilig. **AC-3 en E-AC-3** — Dolby Digital en Digital Plus — zijn
+buitengewoon gangbaar bij televisiestreams, omdat de uitzending dat nu eenmaal meedraagt,
+en ze zijn de gebruikelijke verklaring voor het meest verwarrende symptoom van allemaal:
+een perfect beeld bij volslagen stilte.
+
+Speelt één zender beeld zonder geluid terwijl de rest in orde is, kijk dan niet naar het
+volume. Kijk of de stream een tweede audiospoor aanbiedt;
+[van spoor wisselen](/nl/blog/ondertiteling-en-audiosporen/) belandt vaak op een
+AAC-alternatief dat meteen klinkt.
+
+## De symptomen lezen
+
+| Wat er gebeurt | Waar het brak |
+|---|---|
+| Geluid speelt, beeld blijft zwart | Videocodec niet ondersteund, of geweigerd door de decoder |
+| Beeld speelt, helemaal geen geluid | Audiocodec — meestal AC-3 of E-AC-3 |
+| Groene, roze of uitgesmeerde blokken | Hardwaredecoder kreeg iets halfslachtig ondersteunds |
+| Horizontale kamlijnen bij beweging | Geïnterlinieerde bron, niet ontweven |
+| Speelt maar hapert continu, apparaat wordt heet | Teruggevallen op softwarematig decoderen |
+| Werkt op de telefoon, faalt op het tv-kastje | Het kastje heeft de oudere, smallere decoderset |
+| Zwart scherm, daarna een nette fout | De decoder kwam niet eens op gang |
+
+De op een na laatste regel verdient nadruk, want dat is de test die vrijwel elke discussie
+beëindigt. **Open de weigerende zender op een ander apparaat.** Speelt hij daar, dan
+mankeert er niets aan je afspeellijst, je toegang of je verbinding, en zal geen enkele
+instelling op het eerste apparaat een decoder tevoorschijn toveren die de chip niet heeft.
+
+## Hardware- en softwarematig decoderen, en de ruil ertussen
+
+Elk apparaat heeft een blok met vaste functie dat een specifieke lijst formaten in
+specifieke resoluties decodeert. Het is snel, verwarmt het apparaat nauwelijks, en zijn
+lijst is bij de fabricage bevroren. Alles daarbuiten moet softwarematig op de CPU worden
+gedecodeerd — die vrijwel elk ooit bedacht formaat aankan, ten koste van warmte, batterij
+en, voorbij een zekere resolutie, pure haalbaarheid. Een telefoon die 1080p softwarematig
+decodeert redt het misschien. Diezelfde telefoon gaat 4K niet softwarematig decoderen, en
+maakt dat binnen seconden duidelijk.
+
+Dat is de echte verklaring voor twee dingen die anders op toverkunst lijken: waarom een
+vijf jaar oud tv-kastje struikelt over zenders die een twee jaar oude telefoon zonder
+commentaar afspeelt, en waarom de ene speler slaagt waar de andere opgeeft. Een speler
+gebouwd op een brede softwaredecoder heeft ergens om op terug te vallen. Vidonzo is om
+precies die reden op libmpv gebouwd: hardwarematig decoderen waar de chip het aankan, en
+daarachter een engine die afspeelt wat smallere spelers weigeren.
+
+## Interlacing, het artefact dat niemand benoemt
+
+Sommige streams zijn nog altijd 1080**i** in plaats van 1080p: elk frame komt binnen als
+twee halve frames uit iets verschillende momenten. Overal waar beweging is — een
+camerabeweging, een bal, een menigte — laat niet-ontweven 1080i een fijne horizontale kam
+zien langs de randen van bewegende objecten.
+
+Dat is geen schade, niet je verbinding en niet de codec. Het is een zestig jaar oude
+uitzendtechniek die een progressief scherm tegenkomt, en de remedie hoort bij de
+deinterlacer van de speler — niet bij iets wat jij aan de stream kunt veranderen.
+
+## Wat geen enkele speler kan verhelpen
+
+Drie dingen liggen simpelweg buiten het bereik van de app, en het is goed dat te weten
+zodat je stopt met zoeken:
+
+- **Een decoder die je chip niet heeft**, in de resolutie die de zender nodig heeft.
+  Terugvallen op software rekt dat op, maar schaft de natuurkunde niet af.
+- **Een stream die bij de bron slecht is gecodeerd.** Produceert de encoder van de
+  aanbieder een kapotte stream, dan toont elke speler op elk apparaat dezelfde artefacten.
+- **Een zender die simpelweg dood is.** Een stream die niets teruggeeft is geen
+  codecprobleem; dat hoort bij de
+  [afspeellijst- en toegangsdiagnose](/nl/blog/afspeellijst-opgeslagen-maar-niets-speelt/).
+
+De bruikbare grens luidt: falen **alle** zenders, dan is het een vraag over toegang of
+netwerk. Falen **sommige** zenders, consequent, op één apparaat, dan is het een vraag over
+decoderen — en op het moment dat je weet welke van de twee je voor je hebt, houdt de
+oplossing op giswerk te zijn.

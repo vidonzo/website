@@ -1,0 +1,126 @@
+---
+title: "Ile danych naprawdę zjada godzina telewizji na żywo"
+description: "Liczy się wyłącznie bitrate, a obliczenie mieści się w jednej linijce. Ile kosztuje godzina przy każdej jakości i dlaczego transmisja na żywo nie umie oszczędzać."
+urlSlug: ile-danych-zuzywa-telewizja-na-zywo
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["odtwarzanie", "technikalia"]
+keywords: ["zużycie danych iptv", "ile gb na godzinę streamingu", "iptv dane komórkowe", "ile internetu zjada oglądanie tv online"]
+heroImageAlt: "Licznik danych narysowany jako wypełniający się słupek obok odtwarzanego strumienia; słupek rośnie równomiernie, gdy leci obraz."
+---
+
+Rozdzielczość to liczba, którą przywołują wszyscy, i zarazem niewłaściwa liczba do
+rozumowania. Strumień w 1080p może mieć 4 Mb/s albo 9 Mb/s w zależności od tego, jak go
+zakodowano — a te dwa kosztują cię bardzo różne ilości danych przy identycznie wyglądającym
+obrazie.
+
+Liczbą, która decyduje o twoim rachunku, jest **bitrate**: ile bitów na sekundę niesie
+strumień. Wszystko inne z tego wynika.
+
+## Obliczenie w jednej linijce
+
+Pomnóż bitrate w Mb/s przez **450**, a otrzymasz megabajty na godzinę.
+
+To całe obliczenie. Strumień 6 Mb/s to 2700 MB — około 2,7 GB — za każdą godzinę
+odtwarzania. (W gigabajtach dziesiętnych, którymi liczy operator, nie w binarnych, które
+pokazuje menedżer plików.)
+
+| Typowy strumień | Bitrate | Na godzinę | Dwie godziny |
+|---|---|---|---|
+| SD, okolice 480p | ~1,5 Mb/s | ~0,7 GB | ~1,4 GB |
+| 720p | ~3 Mb/s | ~1,4 GB | ~2,7 GB |
+| 1080p, zwykły | ~6 Mb/s | ~2,7 GB | ~5,4 GB |
+| 1080p, wysoki bitrate | ~8 Mb/s | ~3,6 GB | ~7,2 GB |
+| 4K | ~20 Mb/s | ~9 GB | ~18 GB |
+
+Kanały na żywo wahają się bardziej, niż sugeruje ta tabela, zwłaszcza w górę przy sporcie,
+gdzie szybki ruch zmusza koder do wydania większej liczby bitów. Traktuj liczby jako
+właściwy rząd wielkości, nie jako wycenę.
+
+Trzy godziny 1080p dziennie to około 8 GB, czyli mniej więcej **240 GB miesięcznie** —
+dlatego to pytanie przestaje być abstrakcyjne w chwili, gdy łącze ma limit.
+
+## Dlaczego transmisja na żywo nie umie oszczędzać
+
+Serwis na żądanie wozi kilka kodowań tego samego filmu i schodzi na mniejsze, gdy twoje
+łącze zaczyna się dławić. Dlatego aplikacje streamingowe przeżywają kiepskie Wi-Fi,
+robiąc się rozmyte, zamiast się zatrzymać.
+
+Kanał na żywo zwykle nie ma tej drabiny. Jest jedno kodowanie, wyprodukowane raz i
+wysyłane wszystkim. Nie ma nic mniejszego, na co można by zejść, więc kiedy łącze nie
+udźwignie bitrate'u, strumień nie mięknie, tylko
+[staje](/pl/blog/jak-naprawic-buforowanie-iptv/). Dla każdego z ograniczonym łączem to
+najcięższa różnica między
+[odtwarzaczem a serwisem streamingowym](/pl/blog/odtwarzacz-iptv-czy-aplikacja-streamingowa/),
+i nie jest to coś, co odtwarzacz mógłby naprawić. Ma tylko to, co daje strumień.
+
+Tam, gdzie dostawca oferuje ten sam kanał w więcej niż jednej jakości, warto tej opcji
+poszukać. To jedyna dźwignia, która zmienia tę liczbę istotnie.
+
+## Gdzie idzie reszta danych
+
+Ponad 95% to obraz. Pozostałe składniki warto znać tylko po to, żeby przestać je
+podejrzewać:
+
+- **Program telewizyjny** to plik tekstowy, zwykle kilka megabajtów po kompresji,
+  pobierany raz lub dwa razy dziennie.
+  [Jego rozmiar](/pl/blog/epg-jak-dziala-program-telewizyjny/) jest bez znaczenia obok
+  dwudziestu minut wideo.
+- **Logotypy kanałów i okładki** przychodzą hurtem przy pierwszym przeglądaniu dużej
+  listy, a potem siedzą w pamięci podręcznej. Zauważalne raz i nigdy więcej.
+- **Ruch reklamowy i analityczny** w odtwarzaczach, które go wożą, jest mały w liczbach
+  bezwzględnych i gorszy, niż sugeruje jego rozmiar, bo konkuruje z obrazem na łączu,
+  które i tak już się męczy.
+  [Odtwarzacz bez jednego i drugiego](/pl/blog/bez-reklam-i-bez-sledzenia/) wydaje każdy
+  bajt na obraz.
+
+## Bufor nie kosztuje danych — skakanie po kanałach tak
+
+Częsta obawa brzmi, że duże ustawienie pamięci podręcznej zużywa więcej danych. Nie zużywa.
+Bufor czyta *przed* miejscem, w którym oglądasz; te same bajty i tak by przyszły, tylko
+wcześniej. Wymiana opóźnienia na stabilność jest darmowa pod względem danych, a na
+niestabilnym łączu to najbardziej użyteczne ustawienie, jakie istnieje.
+
+Kosztownym nawykiem jest skakanie po kanałach i nikt tego nie liczy. Każda zmiana kanału
+pobiera kilka sekund obrazu, zanim pojawi się pierwsza klatka, a jeśli idziesz dalej, te
+sekundy i tak zostały opłacone. Trzydzieści zmian kanału na strumieniu 6 Mb/s, przy
+pięciu sekundach wstępnego buforowania za każdym razem, to niewiele ponad 100 MB wydane na
+obraz, którego nigdy nie zobaczyłeś.
+
+Naprawdę duże marnotrawstwo to jednak strumień, którego nikt nie ogląda. Odtwarzacz
+zostawiony włączony w drugim pokoju kosztuje 2,7 GB na godzinę dokładnie tak samo, jakbyś
+siedział przed nim: więcej danych niż świadomy wieczór oglądania, wydane na pusty pokój.
+
+## Na danych komórkowych
+
+Rachunek szybko robi się bezlitosny. Pakiet 20 GB miesięcznie mieści mniej więcej:
+
+- **7 godzin** 1080p przy 6 Mb/s
+- **14 godzin** 720p
+- **nieco ponad 2 godziny** 4K
+
+Udostępnianie łącza laptopowi albo telewizorowi niczego tu nie zmienia; to te same bajty.
+A 4K na telefonie to najbardziej jaskrawe marnotrawstwo w całej tabeli: ekran telefonu na
+odległość ramienia i tak nie rozdzieli tego dodatkowego detalu, więc płacisz cztery razy
+więcej danych za obraz, który twoje oczy wyrzucają.
+
+Dwie rzeczy naprawdę pomagają. Wybieraj wariant SD albo 720p tam, gdzie dostawca go
+udostępnia. I preferuj, kiedy masz wybór,
+[nowocześniejszy kodek](/pl/blog/dlaczego-niektore-kanaly-nie-dzialaja/): HEVC niesie mniej
+więcej ten sam obraz przy około połowie bitrate'u H.264, co dzieli na pół każdy wiersz
+powyżej.
+
+## Pasmo to nie to samo co dane
+
+Ostatnie rozróżnienie, bo mieszanie ich powoduje sporo niepotrzebnego niepokoju. **Pasmo**
+to szybkość twojego łącza — czy te 6 Mb/s w ogóle dociera, równo i bez przerw. **Dane** to
+suma narastająca przez cały miesiąc.
+
+Łącze światłowodowe ma tego pierwszego w bród i zwykle żadnego limitu na to drugie.
+Połączenie komórkowe ma zwykle dość prędkości i twardy sufit na sumie. A
+[słaby odcinek Wi-Fi](/pl/blog/iptv-zacina-sie-na-wifi/) może zawieść na pierwszym, nie
+zużywając drugiego więcej niż odcinek idealny — to, że strumień zamarza, nie znaczy, że
+przestał cię kosztować.
+
+Wiedza o tym, którego z nich brakuje, mówi ci, po które lekarstwo sięgnąć: po lepszą drogę
+radiową czy po mniejszą liczbę z tabeli.

@@ -1,0 +1,142 @@
+---
+title: "Playlist tersimpan tapi tidak ada yang diputar: diagnosis berurutan"
+description: "Daftar kanal kosong dan kanal yang tak mau mulai adalah dua kerusakan berbeda dengan sebab berbeda. Bedakan dulu sebelum mengubah setelan apa pun."
+urlSlug: playlist-tersimpan-tapi-tidak-diputar
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["pemecahan-masalah", "playlist"]
+keywords: ["playlist iptv tidak muncul", "kanal iptv tidak tampil", "gagal login xtream", "link m3u tidak berfungsi"]
+heroImageAlt: "Playlist yang tiba sebagai setumpuk halaman, satu lembar di tengah digambar kosong sementara lainnya berisi baris."
+---
+
+Versi yang paling menjengkelkan dari masalah ini adalah yang tidak memberi pesan galat
+sama sekali. Sumber tersimpan. Aplikasi tampak puas. Lalu entah daftarnya kosong, atau
+daftarnya sempurna tetapi tak satu pun kanal yang Anda sentuh melakukan apa-apa.
+
+Keduanya bukan kerusakan yang sama, dan cara tercepat membuang satu malam adalah
+menganggapnya satu. Menambahkan playlist melewati empat langkah terpisah, dan
+masing-masing rusak dengan cara yang bisa dikenali:
+
+1. **Pengambilan** — aplikasi meminta playlist ke server.
+2. **Pembacaan** — aplikasi membaca apa yang kembali.
+3. **Permintaan siaran** — aplikasi meminta video satu kanal.
+4. **Pendekodean** — perangkat mengubah video itu menjadi gambar.
+
+Tentukan dulu Anda macet di langkah yang mana. Semua yang menyusul baru masuk akal
+setelah itu.
+
+## Langkah 1: pengambilan — tidak ada yang sampai
+
+Cirinya adalah kegagalan tepat pada saat Anda menyimpan sumber: galat koneksi, waktu
+habis, atau penolakan yang datang sebelum Anda sempat berkedip.
+
+**Tautan kedaluwarsa atau diputar ulang.** Penyedia mengganti nama server dan
+menerbitkan ulang tautan, kadang terjadwal, kadang tanpa pemberitahuan. URL yang bulan
+lalu berfungsi lalu hari ini gagal, padahal di sisi Anda tak ada yang berubah, adalah
+hal biasa, bukan pengecualian.
+
+**Host tertulis meleset sedikit.** Pada Xtream, kolom host menginginkan persis apa yang
+diberikan penyedia — lengkap dengan skema dan porta, tidak lebih. Dua kesalahan yang
+lazim: alamat yang disalin dari peramban lalu ikut membawa sebuah path, dan garis miring
+akhir yang ditambahkan atau dihapus. `http://` dan `https://` juga tidak bisa saling
+menggantikan; server yang mendengarkan di satu skema tidak akan menjawab di skema
+lainnya.
+
+**Nama tidak teratasi, atau host tak terjangkau dari jaringan ini.** Coba sumber yang
+sama pada koneksi lain — data seluler alih-alih Wi-Fi rumah adalah uji tercepat. Jika
+berhasil di satu dan gagal di lainnya, playlist Anda sama sekali tidak bermasalah, dan
+proksi adalah alat yang memang ada untuk itu.
+
+## Langkah 2: pembacaan — ada yang sampai, tapi itu bukan playlist
+
+Ciri di sini adalah yang senyap: sumber tersimpan seolah tanpa masalah, dan daftar kanal
+kosong atau nyaris kosong.
+
+Biasanya ini server yang menjawab dengan *halaman galat* alih-alih playlist. Langganan
+kedaluwarsa, batas terlampaui, atau nama pengguna salah ketik sering menghasilkan respons
+HTTP yang sepenuhnya sah berisi HTML yang mengatakan hal itu. Aplikasi mengambil sesuatu,
+jadi pengambilan berhasil; di dalamnya tidak ada kanal, jadi daftarnya kosong. Kombinasi
+itu — tersimpan berhasil, kanal nol — hampir selalu menunjuk ke sini.
+
+Gejala lain langkah ini bersifat visual dan tak mungkin keliru: kanalnya lengkap, tetapi
+namanya berantakan menjadi tanda tanya dan huruf kacau. Itu ketidakcocokan pengodean
+teks, dan itulah
+[seluruh perbedaan antara M3U dan M3U8](/id/blog/perbedaan-m3u-dan-m3u8/).
+
+## Langkah 3: permintaan siaran — daftar sempurna, tak ada yang mulai
+
+Inilah kategori yang paling menyulitkan, karena semuanya *terlihat* benar. Daftar
+lengkap, kategori terisi, logo termuat. Anda menekan sebuah kanal, muncul indikator
+berputar, lalu tidak ada apa-apa — dan yang menentukan: **setiap** kanal berperilaku
+persis sama.
+
+Keseragaman itulah diagnosisnya. Ketika semua kanal gagal dengan cara dan kecepatan yang
+sama, masalahnya ada pada akses Anda, bukan pada siaran mana pun.
+
+**Ada orang lain yang sedang menonton.** Langganan punya batas koneksi bersamaan, sering
+kali satu atau dua. Jika perangkat lain di rumah — atau perangkat yang lupa Anda matikan
+di ruangan lain — memegang koneksi itu, kanal Anda ditolak. Ini penyebab paling umum dari
+"daftarnya ada tapi tak ada yang diputar", dan tak terlihat karena tak ada yang
+memberi tahu.
+
+**Langganan sudah habis.** Sebagian server tetap menyajikan daftar kanal setelah akun
+kedaluwarsa dan hanya menolak siarannya. Daftar yang Anda pandangi bisa jadi sekadar
+kenangan.
+
+**Akun terikat ke tempat yang bukan tempat Anda berada.** Sebagian penyedia mengikat
+akses ke alamat atau wilayah; siaran yang jalan di rumah ditolak pada koneksi lain,
+sementara daftarnya tetap termuat normal.
+
+**Semua berjalan tetapi server sedang berat.** Dikenali dari waktunya: menumpuk di malam
+hari, mengenai kanal populer lebih dulu, dan lebih tampak seperti
+[tersendat ketimbang ditolak](/id/blog/mengatasi-buffering-iptv/).
+
+## Langkah 4: pendekodean — sebagian besar jalan, beberapa tidak
+
+Jika daftarnya memutar dan hanya kanal tertentu yang tidak, Anda sudah keluar dari
+wilayah tulisan ini. Kerusakan yang mengenai *sebagian* kanal dan tidak yang lain hampir
+tak pernah soal akses dan hampir tak pernah soal jaringan — melainkan soal
+[apa yang bisa didekode perangkat Anda](/id/blog/kenapa-sebagian-kanal-tidak-bisa-diputar/).
+
+## Tabel gejala
+
+| Yang Anda lihat | Langkah yang gagal |
+|---|---|
+| Galat begitu sumber disimpan | Pengambilan |
+| Sumber tersimpan, daftar kosong | Pembacaan — biasanya halaman galat |
+| Nama kanal tampak berantakan | Pembacaan — pengodean teks |
+| Daftar lengkap, tiap kanal langsung gagal | Permintaan siaran — biasanya batas koneksi |
+| Daftar lengkap, malam hari semua macet | Permintaan siaran — beban server |
+| Sebagian besar jalan, beberapa menolak | Pendekodean |
+
+## Apa yang diubah, dan dalam urutan apa
+
+Ubah satu hal setiap kali dan uji lagi setelah masing-masing. Kira-kira urut berdasarkan
+seberapa sering itu jawabannya:
+
+1. **Hentikan pemutaran di semua tempat lain**, lalu coba lagi. Bebaskan koneksinya
+   sebelum menyentuh apa pun yang lain.
+2. **Masukkan sumbernya secara manual** alih-alih menempel, dengan memperhatikan garis
+   miring akhir dan skemanya.
+3. **Uji di jaringan lain.** Ini memisahkan Anda-dan-operator-Anda dari penyedia dalam
+   satu langkah.
+4. **Tanyakan ke penyedia apakah tautannya berubah.** Ini bukan kekalahan: pergantian
+   tautan adalah hal rutin, dan sebanyak apa pun penyelidikan di sisi Anda tak akan
+   memperbaikinya.
+
+## Yang dikendalikan pemutar dan yang tidak
+
+Pemutar tidak bisa menciptakan akses yang ditolak untuknya, dan sebaiknya tidak
+berpura-pura bisa: perilaku yang jujur adalah kegagalan yang jelas, bukan indikator
+berputar yang tak pernah selesai.
+
+Yang bisa ia lakukan adalah memungkinkan diagnosis. Menyimpan beberapa sumber
+berdampingan memungkinkan Anda menguji satu terhadap yang lain alih-alih menebak. Tembolok
+yang dapat disetel memungkinkan menukar latensi dengan kestabilan pada jalur yang sekadar
+lemah, bukan rusak. Dukungan proksi melewati jaringan yang memblokir host, bukan penyedia
+yang menolak Anda. Dan pemulihan otomatis berarti koneksi yang putus tiga detik kembali
+ke siaran alih-alih melemparkan Anda ke daftar.
+
+Tak satu pun dari itu memperbaiki langganan yang kedaluwarsa. Bedanya ada di sini:
+mengetahui langkah mana dari empat langkah itu yang rusak, versus mengubah setelan
+serampangan sampai ada sesuatu yang terjadi.

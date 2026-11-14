@@ -1,0 +1,138 @@
+---
+title: "Combien de données consomme vraiment une heure de télé en direct"
+description: "Le débit est le seul chiffre qui compte, et le calcul tient en une ligne. Ce que coûte une heure à chaque qualité, et pourquoi le direct ne peut pas économiser."
+urlSlug: combien-de-donnees-consomme-la-tv-en-direct
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["lecture", "technique"]
+keywords: ["consommation data iptv", "combien de go par heure de streaming", "iptv données mobiles", "consommation internet tv en direct"]
+heroImageAlt: "Un compteur de données dessiné comme une barre qui se remplit à côté d'un flux en cours ; la barre monte régulièrement pendant que l'image défile."
+---
+
+La définition est le chiffre que tout le monde cite, et le mauvais pour
+raisonner. Un flux en 1080p peut faire 4 Mbit/s ou 9 Mbit/s selon la manière dont
+il a été encodé — et ces deux-là vous coûtent des quantités de données très
+différentes pour une image d'aspect identique.
+
+Le chiffre qui détermine votre facture, c'est le **débit** : combien de bits par
+seconde le flux transporte. Tout le reste en découle.
+
+## Le calcul, en une ligne
+
+Multipliez le débit en Mbit/s par **450** et vous obtenez les mégaoctets par
+heure.
+
+C'est tout le calcul. Un flux à 6 Mbit/s représente 2 700 Mo — environ 2,7 Go —
+pour chaque heure de lecture. (En gigaoctets décimaux, ceux que compte votre
+opérateur, pas les binaires qu'affiche votre gestionnaire de fichiers.)
+
+| Flux typique | Débit | Par heure | Deux heures |
+|---|---|---|---|
+| SD, autour de 480p | ~1,5 Mbit/s | ~0,7 Go | ~1,4 Go |
+| 720p | ~3 Mbit/s | ~1,4 Go | ~2,7 Go |
+| 1080p, ordinaire | ~6 Mbit/s | ~2,7 Go | ~5,4 Go |
+| 1080p, débit élevé | ~8 Mbit/s | ~3,6 Go | ~7,2 Go |
+| 4K | ~20 Mbit/s | ~9 Go | ~18 Go |
+
+Les chaînes en direct varient plus que ce tableau ne le laisse croire, surtout
+vers le haut dans le sport, où le mouvement rapide force l'encodeur à dépenser
+davantage de bits. Prenez ces chiffres comme le bon ordre de grandeur, pas comme
+un devis.
+
+Trois heures de 1080p par jour font environ 8 Go, soit à peu près **240 Go par
+mois** — d'où le fait que cette question cesse d'être abstraite dès que la
+connexion est plafonnée.
+
+## Pourquoi un flux en direct ne peut pas économiser
+
+Un service à la demande embarque plusieurs encodages du même film et redescend
+vers un plus petit quand votre ligne peine. C'est pour cela que les applications
+de streaming survivent à un mauvais Wi-Fi en devenant floues plutôt qu'en
+s'arrêtant.
+
+Une chaîne en direct n'a en général pas cette échelle. Il y a un encodage, produit
+une fois, envoyé à tout le monde. Il n'y a rien de plus petit vers quoi se
+rabattre, donc quand la ligne ne tient pas le débit, le flux ne s'adoucit pas :
+il [s'arrête](/fr/blog/regler-le-buffering-iptv/). C'est la différence la plus
+lourde de conséquences entre
+[un lecteur et un service de streaming](/fr/blog/lecteur-iptv-ou-application-streaming/)
+pour quiconque a une connexion limitée, et ce n'est pas quelque chose que le
+lecteur puisse corriger. Il n'a que ce que le flux offre.
+
+Là où un fournisseur propose la même chaîne en plusieurs qualités, cette option
+vaut la peine d'être cherchée. C'est le seul levier qui change le chiffre de
+façon substantielle.
+
+## Où va le reste des données
+
+Plus de 95 % est de la vidéo. Les autres composants ne méritent d'être connus que
+pour cesser de les soupçonner :
+
+- **Le guide des programmes** est un fichier texte, en général quelques
+  mégaoctets compressé, récupéré une ou deux fois par jour.
+  [Sa taille](/fr/blog/epg-guide-des-programmes/) est insignifiante à côté de
+  vingt minutes de vidéo.
+- **Les logos de chaînes et les visuels** arrivent d'un bloc la première fois que
+  vous parcourez une grande liste, puis restent en cache. Remarqués une fois,
+  jamais plus.
+- **Le trafic publicitaire et analytique**, dans les lecteurs qui l'embarquent,
+  est faible en valeur absolue et plus nuisible que sa taille ne le suggère,
+  parce qu'il concurrence la vidéo sur une ligne qui peine déjà.
+  [Un lecteur qui n'a ni l'un ni l'autre](/fr/blog/lecteur-sans-pub-ni-traceurs/)
+  dépense chaque octet pour l'image.
+
+## La mémoire tampon ne coûte pas de données — le zapping, si
+
+Une inquiétude fréquente veut qu'un réglage de cache généreux consomme plus de
+données. Il n'en consomme pas. Un tampon lit *en avance* de l'endroit que vous
+regardez : les mêmes octets arrivent de toute façon, simplement plus tôt.
+Échanger de la latence contre de la stabilité est gratuit en données, et sur une
+ligne instable c'est le réglage le plus utile qui soit.
+
+L'habitude coûteuse, c'est le zapping, et personne ne la compte. Chaque changement
+de chaîne télécharge quelques secondes de vidéo avant que la première image
+n'apparaisse, et si vous passez votre chemin, ces secondes sont payées quand même.
+Trente changements de chaîne sur un flux à 6 Mbit/s, avec cinq secondes de
+pré-tampon chacun, représentent un peu plus de 100 Mo dépensés pour de la vidéo
+que vous n'avez jamais vue.
+
+Le vrai grand gaspillage, cependant, c'est le flux que personne ne regarde. Un
+lecteur laissé allumé dans une autre pièce coûte 2,7 Go par heure exactement comme
+si vous étiez assis devant : plus de données qu'une soirée de visionnage délibéré,
+dépensées pour une pièce vide.
+
+## En données mobiles
+
+Le calcul devient vite brutal. Un forfait de 20 Go par mois contient à peu près :
+
+- **7 heures** de 1080p à 6 Mbit/s
+- **14 heures** de 720p
+- **un peu plus de 2 heures** de 4K
+
+Partager la connexion avec un portable ou un téléviseur n'y change rien : ce sont
+les mêmes octets. Et la 4K sur téléphone est le gaspillage le plus net de tout le
+tableau : l'écran d'un téléphone ne résout pas ce détail supplémentaire à bout de
+bras, vous payez donc quatre fois plus de données pour une image que vos yeux
+jettent.
+
+Deux choses aident vraiment. Choisissez la variante SD ou 720p là où le
+fournisseur en propose une. Et préférez, quand vous avez le choix,
+[un codec moderne](/fr/blog/pourquoi-certaines-chaines-ne-se-lisent-pas/) : le
+HEVC transporte à peu près la même image à environ la moitié du débit du H.264,
+ce qui divise par deux chaque ligne ci-dessus.
+
+## Débit et volume ne sont pas la même chose
+
+Une dernière distinction, car les confondre provoque bien des inquiétudes
+inutiles. La **bande passante**, c'est la vitesse de votre ligne : ces 6 Mbit/s
+peuvent-ils seulement arriver, régulièrement, sans interruption. Les **données**,
+c'est le total qui s'accumule sur le mois.
+
+Une ligne fibre a la première en abondance et, en général, aucune limite sur les
+secondes. Une connexion mobile a souvent assez de vitesse et un plafond dur sur
+le total. Et un [lien Wi-Fi faible](/fr/blog/iptv-qui-fige-en-wifi/) peut échouer
+sur la première sans consommer plus des secondes qu'un lien parfait — qu'un flux
+se fige ne veut pas dire qu'il a cessé de vous coûter.
+
+Savoir laquelle des deux manque vous dit vers quel remède tendre la main : un
+meilleur chemin radio, ou un chiffre plus petit dans le tableau.

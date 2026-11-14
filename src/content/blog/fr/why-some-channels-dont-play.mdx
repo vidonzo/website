@@ -1,0 +1,135 @@
+---
+title: "Les codecs, pas la connexion : pourquoi une chaîne passe et pas la suivante"
+description: "Quand la majeure partie de la liste fonctionne et qu'une poignée de chaînes refuse, le réseau est rarement en cause. La panne tient le plus souvent à ce que votre appareil sait décoder."
+urlSlug: pourquoi-certaines-chaines-ne-se-lisent-pas
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["depannage", "technique"]
+keywords: ["chaîne iptv ne démarre pas", "hevc ne se lit pas", "iptv image sans son", "codec non pris en charge iptv"]
+heroImageAlt: "Une rangée de vignettes de chaînes dont deux sont grisées, et sous elles une puce de décodage à laquelle il manque deux blocs."
+---
+
+Il existe un schéma de panne qui envoie les gens devant leur box sans raison :
+quatre-vingt-dix et quelques chaînes passent parfaitement, et quatre ou cinq
+refusent — les mêmes quatre ou cinq, à chaque fois, à toute heure, en Wi-Fi comme
+en données mobiles.
+
+Cette constance est tout le diagnostic. Un problème de réseau est un problème de
+*temps* : il se déplace, empire le soir, frappe ce que vous êtes en train de
+regarder. Une panne qui poursuit les mêmes chaînes précises et disparaît dès que
+vous les ouvrez sur un autre appareil n'a rien à voir avec le réseau. Elle a à
+voir avec le décodage.
+
+## L'extension de fichier ne dit rien de la vidéo
+
+Un flux arrive dans un *conteneur* : `.ts`, une liste de segments `.m3u8`, ou
+quelque chose
+[qu'un protocole enveloppe](/fr/blog/protocoles-de-streaming-expliques/). Le
+conteneur est une boîte. Il dit comment les morceaux sont rangés, et absolument
+rien de ce qu'ils contiennent.
+
+À l'intérieur se trouvent au moins deux choses encodées séparément : une piste
+vidéo et une ou plusieurs pistes audio, chacune dans son propre *codec*. Votre
+appareil doit comprendre les deux. Il en comprend souvent une et pas l'autre —
+d'où des pannes plus étranges qu'un simple refus.
+
+## Les codecs vidéo, dans l'ordre où vous les rencontrerez
+
+**H.264 (AVC)** est le plancher universel. Tout téléphone, tablette et boîtier TV
+des quinze dernières années le décode en matériel. Une chaîne en H.264 qui ne se
+lit pas a un autre problème.
+
+**HEVC (H.265)**, c'est là que les ennuis commencent. Il divise la bande passante
+par deux à image égale, donc les fournisseurs l'utilisent pour les flux HD et 4K,
+et sa prise en charge est réellement inégale. Les téléphones récents s'en sortent
+en matériel sans sourciller. Les boîtiers TV bon marché le gèrent souvent à
+certaines définitions et profils et pas à d'autres — une distinction qu'aucune
+interface n'explique jamais, et la raison pour laquelle un même boîtier lit une
+chaîne HEVC et cale sur la suivante.
+
+**MPEG-2** est le cas hérité, encore porté par des flux issus d'infrastructures de
+diffusion plus anciennes. Il est ancien et peu exigeant, et les puces mobiles
+modernes ont discrètement abandonné sa prise en charge matérielle parce que plus
+rien d'autre n'en a besoin.
+
+**AV1** est efficace, plus récent, et rare en télévision en direct. Si vous le
+croisez, ce sera sur un appareil très récent — sinon, vous ne le croiserez pas.
+
+## La panne classique loge dans l'audio
+
+**AAC** est sûr partout. **AC-3 et E-AC-3** — Dolby Digital et Digital Plus — sont
+extrêmement répandus dans les flux de télévision, parce que c'est ce que la
+diffusion transporte, et ce sont l'explication habituelle du symptôme le plus
+déroutant de tous : une image parfaite et un silence total.
+
+Si une chaîne affiche la vidéo sans le son alors que les autres vont bien, ne
+regardez pas le volume. Regardez si le flux propose une deuxième piste audio :
+[changer de piste](/fr/blog/sous-titres-et-pistes-audio/) tombe souvent sur une
+solution de repli en AAC qui se met à jouer immédiatement.
+
+## Lire les symptômes
+
+| Ce qui se passe | Où ça a cassé |
+|---|---|
+| Le son passe, l'image reste noire | Codec vidéo non pris en charge, ou refusé par le décodeur |
+| L'image passe, aucun son du tout | Codec audio — le plus souvent AC-3 ou E-AC-3 |
+| Blocs verts, roses ou étalés | Le décodeur matériel a reçu du semi-pris-en-charge |
+| Lignes horizontales en peigne sur le mouvement | Source entrelacée, non désentrelacée |
+| Ça se lit mais saccade sans cesse, l'appareil chauffe | Repli sur le décodage logiciel |
+| Ça marche sur le téléphone, échoue sur le boîtier TV | Le boîtier a le jeu de décodeurs plus ancien et plus étroit |
+| Écran noir puis une erreur nette | Le décodeur n'a jamais démarré |
+
+L'avant-dernière ligne mérite d'être soulignée, car c'est le test qui clôt la
+plupart des discussions. **Ouvrez la chaîne récalcitrante sur un autre
+appareil.** Si elle s'y lit, votre playlist, votre accès et votre connexion n'ont
+rien d'anormal, et aucun réglage sur le premier appareil ne fera apparaître un
+décodeur que sa puce n'a pas.
+
+## Décodage matériel et logiciel, et l'arbitrage entre les deux
+
+Chaque appareil possède un bloc à fonction fixe qui décode une liste précise de
+formats à des définitions précises. Il est rapide, chauffe à peine l'appareil, et
+sa liste a été figée à la fabrication. Tout ce qui en sort doit être décodé en
+logiciel par le processeur — lequel encaisse presque tous les formats jamais
+inventés, au prix de la chaleur, de la batterie et, passé une certaine définition,
+de la simple faisabilité. Un téléphone qui décode du 1080p en logiciel peut s'en
+tirer. Le même téléphone ne décodera pas de la 4K en logiciel, et il le fera
+comprendre en quelques secondes.
+
+C'est la véritable explication de deux choses qui paraissent sinon magiques :
+pourquoi un boîtier TV de cinq ans échoue sur des chaînes qu'un téléphone de deux
+ans lit sans commentaire, et pourquoi un lecteur réussit là où un autre
+abandonne. Un lecteur bâti sur un décodeur logiciel large a un endroit où se
+rabattre. Vidonzo repose sur libmpv pour cette raison : décodage matériel là où
+la puce peut le porter, et derrière un moteur qui lit ce que des lecteurs plus
+étroits refusent.
+
+## L'entrelacement, l'artefact que personne ne nomme
+
+Certains flux sont encore en 1080**i** et non en 1080p : chaque image arrive sous
+forme de deux demi-images prises à des instants légèrement différents. Sur tout ce
+qui bouge — un panoramique, un ballon, une foule — le 1080i non désentrelacé
+montre un fin peignage horizontal sur les bords des objets en mouvement.
+
+Ce n'est pas un dommage, ce n'est pas votre connexion et ce n'est pas le codec.
+C'est une technique de diffusion vieille de soixante ans qui rencontre un écran
+progressif, et le remède appartient au désentrelaceur du lecteur — pas à quoi que
+ce soit que vous puissiez changer au flux.
+
+## Ce qu'aucun lecteur ne peut corriger
+
+Trois choses échappent tout simplement à l'application, et il vaut la peine de les
+connaître pour cesser de chercher :
+
+- **Un décodeur que votre puce n'a pas**, à la définition dont la chaîne a besoin.
+  Le repli logiciel étire la limite, mais n'abroge pas la physique.
+- **Un flux mal encodé à la source.** Si l'encodeur du fournisseur produit un flux
+  cassé, tous les lecteurs sur tous les appareils montreront les mêmes artefacts.
+- **Une chaîne simplement morte.** Un flux qui ne renvoie rien n'est pas un
+  problème de codec ; cela relève du
+  [diagnostic playlist et accès](/fr/blog/playlist-enregistree-mais-rien-ne-se-lit/).
+
+La frontière utile est celle-ci : **toutes** les chaînes qui échouent, c'est une
+question d'accès ou de réseau. **Certaines** chaînes qui échouent, de façon
+constante, sur un appareil, c'est une question de décodage — et dès l'instant où
+vous savez laquelle des deux vous avez, le remède cesse d'être une devinette.

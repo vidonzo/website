@@ -1,0 +1,131 @@
+---
+title: "Codecs, não conexão: por que um canal abre e o seguinte não"
+description: "Quando a maior parte da lista funciona e um punhado de canais recusa, raramente a culpa é da rede. A falha costuma estar no que o seu aparelho consegue decodificar."
+urlSlug: por-que-alguns-canais-nao-abrem
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["problemas", "engenharia"]
+keywords: ["canal iptv não abre", "hevc não reproduz", "iptv com imagem sem som", "codec não suportado iptv"]
+heroImageAlt: "Uma fileira de miniaturas de canais com duas esmaecidas e, abaixo, um chip decodificador ao qual faltam dois blocos."
+---
+
+Existe um padrão de falha que manda as pessoas para o roteador sem motivo:
+noventa e tantos canais abrem perfeitamente e quatro ou cinco recusam — os mesmos
+quatro ou cinco, sempre, em qualquer hora do dia, tanto no Wi-Fi quanto nos dados
+móveis.
+
+Essa constância é o diagnóstico inteiro. Problema de rede é problema de *tempo*:
+ele anda, piora à noite, atinge o que quer que você esteja assistindo. Uma falha
+que persegue os mesmos canais específicos e some quando você os abre em outro
+aparelho não tem nada a ver com a rede. Tem a ver com decodificação.
+
+## A extensão do arquivo não diz nada sobre o vídeo
+
+Uma transmissão chega dentro de um *contêiner*: `.ts`, uma lista de segmentos
+`.m3u8`, ou algo
+[que um protocolo embrulha](/pt/blog/protocolos-de-streaming-explicados/). O
+contêiner é uma caixa. Ele diz como as peças estão arrumadas e absolutamente nada
+sobre o que há dentro delas.
+
+Lá dentro há pelo menos duas coisas codificadas separadamente: uma faixa de vídeo
+e uma ou mais faixas de áudio, cada uma no seu próprio *codec*. Seu aparelho
+precisa entender as duas. Com frequência ele entende uma e não a outra — por isso
+as falhas saem mais estranhas do que uma recusa simples.
+
+## Codecs de vídeo, na ordem em que você vai encontrá-los
+
+**H.264 (AVC)** é o piso universal. Todo celular, tablet e caixinha de TV dos
+últimos quinze anos decodifica isso em hardware. Um canal em H.264 que não abre
+tem outro problema.
+
+**HEVC (H.265)** é onde a encrenca começa. Ele corta a banda pela metade para a
+mesma imagem, então provedores usam nas transmissões HD e 4K, e o suporte é
+genuinamente desigual. Celulares recentes resolvem em hardware sem piscar.
+Caixinhas de TV baratas muitas vezes suportam em algumas resoluções e perfis e em
+outros não — uma distinção que interface nenhuma jamais explica, e a razão de uma
+mesma caixinha reproduzir um canal HEVC e engasgar no seguinte.
+
+**MPEG-2** é o caso herdado, ainda carregado por transmissões que descendem de
+infraestrutura de difusão mais antiga. É antigo e pouco exigente, e os chips
+móveis modernos abandonaram silenciosamente o suporte em hardware porque mais nada
+precisa dele.
+
+**AV1** é eficiente, mais novo e raro em TV ao vivo. Se você encontrar, será num
+aparelho bem recente — ou não vai encontrar.
+
+## A falha clássica mora no áudio
+
+**AAC** é seguro em todo lugar. **AC-3 e E-AC-3** — Dolby Digital e Digital Plus —
+são extremamente comuns em transmissões de televisão, porque é o que a difusão
+carrega, e são a explicação habitual para o sintoma mais desconcertante de todos:
+imagem perfeita e silêncio absoluto.
+
+Se um canal reproduz vídeo sem som enquanto os outros vão bem, não olhe para o
+volume. Olhe se a transmissão oferece uma segunda faixa de áudio:
+[trocar de faixa](/pt/blog/legendas-e-faixas-de-audio/) frequentemente cai numa
+alternativa em AAC que toca na hora.
+
+## Lendo os sintomas
+
+| O que acontece | Onde quebrou |
+|---|---|
+| O som toca, a imagem fica preta | Codec de vídeo não suportado, ou recusado pelo decodificador |
+| A imagem aparece, som nenhum | Codec de áudio — normalmente AC-3 ou E-AC-3 |
+| Blocos verdes, rosa ou borrados | O decodificador de hardware recebeu algo meio suportado |
+| Linhas horizontais em pente no movimento | Fonte entrelaçada, sem desentrelaçamento |
+| Reproduz mas engasga sempre, e o aparelho esquenta | Caiu para decodificação por software |
+| Funciona no celular, falha na caixinha de TV | A caixinha tem o conjunto de decodificadores mais velho e estreito |
+| Tela preta e depois um erro limpo | O decodificador nem chegou a iniciar |
+
+A penúltima linha merece ênfase, porque é o teste que encerra quase toda
+discussão. **Abra o canal problemático em outro aparelho.** Se ele reproduz lá,
+não há nada de errado com a sua lista, o seu acesso ou a sua conexão, e nenhum
+ajuste no primeiro aparelho vai conjurar um decodificador que o chip dele não tem.
+
+## Decodificação por hardware e por software, e a troca entre elas
+
+Todo aparelho tem um bloco de função fixa que decodifica uma lista específica de
+formatos em resoluções específicas. É rápido, mal esquenta o aparelho, e sua
+lista foi congelada na fabricação. Tudo que fica de fora precisa ser decodificado
+por software na CPU — que aguenta quase todo formato já inventado, ao custo de
+calor, bateria e, passada certa resolução, pura viabilidade. Um celular
+decodificando 1080p por software pode se virar. O mesmo celular não vai
+decodificar 4K por software, e deixa isso claro em segundos.
+
+Essa é a explicação real de duas coisas que de outro modo parecem mágica: por que
+uma caixinha de TV de cinco anos falha em canais que um celular de dois anos
+reproduz sem comentar, e por que um player consegue onde outro desiste. Um player
+construído sobre um decodificador por software amplo tem para onde recuar. O
+Vidonzo é construído sobre libmpv exatamente por isso: decodificação por hardware
+onde o chip dá conta, e atrás um motor que reproduz o que players mais estreitos
+recusam.
+
+## O entrelaçamento, o artefato que ninguém nomeia
+
+Algumas transmissões ainda são 1080**i**, e não 1080p: cada quadro chega como dois
+meios quadros de instantes ligeiramente diferentes. Em tudo que se mexe — uma
+panorâmica, uma bola, uma multidão — o 1080i sem desentrelaçamento mostra um fino
+pentear horizontal nas bordas dos objetos em movimento.
+
+Não é dano, não é a sua conexão e não é o codec. É uma técnica de difusão de
+sessenta anos atrás encontrando uma tela progressiva, e o remédio pertence ao
+desentrelaçador do player — não a algo que você possa mudar na transmissão.
+
+## O que player nenhum resolve
+
+Três coisas estão simplesmente fora do alcance do app, e vale saber para você
+parar de procurar:
+
+- **Um decodificador que o seu chip não tem**, na resolução de que o canal
+  precisa. Recuar para software estica isso, mas não revoga a física.
+- **Uma transmissão mal codificada na origem.** Se o codificador do provedor está
+  produzindo uma transmissão quebrada, todo player em todo aparelho vai mostrar os
+  mesmos artefatos.
+- **Um canal simplesmente morto.** Uma transmissão que não devolve nada não é
+  problema de codec; isso pertence ao
+  [diagnóstico de lista e acesso](/pt/blog/lista-salva-mas-nada-reproduz/).
+
+A fronteira útil é esta: **todos** os canais falhando é uma pergunta de acesso ou
+de rede. **Alguns** canais falhando, de forma consistente, num aparelho, é uma
+pergunta de decodificação — e no momento em que você sabe qual das duas tem em
+mãos, o remédio deixa de ser chute.

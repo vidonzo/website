@@ -105,7 +105,23 @@
     "how-much-data-live-tv-uses": {
       "sourceLocale": "en",
       "locales": {
-        "en": "how-much-data-live-tv-uses"
+        "en": "how-much-data-live-tv-uses",
+        "fa": "مصرف-اینترنت-تلویزیون-زنده",
+        "ar": "كم-تستهلك-المشاهدة-من-البيانات",
+        "es": "cuantos-datos-consume-la-tv-en-directo",
+        "tr": "iptv-ne-kadar-veri-harciyor",
+        "fr": "combien-de-donnees-consomme-la-tv-en-direct",
+        "de": "wie-viel-daten-verbraucht-live-tv",
+        "pt": "quantos-dados-a-tv-ao-vivo-consome",
+        "ru": "сколько-трафика-тратит-эфир",
+        "id": "berapa-kuota-yang-dipakai-tv-langsung",
+        "it": "quanti-dati-consuma-la-tv-in-diretta",
+        "vi": "xem-truc-tiep-ton-bao-nhieu-dung-luong",
+        "pl": "ile-danych-zuzywa-telewizja-na-zywo",
+        "nl": "hoeveel-data-kost-live-tv",
+        "hi": "लाइव-टीवी-कितना-डेटा-खाता-है",
+        "bn": "লাইভ-টিভিতে-কত-ডেটা-খরচ",
+        "ja": "ライブ配信-の-データ通信量"
       }
     },
     "how-vidonzo-encrypts-your-playlists": {
@@ -161,7 +177,23 @@
     "iptv-on-iphone-and-ipad": {
       "sourceLocale": "en",
       "locales": {
-        "en": "iptv-on-iphone-and-ipad"
+        "en": "iptv-on-iphone-and-ipad",
+        "fa": "iptv-روی-آیفون-و-آیپد",
+        "ar": "iptv-على-الايفون-والايباد",
+        "es": "iptv-en-iphone-y-ipad",
+        "tr": "iphone-ve-ipad-de-iptv-izlemek",
+        "fr": "iptv-sur-iphone-et-ipad",
+        "de": "iptv-auf-iphone-und-ipad",
+        "pt": "iptv-no-iphone-e-ipad",
+        "ru": "iptv-на-iphone-и-ipad",
+        "id": "iptv-di-iphone-dan-ipad",
+        "it": "iptv-su-iphone-e-ipad",
+        "vi": "iptv-tren-iphone-va-ipad",
+        "pl": "iptv-na-iphone-i-ipad",
+        "nl": "iptv-op-iphone-en-ipad",
+        "hi": "आईफोन-और-आईपैड-पर-iptv",
+        "bn": "আইফোন-ও-আইপ্যাডে-iptv",
+        "ja": "iphone-ipad-で-iptv-を-見る"
       }
     },
     "iptv-player-on-android-tv": {
@@ -342,7 +374,23 @@
     "playlist-saved-but-nothing-plays": {
       "sourceLocale": "en",
       "locales": {
-        "en": "playlist-saved-but-nothing-plays"
+        "en": "playlist-saved-but-nothing-plays",
+        "fa": "پلی-لیست-ذخیره-شد-ولی-پخش-نمی-شود",
+        "ar": "القائمة-تحفظ-لكن-لا-تعمل",
+        "es": "la-lista-se-guarda-pero-no-reproduce",
+        "tr": "oynatma-listesi-eklendi-ama-acilmiyor",
+        "fr": "playlist-enregistree-mais-rien-ne-se-lit",
+        "de": "playlist-gespeichert-aber-nichts-laeuft",
+        "pt": "lista-salva-mas-nada-reproduz",
+        "ru": "плейлист-сохранен-но-ничего-не-играет",
+        "id": "playlist-tersimpan-tapi-tidak-diputar",
+        "it": "playlist-salvata-ma-non-parte-nulla",
+        "vi": "da-luu-danh-sach-nhung-khong-phat",
+        "pl": "playlista-zapisana-ale-nic-nie-odtwarza",
+        "nl": "afspeellijst-opgeslagen-maar-niets-speelt",
+        "hi": "प्लेलिस्ट-सेव-पर-कुछ-नहीं-चलता",
+        "bn": "প্লেলিস্ট-সেভ-হয়েও-চলছে-না",
+        "ja": "プレイリスト-は-入るのに-再生-できない"
       }
     },
     "set-up-your-first-playlist": {
@@ -473,7 +521,23 @@
     "why-some-channels-dont-play": {
       "sourceLocale": "en",
       "locales": {
-        "en": "why-some-channels-dont-play"
+        "en": "why-some-channels-dont-play",
+        "fa": "چرا-بعضی-کانال-ها-پخش-نمی-شوند",
+        "ar": "لماذا-لا-تعمل-بعض-القنوات",
+        "es": "por-que-algunos-canales-no-se-reproducen",
+        "tr": "bazi-kanallar-neden-acilmiyor",
+        "fr": "pourquoi-certaines-chaines-ne-se-lisent-pas",
+        "de": "warum-manche-sender-nicht-laufen",
+        "pt": "por-que-alguns-canais-nao-abrem",
+        "ru": "почему-не-работают-некоторые-каналы",
+        "id": "kenapa-sebagian-kanal-tidak-bisa-diputar",
+        "it": "perche-alcuni-canali-non-partono",
+        "vi": "vi-sao-mot-so-kenh-khong-phat",
+        "pl": "dlaczego-niektore-kanaly-nie-dzialaja",
+        "nl": "waarom-sommige-zenders-niet-spelen",
+        "hi": "कुछ-चैनल-क्यों-नहीं-चलते",
+        "bn": "কিছু-চ্যানেল-কেন-চলে-না",
+        "ja": "特定の-チャンネル-だけ-映らない"
       }
     },
     "xtream-codes-vs-m3u": {

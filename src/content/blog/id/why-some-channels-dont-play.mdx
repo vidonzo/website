@@ -1,0 +1,126 @@
+---
+title: "Kodek, bukan koneksi: kenapa satu kanal jalan dan kanal berikutnya tidak"
+description: "Ketika sebagian besar daftar berfungsi dan segelintir kanal menolak, jaringan jarang jadi penyebabnya. Kerusakannya biasanya pada apa yang bisa didekode perangkat Anda."
+urlSlug: kenapa-sebagian-kanal-tidak-bisa-diputar
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["pemecahan-masalah", "teknis"]
+keywords: ["kanal iptv tidak bisa diputar", "hevc tidak jalan", "iptv ada gambar tidak ada suara", "kodek tidak didukung iptv"]
+heroImageAlt: "Sederet ubin kanal dengan dua di antaranya diredupkan, dan di bawahnya cip dekoder yang kehilangan dua blok."
+---
+
+Ada satu pola kerusakan yang mengirim orang ke router tanpa alasan: sembilan puluh
+sekian kanal memutar dengan mulus, dan empat atau lima menolak — empat atau lima yang
+sama, setiap kali, pada jam berapa pun, baik di Wi-Fi maupun data seluler.
+
+Keajekan itulah seluruh diagnosisnya. Masalah jaringan adalah masalah *waktu*: ia
+berpindah, memburuk di malam hari, dan mengenai apa pun yang kebetulan Anda tonton.
+Kerusakan yang mengejar kanal-kanal tertentu yang sama dan lenyap begitu Anda membukanya
+di perangkat lain tidak ada hubungannya dengan jaringan. Hubungannya dengan pendekodean.
+
+## Ekstensi berkas tidak mengatakan apa pun tentang videonya
+
+Siaran tiba di dalam sebuah *kontainer*: `.ts`, daftar segmen `.m3u8`, atau sesuatu
+[yang dibungkus sebuah protokol](/id/blog/protokol-streaming-hls-dash-rtsp/).
+Kontainer itu kotak. Ia memberi tahu bagaimana potongan-potongan disusun, dan sama
+sekali tidak memberi tahu apa isi potongan itu.
+
+Di dalamnya ada setidaknya dua hal yang dikodekan terpisah: satu trek video dan satu
+atau lebih trek audio, masing-masing dengan *kodek*-nya sendiri. Perangkat Anda harus
+memahami keduanya. Dan sering kali ia memahami satu tetapi tidak yang lain — sebabnya
+kerusakan yang muncul lebih aneh daripada sekadar penolakan.
+
+## Kodek video, sesuai urutan Anda menjumpainya
+
+**H.264 (AVC)** adalah lantai universal. Setiap ponsel, tablet, dan kotak TV lima belas
+tahun terakhir mendekodenya di perangkat keras. Kanal H.264 yang tidak mau jalan punya
+masalah lain.
+
+**HEVC (H.265)** adalah tempat kerepotan dimulai. Ia memangkas separuh lebar pita untuk
+gambar yang sama, sehingga penyedia memakainya untuk siaran HD dan 4K, dan dukungannya
+benar-benar timpang. Ponsel baru menanganinya di perangkat keras tanpa berkedip. Kotak TV
+murah sering mendukungnya pada sebagian resolusi dan profil tetapi tidak pada yang lain —
+pembedaan yang tak pernah dijelaskan antarmuka mana pun, dan alasan sebuah kotak yang
+sama memutar satu kanal HEVC lalu tersedak di kanal berikutnya.
+
+**MPEG-2** adalah kasus warisan, masih dibawa siaran yang berasal dari infrastruktur
+penyiaran lama. Ia kuno dan tak menuntut, dan cip seluler modern diam-diam melepaskan
+dukungan perangkat kerasnya karena tak ada lagi yang membutuhkannya.
+
+**AV1** efisien, lebih baru, dan langka di televisi langsung. Kalau Anda menjumpainya,
+itu di perangkat yang sangat baru — atau Anda tidak akan menjumpainya sama sekali.
+
+## Kerusakan klasiknya bersarang di audio
+
+**AAC** aman di mana-mana. **AC-3 dan E-AC-3** — Dolby Digital dan Digital Plus — amat
+lazim pada siaran televisi, karena itulah yang dibawa penyiaran, dan keduanya adalah
+penjelasan biasa bagi gejala paling membingungkan dari semuanya: gambar sempurna dalam
+kesunyian total.
+
+Kalau sebuah kanal memutar video tanpa suara sementara kanal lain baik-baik saja, jangan
+lihat volumenya. Lihat apakah siaran itu menawarkan trek audio kedua;
+[berganti trek](/id/blog/takarir-dan-trek-audio-iptv/) sering mendarat pada alternatif
+AAC yang langsung berbunyi.
+
+## Membaca gejala
+
+| Yang terjadi | Di mana rusaknya |
+|---|---|
+| Suara jalan, gambar hitam | Kodek video tak didukung, atau ditolak dekoder |
+| Gambar jalan, suara sama sekali tak ada | Kodek audio — biasanya AC-3 atau E-AC-3 |
+| Blok hijau, merah muda, atau melembar | Dekoder perangkat keras diberi sesuatu yang setengah didukung |
+| Garis horizontal bergerigi saat ada gerakan | Sumber terjalin, tanpa penguraian jalinan |
+| Jalan tapi terus tersendat, perangkat panas | Jatuh ke pendekodean perangkat lunak |
+| Jalan di ponsel, gagal di kotak TV | Set dekoder kotak itu lebih tua dan lebih sempit |
+| Layar hitam, lalu galat yang rapi | Dekoder bahkan tak sempat mulai |
+
+Baris kedua dari bawah pantas ditegaskan, karena itulah uji yang mengakhiri hampir semua
+perdebatan. **Buka kanal yang rewel itu di perangkat lain.** Jika di sana ia memutar,
+tak ada yang salah dengan playlist, akses, maupun koneksi Anda, dan tak ada setelan di
+perangkat pertama yang bisa memunculkan dekoder yang tidak ada di cipnya.
+
+## Pendekodean perangkat keras dan perangkat lunak, dan pertukarannya
+
+Setiap perangkat punya blok berfungsi tetap yang mendekode daftar format tertentu pada
+resolusi tertentu. Cepat, nyaris tak memanaskan perangkat, dan daftarnya dibekukan sejak
+pabrik. Segala yang di luar itu harus didekode lewat perangkat lunak di CPU — yang
+sanggup menangani hampir setiap format yang pernah diciptakan, dengan harga panas,
+baterai, dan, melewati resolusi tertentu, kelayakan itu sendiri. Ponsel yang mendekode
+1080p lewat perangkat lunak mungkin sanggup. Ponsel yang sama tidak akan mendekode 4K
+lewat perangkat lunak, dan ia akan memperjelasnya dalam hitungan detik.
+
+Itulah penjelasan sebenarnya bagi dua hal yang selain itu tampak seperti sihir: mengapa
+kotak TV berusia lima tahun gagal pada kanal yang diputar ponsel berusia dua tahun tanpa
+komentar, dan mengapa satu pemutar berhasil di tempat pemutar lain menyerah. Pemutar yang
+dibangun di atas dekoder perangkat lunak yang luas punya tempat untuk mendarat. Vidonzo
+dibangun di atas libmpv justru karena ini: pendekodean perangkat keras di tempat cip
+sanggup, dan di belakangnya mesin yang memutar apa yang ditolak pemutar yang lebih sempit.
+
+## Penjalinan, artefak yang tak pernah disebut namanya
+
+Sebagian siaran masih 1080**i**, bukan 1080p: tiap bingkai tiba sebagai dua setengah
+bingkai dari momen yang sedikit berbeda. Pada apa pun yang bergerak — sapuan kamera,
+bola, kerumunan — 1080i yang tak diurai menampilkan sisir horizontal halus di tepi benda
+yang bergerak.
+
+Itu bukan kerusakan, bukan koneksi Anda, dan bukan kodeknya. Itu teknik penyiaran
+berumur enam puluh tahun yang bertemu layar progresif, dan obatnya adalah tugas pengurai
+jalinan pada pemutar — bukan sesuatu yang bisa Anda ubah pada siarannya.
+
+## Yang tak bisa diperbaiki pemutar mana pun
+
+Tiga hal berada di luar jangkauan aplikasi, dan layak diketahui agar Anda berhenti
+mencari:
+
+- **Dekoder yang tidak dimiliki cip Anda**, pada resolusi yang dibutuhkan kanal. Jatuh ke
+  perangkat lunak merentangkan batas itu, tetapi tidak membatalkan fisika.
+- **Siaran yang dikodekan buruk sejak sumbernya.** Jika pengodek penyedia menghasilkan
+  siaran yang rusak, setiap pemutar di setiap perangkat akan menampilkan artefak yang sama.
+- **Kanal yang memang sudah mati.** Siaran yang tidak mengembalikan apa pun bukan masalah
+  kodek; itu wilayah
+  [diagnosis playlist dan akses](/id/blog/playlist-tersimpan-tapi-tidak-diputar/).
+
+Batas yang berguna adalah ini: **semua** kanal gagal adalah pertanyaan tentang akses atau
+jaringan. **Sebagian** kanal gagal, secara ajek, di satu perangkat, adalah pertanyaan
+tentang pendekodean — dan begitu Anda tahu yang mana yang Anda hadapi, obatnya berhenti
+menjadi tebakan.

@@ -1,0 +1,147 @@
+---
+title: "Playlist gespeichert, aber nichts läuft: Diagnose der Reihe nach"
+description: "Eine leere Senderliste und ein Sender, der nicht startet, sind verschiedene Fehler mit verschiedenen Ursachen. So unterscheiden Sie sie, bevor Sie irgendetwas ändern."
+urlSlug: playlist-gespeichert-aber-nichts-laeuft
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["fehlerbehebung", "playlists"]
+keywords: ["iptv playlist lädt nicht", "iptv sender werden nicht angezeigt", "xtream login fehlgeschlagen", "m3u link funktioniert nicht"]
+heroImageAlt: "Eine Playlist, die als Stapel Seiten ankommt; eine Seite in der Mitte ist leer gezeichnet, während die anderen Zeilen tragen."
+---
+
+Die ärgerliche Variante dieses Problems ist die ohne Fehlermeldung. Die Quelle
+speichert. Die App wirkt zufrieden. Und dann ist entweder die Liste leer — oder
+die Liste ist tadellos und kein Sender, den Sie antippen, tut irgendetwas.
+
+Das sind nicht dieselben Fehler, und der schnellste Weg, einen Abend zu
+verschwenden, ist, sie als einen zu behandeln. Eine Playlist hinzuzufügen umfasst
+vier getrennte Schritte, von denen jeder auf eigene, erkennbare Weise scheitert:
+
+1. **Abruf** — die App fragt einen Server nach der Playlist.
+2. **Auswertung** — die App liest, was zurückkam.
+3. **Stream-Anfrage** — die App fragt nach dem Video eines Senders.
+4. **Dekodierung** — das Gerät macht daraus ein Bild.
+
+Finden Sie zuerst heraus, bei welchem Schritt Sie feststecken. Alles Folgende
+ergibt erst danach Sinn.
+
+## Schritt 1: Abruf — es kommt nichts an
+
+Das Kennzeichen ist ein Fehler in dem Moment, in dem Sie die Quelle speichern:
+ein Verbindungsfehler, ein Timeout oder eine Ablehnung, die schneller da ist, als
+Sie blinzeln können.
+
+**Der Link ist abgelaufen oder wurde gewechselt.** Anbieter ändern Hostnamen und
+geben Links neu aus, manchmal nach Plan, manchmal ohne Vorwarnung. Dass eine URL
+letzten Monat funktionierte und heute scheitert, ohne dass sich bei Ihnen etwas
+geändert hat, ist der Normalfall, nicht die Ausnahme.
+
+**Der Host ist minimal falsch geschrieben.** Bei Xtream will das Hostfeld exakt
+das, was Ihr Anbieter Ihnen gegeben hat — Schema und Port inklusive, sonst
+nichts. Die zwei häufigen Fehler: eine aus dem Browser kopierte Adresse, die
+unterwegs einen Pfad aufgeschnappt hat, und ein hinzugefügter oder entfernter
+Schrägstrich am Ende. Auch `http://` und `https://` sind nicht austauschbar; ein
+Server, der auf dem einen lauscht, antwortet auf dem anderen schlicht nicht.
+
+**Der Name löst nicht auf, oder der Host ist aus diesem Netz nicht erreichbar.**
+Probieren Sie dieselbe Quelle in einer anderen Verbindung — Mobilfunk statt
+heimischem WLAN ist der schnellste Test. Funktioniert es im einen und im anderen
+nicht, ist an Ihrer Playlist nichts falsch, und ein Proxy ist genau das Werkzeug,
+das es dafür gibt.
+
+## Schritt 2: Auswertung — es kam etwas an, aber keine Playlist
+
+Das Kennzeichen ist hier das leise: Die Quelle speichert scheinbar problemlos,
+und die Senderliste ist leer oder fast leer.
+
+Meist antwortet der Server hier mit einer *Fehlerseite* statt mit einer Playlist.
+Ein abgelaufenes Abo, ein überschrittenes Limit oder ein vertippter Benutzername
+erzeugt oft eine völlig gültige HTTP-Antwort, die genau das in HTML mitteilt. Die
+App hat etwas abgerufen, also war der Abruf erfolgreich; Sender waren keine darin,
+also ist die Liste leer. Diese Kombination — Speichern erfolgreich, null Sender —
+zeigt fast immer hierhin.
+
+Das andere Symptom dieses Schritts ist rein optisch und unverkennbar: Alle Sender
+sind da, aber die Namen sind zu Fragezeichen und Zeichensalat zerfallen. Das ist
+eine Zeichensatz-Unstimmigkeit, und sie ist
+[der gesamte Unterschied zwischen M3U und M3U8](/de/blog/m3u-oder-m3u8/).
+
+## Schritt 3: Stream-Anfrage — die Liste ist perfekt, nichts startet
+
+Diese Kategorie fällt am schwersten, weil alles *richtig aussieht*. Die Liste ist
+vollständig, die Kategorien gefüllt, die Logos geladen. Sie tippen einen Sender
+an, bekommen einen Ladekreis, dann nichts — und entscheidend: **jeder** Sender
+verhält sich identisch.
+
+Diese Gleichförmigkeit ist die Diagnose. Wenn alle Sender auf dieselbe Weise und
+gleich schnell scheitern, liegt das Problem an Ihrem Zugang, nicht an einem
+Stream.
+
+**Jemand anders schaut gerade.** Abos haben ein Limit gleichzeitiger
+Verbindungen, oft eins oder zwei. Hält ein anderes Gerät im Haus die Verbindung —
+oder eines, das Sie in einem anderen Zimmer laufen ließen —, wird Ihr Sender
+abgewiesen. Das ist die mit Abstand häufigste Ursache für „die Liste ist da und
+nichts läuft", und sie ist unsichtbar, weil nichts es Ihnen sagt.
+
+**Das Abo ist ausgelaufen.** Manche Server liefern die Senderliste weiter, wenn
+der Zugang abgelaufen ist, und verweigern nur die Streams. Die Liste, auf die Sie
+schauen, kann eine Erinnerung sein.
+
+**Der Zugang ist an einen Ort gebunden, an dem Sie nicht sind.** Manche Anbieter
+koppeln den Zugriff an eine Adresse oder Region; ein Stream, der zu Hause läuft,
+wird in einer anderen Verbindung abgewiesen, während die Liste normal lädt.
+
+**Alles steht, aber der Server ist überlastet.** Am Zeitverlauf zu erkennen: Es
+häuft sich abends, trifft beliebte Sender zuerst und sieht eher nach
+[Ruckeln als nach Ablehnung](/de/blog/iptv-ruckeln-beheben/) aus.
+
+## Schritt 4: Dekodierung — das meiste läuft, einiges nicht
+
+Wenn die Liste läuft und nur bestimmte Sender nicht, haben Sie das Gebiet dieses
+Artikels verlassen. Ein Fehler, der *manche* Sender trifft und andere nicht, ist
+fast nie der Zugang und fast nie das Netz — er betrifft,
+[was Ihr Gerät dekodieren kann](/de/blog/warum-manche-sender-nicht-laufen/).
+
+## Die Symptomtabelle
+
+| Was Sie sehen | Der gescheiterte Schritt |
+|---|---|
+| Fehler direkt beim Speichern der Quelle | Abruf |
+| Quelle speichert, Liste ist leer | Auswertung — meist eine Fehlerseite |
+| Sendernamen sind zerschossen | Auswertung — Zeichensatz |
+| Volle Liste, jeder Sender scheitert sofort | Stream-Anfrage — meist das Verbindungslimit |
+| Volle Liste, abends stockt alles | Stream-Anfrage — Serverlast |
+| Die meisten Sender laufen, einige verweigern | Dekodierung |
+
+## Was ändern, und in welcher Reihenfolge
+
+Ändern Sie eines nach dem anderen und testen Sie nach jedem Schritt. Grob danach
+sortiert, wie oft es die Antwort ist:
+
+1. **Beenden Sie die Wiedergabe überall sonst** und versuchen Sie es erneut.
+   Geben Sie die Verbindung frei, bevor Sie irgendetwas anderes anfassen.
+2. **Geben Sie die Quelle von Hand ein** statt sie einzufügen, mit Blick auf den
+   Schrägstrich am Ende und das Schema.
+3. **Testen Sie in einem anderen Netz.** Das trennt Sie-und-Ihren-Provider in
+   einem Schritt von Ihrem Anbieter.
+4. **Fragen Sie Ihren Anbieter, ob sich der Link geändert hat.** Keine Niederlage
+   — Linkwechsel sind Routine, und keine noch so gründliche Fehlersuche bei Ihnen
+   behebt sie.
+
+## Was der Player steuert und was nicht
+
+Ein Player kann keinen Zugang herbeizaubern, der ihm verweigert wurde, und sollte
+auch nicht so tun: Das ehrliche Verhalten ist ein klares Scheitern statt eines
+Ladekreises, der nie zu einem Ende kommt.
+
+Was er kann, ist die Diagnose ermöglichen. Mehrere Quellen nebeneinander zu
+halten, erlaubt es, eine gegen die andere zu prüfen statt zu raten. Ein
+einstellbarer Cache lässt Sie Latenz gegen Stabilität tauschen, wenn eine
+Leitung nur schwach und nicht kaputt ist. Proxy-Unterstützung bringt Sie an einem
+Netz vorbei, das den Host blockiert — nicht an einem Anbieter, der Sie abweist.
+Und automatisches Wiederaufsetzen bedeutet, dass eine drei Sekunden abgerissene
+Verbindung wieder in den Stream findet, statt Sie in eine Liste zurückzuwerfen.
+
+Nichts davon repariert ein abgelaufenes Abo. Es ist der Unterschied dazwischen,
+zu wissen, welcher der vier Schritte gescheitert ist — und wahllos Einstellungen
+zu ändern, bis irgendetwas passiert.

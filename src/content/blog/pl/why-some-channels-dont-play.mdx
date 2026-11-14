@@ -1,0 +1,123 @@
+---
+title: "Kodeki, nie łącze: dlaczego jeden kanał działa, a następny nie"
+description: "Kiedy większość listy działa, a garstka kanałów odmawia, sieć rzadko bywa winna. Usterka tkwi zwykle w tym, co twoje urządzenie potrafi zdekodować."
+urlSlug: dlaczego-niektore-kanaly-nie-dzialaja
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["diagnostyka", "technikalia"]
+keywords: ["kanał iptv nie działa", "hevc nie odtwarza się", "iptv jest obraz nie ma dźwięku", "kodek nieobsługiwany iptv"]
+heroImageAlt: "Rząd kafelków kanałów, dwa z nich wyszarzone, a pod nimi układ dekodera, któremu brakuje dwóch bloków."
+---
+
+Istnieje wzorzec awarii, który bez powodu wysyła ludzi pod router: dziewięćdziesiąt kilka
+kanałów odtwarza się bez zarzutu, a cztery czy pięć odmawia — te same cztery czy pięć, za
+każdym razem, o dowolnej porze doby, zarówno przez Wi-Fi, jak i przez dane komórkowe.
+
+Właśnie ta stałość jest całą diagnozą. Problem sieciowy to problem *czasu*: wędruje,
+nasila się wieczorami i uderza w to, co akurat oglądasz. Awaria, która chodzi za tymi
+samymi konkretnymi kanałami i znika, gdy otworzysz je na innym urządzeniu, nie ma z siecią
+nic wspólnego. Ma wspólne z dekodowaniem.
+
+## Rozszerzenie pliku nie mówi nic o obrazie
+
+Strumień przychodzi w *kontenerze*: `.ts`, lista segmentów `.m3u8` albo coś,
+[co owija protokół](/pl/blog/protokoly-streamingu-hls-dash-rtsp/). Kontener to pudełko.
+Mówi, jak ułożone są kawałki, i zupełnie nic o tym, co jest w środku.
+
+W środku są co najmniej dwie osobno zakodowane rzeczy: ścieżka wideo oraz jedna lub więcej
+ścieżek dźwiękowych, każda we własnym *kodeku*. Twoje urządzenie musi rozumieć obie. I
+często rozumie jedną, a drugiej nie — dlatego awarie wychodzą dziwniejsze niż zwykła
+odmowa.
+
+## Kodeki wideo w kolejności, w jakiej je spotkasz
+
+**H.264 (AVC)** to uniwersalna podłoga. Każdy telefon, tablet i przystawka telewizyjna z
+ostatnich piętnastu lat dekoduje go sprzętowo. Kanał w H.264, który nie działa, ma inny
+problem.
+
+**HEVC (H.265)** to miejsce, gdzie zaczynają się kłopoty. Zmniejsza o połowę pasmo przy
+tym samym obrazie, więc dostawcy używają go do strumieni HD i 4K, a wsparcie jest
+naprawdę nierówne. Nowsze telefony obsługują go sprzętowo bez mrugnięcia okiem. Tanie
+przystawki często wspierają go w niektórych rozdzielczościach i profilach, a w innych nie
+— rozróżnienie, którego żaden interfejs nigdy nie tłumaczy, i powód, dla którego ta sama
+przystawka odtwarza jeden kanał HEVC i dławi się na następnym.
+
+**MPEG-2** to przypadek zaszłości, wciąż obecny w strumieniach wywodzących się ze
+starszej infrastruktury nadawczej. Jest wiekowy i niewymagający, a nowoczesne układy
+mobilne po cichu porzuciły jego wsparcie sprzętowe, bo nic innego już go nie potrzebuje.
+
+**AV1** jest wydajny, nowszy i rzadki w telewizji na żywo. Jeśli go spotkasz, to na bardzo
+świeżym urządzeniu — albo nie spotkasz go wcale.
+
+## Klasyczna usterka mieszka w dźwięku
+
+**AAC** jest bezpieczny wszędzie. Natomiast **AC-3 i E-AC-3** — Dolby Digital i Digital
+Plus — są niezwykle powszechne w strumieniach telewizyjnych, bo to właśnie niesie przekaz
+nadawczy, i stanowią zwykłe wyjaśnienie najbardziej mylącego objawu ze wszystkich:
+idealnego obrazu przy całkowitej ciszy.
+
+Jeśli jeden kanał daje obraz bez dźwięku, a pozostałe są w porządku, nie patrz na
+głośność. Sprawdź, czy strumień oferuje drugą ścieżkę dźwiękową;
+[przełączenie ścieżki](/pl/blog/napisy-i-sciezki-audio/) często trafia na alternatywę w
+AAC, która odzywa się natychmiast.
+
+## Czytanie objawów
+
+| Co się dzieje | Gdzie pękło |
+|---|---|
+| Dźwięk gra, obraz czarny | Kodek wideo nieobsługiwany albo odrzucony przez dekoder |
+| Obraz jest, dźwięku brak zupełnie | Kodek audio — zwykle AC-3 lub E-AC-3 |
+| Zielone, różowe albo rozmazane bloki | Dekoder sprzętowy dostał coś obsługiwane połowicznie |
+| Poziome grzebienie przy ruchu | Materiał z przeplotem, bez usunięcia przeplotu |
+| Odtwarza, ale ciągle się zacina, urządzenie gorące | Zeszło na dekodowanie programowe |
+| Działa na telefonie, zawodzi na przystawce | Przystawka ma starszy i węższy zestaw dekoderów |
+| Czarny ekran, a potem czysty błąd | Dekoder w ogóle się nie uruchomił |
+
+Przedostatni wiersz zasługuje na podkreślenie, bo to test kończący niemal każdą dyskusję.
+**Otwórz oporny kanał na innym urządzeniu.** Jeśli tam się odtwarza, z twoją playlistą,
+dostępem i połączeniem wszystko jest w porządku, a żadne ustawienie na pierwszym
+urządzeniu nie wyczaruje dekodera, którego nie ma w jego układzie.
+
+## Dekodowanie sprzętowe i programowe oraz wymiana między nimi
+
+Każde urządzenie ma blok o stałej funkcji, który dekoduje konkretną listę formatów w
+konkretnych rozdzielczościach. Jest szybki, ledwie grzeje urządzenie, a jego lista została
+zamrożona przy produkcji. Wszystko poza nią trzeba dekodować programowo na procesorze —
+który udźwignie niemal każdy kiedykolwiek wymyślony format, kosztem ciepła, baterii, a po
+przekroczeniu pewnej rozdzielczości samej wykonalności. Telefon dekodujący 1080p
+programowo może sobie poradzić. Ten sam telefon nie zdekoduje 4K programowo i da to jasno
+do zrozumienia w kilka sekund.
+
+To prawdziwe wyjaśnienie dwóch rzeczy, które inaczej wyglądają jak magia: dlaczego
+pięcioletnia przystawka zawodzi na kanałach, które dwuletni telefon odtwarza bez
+komentarza, i dlaczego jeden odtwarzacz daje radę tam, gdzie inny się poddaje. Odtwarzacz
+zbudowany na szerokim dekoderze programowym ma na czym wylądować. Vidonzo jest zbudowany
+na libmpv właśnie dlatego: dekodowanie sprzętowe tam, gdzie układ je udźwignie, a za nim
+silnik, który odtwarza to, co węższe odtwarzacze odrzucają.
+
+## Przeplot — artefakt, którego nikt nie nazywa
+
+Część strumieni to wciąż 1080**i**, a nie 1080p: każda klatka przychodzi jako dwie
+półklatki z nieco różnych chwil. Wszędzie tam, gdzie jest ruch — panorama kamery, piłka,
+tłum — nieusunięty przeplot pokazuje drobny poziomy grzebień na krawędziach poruszających
+się obiektów.
+
+To nie uszkodzenie, nie twoje łącze i nie kodek. To sześćdziesięcioletnia technika
+nadawcza spotykająca ekran progresywny, a lekarstwo należy do układu usuwającego przeplot
+w odtwarzaczu — nie do czegokolwiek, co możesz zmienić w strumieniu.
+
+## Czego żaden odtwarzacz nie naprawi
+
+Trzy rzeczy są po prostu poza zasięgiem aplikacji i warto je znać, żeby przestać szukać:
+
+- **Dekoder, którego nie ma w twoim układzie**, w rozdzielczości, jakiej wymaga kanał.
+  Zejście na programowe rozciąga tę granicę, ale nie uchyla fizyki.
+- **Strumień źle zakodowany u źródła.** Jeśli koder dostawcy produkuje zepsuty strumień,
+  każdy odtwarzacz na każdym urządzeniu pokaże te same artefakty.
+- **Kanał, który po prostu nie żyje.** Strumień, który nic nie zwraca, to nie problem
+  kodeka; to teren
+  [diagnostyki playlisty i dostępu](/pl/blog/playlista-zapisana-ale-nic-nie-odtwarza/).
+
+Użyteczna granica brzmi tak: zawodzą **wszystkie** kanały — pytanie o dostęp albo o sieć.
+Zawodzą **niektóre**, konsekwentnie, na jednym urządzeniu — pytanie o dekodowanie. A w
+chwili, gdy wiesz, z którym z nich masz do czynienia, lekarstwo przestaje być zgadywanką.

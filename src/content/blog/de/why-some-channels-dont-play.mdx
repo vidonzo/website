@@ -1,0 +1,136 @@
+---
+title: "Codecs statt Verbindung: warum ein Sender läuft und der nächste nicht"
+description: "Wenn der Großteil der Liste läuft und eine Handvoll Sender sich weigert, ist selten das Netz schuld. Der Fehler liegt meist darin, was Ihr Gerät dekodieren kann."
+urlSlug: warum-manche-sender-nicht-laufen
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["fehlerbehebung", "technik"]
+keywords: ["iptv sender startet nicht", "hevc wird nicht abgespielt", "iptv bild aber kein ton", "iptv codec nicht unterstützt"]
+heroImageAlt: "Eine Reihe Senderkacheln, zwei davon ausgegraut, darunter ein Dekoder-Chip, dem zwei Blöcke fehlen."
+---
+
+Es gibt ein Fehlermuster, das Menschen ohne Grund an ihren Router schickt:
+Neunzig und mehr Sender laufen tadellos, und vier oder fünf verweigern sich —
+dieselben vier oder fünf, jedes Mal, zu jeder Tageszeit, im WLAN wie im
+Mobilfunk.
+
+Genau diese Beständigkeit ist die Diagnose. Ein Netzproblem ist ein
+*Zeitproblem*: Es wandert, wird abends schlimmer und trifft, was Sie gerade
+schauen. Ein Fehler, der denselben bestimmten Sendern folgt und verschwindet,
+sobald Sie sie auf einem anderen Gerät öffnen, hat mit dem Netz nichts zu tun.
+Er hat mit Dekodierung zu tun.
+
+## Die Dateiendung sagt nichts über das Video
+
+Ein Stream kommt in einem *Container* an — `.ts`, eine `.m3u8`-Segmentliste oder
+etwas, [worum ein Protokoll sich legt](/de/blog/streaming-protokolle-erklaert/).
+Der Container ist eine Kiste. Er sagt, wie die Teile angeordnet sind, und
+überhaupt nichts darüber, was in ihnen steckt.
+
+Darin stecken mindestens zwei getrennt kodierte Dinge: eine Videospur und eine
+oder mehrere Tonspuren, jede in ihrem eigenen *Codec*. Ihr Gerät muss beide
+verstehen. Häufig versteht es das eine und das andere nicht — weshalb die Fehler
+seltsamer ausfallen als eine schlichte Verweigerung.
+
+## Video-Codecs, in der Reihenfolge, in der sie Ihnen begegnen
+
+**H.264 (AVC)** ist der universelle Boden. Jedes Telefon, Tablet und jede TV-Box
+der letzten fünfzehn Jahre dekodiert das in Hardware. Ein H.264-Sender, der nicht
+läuft, hat ein anderes Problem.
+
+**HEVC (H.265)** ist, wo der Ärger beginnt. Es halbiert die Bandbreite bei
+gleichem Bild, weshalb Anbieter es für HD- und 4K-Streams nutzen — und die
+Unterstützung ist wirklich uneinheitlich. Neuere Telefone erledigen das in
+Hardware, ohne mit der Wimper zu zucken. Günstige Fernsehboxen unterstützen es
+oft in manchen Auflösungen und Profilen und in anderen nicht — ein Unterschied,
+den keine Oberfläche je erklärt, und der Grund, warum eine Box einen HEVC-Sender
+abspielt und beim nächsten aussteigt.
+
+**MPEG-2** ist der Altfall, noch getragen von Streams, die aus älterer
+Rundfunktechnik stammen. Es ist uralt und anspruchslos, und moderne Mobilchips
+haben die Hardware-Unterstützung stillschweigend fallen lassen, weil sonst nichts
+sie mehr braucht.
+
+**AV1** ist effizient, neuer und im Live-Fernsehen selten. Wenn es Ihnen begegnet,
+dann auf einem sehr neuen Gerät — oder gar nicht.
+
+## Der klassische Fehler sitzt beim Ton
+
+**AAC** ist überall sicher. **AC-3 und E-AC-3** — Dolby Digital und Digital Plus
+— sind bei Fernsehstreams außerordentlich verbreitet, weil der Rundfunk das
+transportiert, und sie sind die übliche Erklärung für das verwirrendste Symptom
+überhaupt: ein perfektes Bild bei völliger Stille.
+
+Wenn ein Sender Video ohne Ton abspielt, während andere Sender in Ordnung sind,
+schauen Sie nicht auf die Lautstärke. Schauen Sie, ob der Stream eine zweite
+Tonspur anbietet;
+[ein Spurwechsel](/de/blog/untertitel-und-tonspuren/) landet häufig auf einer
+AAC-Alternative, die sofort läuft.
+
+## Die Symptome lesen
+
+| Was passiert | Wo es brach |
+|---|---|
+| Ton läuft, Bild bleibt schwarz | Video-Codec nicht unterstützt oder vom Dekoder abgelehnt |
+| Bild läuft, überhaupt kein Ton | Ton-Codec — meist AC-3 oder E-AC-3 |
+| Grüne, rosa oder verschmierte Blöcke | Hardware-Dekoder bekam etwas halb Unterstütztes |
+| Kammartige Querstreifen bei Bewegung | Halbbildquelle, nicht entflechtet |
+| Läuft, ruckelt aber ständig, Gerät wird heiß | Fällt auf Software-Dekodierung zurück |
+| Läuft auf dem Telefon, scheitert auf der TV-Box | Die Box hat den älteren, schmaleren Dekodersatz |
+| Schwarzes Bild, dann ein klarer Fehler | Dekoder ließ sich gar nicht erst starten |
+
+Die vorletzte Zeile verdient Nachdruck, weil sie der Test ist, der die meisten
+Diskussionen beendet. **Öffnen Sie den streikenden Sender auf einem anderen
+Gerät.** Läuft er dort, ist an Ihrer Playlist, Ihrem Zugang und Ihrer Verbindung
+nichts falsch, und keine Einstellung auf dem ersten Gerät wird einen Dekoder
+herbeizaubern, den dessen Chip nicht hat.
+
+## Hardware- und Software-Dekodierung, und der Handel dazwischen
+
+Jedes Gerät hat einen fest verdrahteten Block, der eine bestimmte Liste von
+Formaten in bestimmten Auflösungen dekodiert. Er ist schnell, erwärmt das Gerät
+kaum, und seine Liste wurde bei der Fertigung eingefroren. Alles außerhalb davon
+muss in Software auf der CPU dekodiert werden — die fast jedes je erdachte Format
+bewältigt, um den Preis von Wärme, Akku und, ab einer gewissen Auflösung, purer
+Machbarkeit. Ein Telefon, das 1080p in Software dekodiert, mag klarkommen.
+Dasselbe Telefon wird 4K nicht in Software dekodieren, und es macht das binnen
+Sekunden deutlich.
+
+Das ist die eigentliche Erklärung für zwei Dinge, die sonst wie Zauberei wirken:
+warum eine fünf Jahre alte TV-Box an Sendern scheitert, die ein zwei Jahre altes
+Telefon kommentarlos abspielt — und warum ein Player dort Erfolg hat, wo ein
+anderer aufgibt. Ein Player, der auf einem breiten Software-Dekoder steht, hat
+etwas, worauf er zurückfallen kann. Vidonzo baut aus diesem Grund auf libmpv:
+Hardware-Dekodierung, wo der Chip sie tragen kann, und dahinter eine Engine, die
+abspielt, was schmalere Player verweigern.
+
+## Halbbilder, das Artefakt, das niemand benennt
+
+Manche Streams sind noch 1080**i** statt 1080p: Jedes Bild kommt als zwei
+Halbbilder aus leicht verschiedenen Momenten. Bei allem, was sich bewegt — ein
+Kameraschwenk, ein Ball, eine Menge — zeigt nicht entflochtenes 1080i feine
+Querstreifen an den Kanten bewegter Objekte.
+
+Das ist kein Schaden, nicht Ihre Verbindung und nicht der Codec. Es ist eine
+sechzig Jahre alte Rundfunktechnik, die auf ein progressives Display trifft, und
+die Abhilfe gehört dem Deinterlacer des Players — nicht irgendetwas, das Sie am
+Stream ändern könnten.
+
+## Was kein Player beheben kann
+
+Drei Dinge liegen schlicht außerhalb der Reichweite der App, und es lohnt sich,
+sie zu kennen, damit Sie aufhören zu suchen:
+
+- **Ein Dekoder, den Ihr Chip nicht hat**, in der Auflösung, die der Sender
+  braucht. Der Software-Rückfall dehnt das, hebt aber die Physik nicht auf.
+- **Ein an der Quelle schlecht kodierter Stream.** Wenn der Encoder des Anbieters
+  einen kaputten Stream produziert, zeigt jeder Player auf jedem Gerät dieselben
+  Artefakte.
+- **Ein Sender, der schlicht tot ist.** Ein Stream, der nichts zurückgibt, ist
+  kein Codec-Problem; das gehört zur
+  [Playlist- und Zugangsdiagnose](/de/blog/playlist-gespeichert-aber-nichts-laeuft/).
+
+Die nützliche Grenze lautet: **Alle** Sender scheitern — eine Frage von Zugang
+oder Netz. **Manche** Sender scheitern, beständig, auf einem Gerät — eine Frage
+der Dekodierung. Und sobald Sie wissen, welche der beiden Sie haben, hört die
+Abhilfe auf, ein Ratespiel zu sein.

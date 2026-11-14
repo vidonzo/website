@@ -1,0 +1,121 @@
+---
+title: "Một giờ xem trực tiếp thực sự tốn bao nhiêu dung lượng"
+description: "Chỉ bitrate mới quan trọng, và phép tính gói gọn trong một dòng. Một giờ tốn bao nhiêu ở từng mức chất lượng, và vì sao luồng trực tiếp không thể tiết kiệm."
+urlSlug: xem-truc-tiep-ton-bao-nhieu-dung-luong
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["phát lại", "kỹ thuật"]
+keywords: ["iptv tốn bao nhiêu dung lượng", "một giờ streaming tốn bao nhiêu gb", "iptv dùng data 4g", "xem tivi online tốn data"]
+heroImageAlt: "Đồng hồ dung lượng vẽ như một thanh đang đầy dần bên cạnh luồng đang phát; thanh dâng lên đều đặn khi hình ảnh chạy."
+---
+
+Độ phân giải là con số ai cũng nhắc và là con số sai để dựa vào mà tính. Một luồng
+1080p có thể là 4 Mbps hoặc 9 Mbps tùy cách mã hóa — và hai mức đó ngốn của bạn lượng
+dữ liệu rất khác nhau cho một hình ảnh trông y hệt nhau.
+
+Con số quyết định hóa đơn của bạn là **bitrate**: luồng đó mang bao nhiêu bit mỗi giây.
+Mọi thứ khác đều suy ra từ đó.
+
+## Phép tính, trong một dòng
+
+Nhân bitrate tính bằng Mbps với **450**, bạn có số megabyte mỗi giờ.
+
+Toàn bộ phép tính chỉ có vậy. Luồng 6 Mbps là 2.700 MB — khoảng 2,7 GB — cho mỗi giờ nó
+chạy. (Tính theo gigabyte thập phân mà nhà mạng dùng, không phải nhị phân mà trình quản
+lý tệp hiển thị.)
+
+| Luồng điển hình | Bitrate | Mỗi giờ | Hai giờ |
+|---|---|---|---|
+| SD, quanh 480p | ~1,5 Mbps | ~0,7 GB | ~1,4 GB |
+| 720p | ~3 Mbps | ~1,4 GB | ~2,7 GB |
+| 1080p, thông thường | ~6 Mbps | ~2,7 GB | ~5,4 GB |
+| 1080p, bitrate cao | ~8 Mbps | ~3,6 GB | ~7,2 GB |
+| 4K | ~20 Mbps | ~9 GB | ~18 GB |
+
+Kênh trực tiếp dao động nhiều hơn bảng này gợi ý, nhất là lệch lên ở thể thao, nơi
+chuyển động nhanh buộc bộ mã hóa phải tiêu nhiều bit hơn. Hãy coi các con số là đúng bậc
+độ lớn, chứ không phải một bản báo giá.
+
+Ba giờ 1080p mỗi ngày là khoảng 8 GB, tức xấp xỉ **240 GB mỗi tháng** — lý do câu hỏi
+này thôi trừu tượng ngay khi kết nối có giới hạn.
+
+## Vì sao luồng trực tiếp không thể tiết kiệm
+
+Dịch vụ theo yêu cầu mang theo nhiều bản mã hóa của cùng một bộ phim và tụt xuống bản nhỏ
+hơn khi đường truyền đuối. Vì thế ứng dụng streaming sống sót qua Wi-Fi tệ bằng cách mờ
+đi thay vì dừng lại.
+
+Kênh trực tiếp thường không có cái thang đó. Chỉ có một bản mã hóa, làm một lần, gửi cho
+tất cả mọi người. Không có bản nhỏ hơn để lùi về, nên khi đường truyền không kham nổi
+bitrate, luồng không mềm đi mà [đứng lại](/vi/blog/khac-phuc-iptv-giat-lag/). Với bất cứ
+ai có kết nối hạn chế, đây là khác biệt nặng ký nhất giữa
+[trình phát và dịch vụ streaming](/vi/blog/trinh-phat-iptv-va-ung-dung-streaming/), và
+không phải thứ trình phát sửa được. Nó chỉ có đúng thứ luồng phát đưa cho.
+
+Ở đâu nhà cung cấp có cùng một kênh ở nhiều mức chất lượng, lựa chọn ấy đáng để đi tìm.
+Đó là đòn bẩy duy nhất thay đổi con số một cách đáng kể.
+
+## Phần dữ liệu còn lại đi đâu
+
+Hơn 95% là video. Các thành phần khác chỉ đáng biết để bạn thôi nghi ngờ chúng:
+
+- **Lịch phát sóng** là một tệp văn bản, nén lại thường vài megabyte, tải một hai lần mỗi
+  ngày. [Kích thước của nó](/vi/blog/epg-la-gi-lich-phat-song/) chẳng nghĩa lý gì bên
+  cạnh hai mươi phút video.
+- **Logo kênh và ảnh bìa** đến một lượt trong lần đầu bạn lướt một danh sách lớn, rồi
+  nằm trong bộ nhớ đệm. Thấy một lần, không bao giờ thấy nữa.
+- **Lưu lượng quảng cáo và phân tích**, ở những trình phát mang theo chúng, nhỏ về con số
+  tuyệt đối nhưng tệ hơn kích thước của nó gợi ý, vì nó tranh chỗ với video trên một
+  đường truyền vốn đã chật vật.
+  [Một trình phát không có cả hai](/vi/blog/khong-quang-cao-khong-theo-doi/) tiêu từng
+  byte cho hình ảnh.
+
+## Bộ đệm không tốn dữ liệu — chuyển kênh liên tục thì có
+
+Một lo lắng phổ biến là đặt bộ nhớ đệm lớn sẽ ngốn nhiều dữ liệu hơn. Không hề. Bộ đệm
+đọc *trước* chỗ bạn đang xem; cùng những byte đó dù sao cũng sẽ tới, chỉ là tới sớm hơn.
+Đổi độ trễ lấy sự ổn định là miễn phí về dữ liệu, và trên một đường truyền chập chờn thì
+đó là thiết lập hữu ích nhất.
+
+Thói quen tốn kém là chuyển kênh liên tục, và chẳng ai tính nó. Mỗi lần đổi kênh sẽ tải
+vài giây video trước khi khung hình đầu tiên hiện ra, và nếu bạn đi tiếp thì mấy giây ấy
+vẫn đã trả tiền. Ba mươi lần đổi kênh trên luồng 6 Mbps, mỗi lần đệm trước năm giây, là
+hơn 100 MB một chút tiêu cho video bạn chưa bao giờ xem.
+
+Nhưng lãng phí thực sự lớn lại là luồng chẳng ai xem. Một trình phát bị bỏ chạy ở phòng
+khác tốn 2,7 GB mỗi giờ y hệt như khi bạn ngồi trước nó: nhiều dữ liệu hơn cả một buổi
+tối xem có chủ đích, tiêu cho một căn phòng trống.
+
+## Trên dữ liệu di động
+
+Phép tính nhanh chóng trở nên tàn nhẫn. Gói 20 GB mỗi tháng chứa được khoảng:
+
+- **7 giờ** 1080p ở 6 Mbps
+- **14 giờ** 720p
+- **hơn 2 giờ** 4K một chút
+
+Phát Wi-Fi sang laptop hay tivi cũng không đổi gì; vẫn là những byte ấy. Và 4K trên điện
+thoại là lãng phí rõ ràng nhất trong cả bảng: màn hình điện thoại ở khoảng cách một cánh
+tay vốn chẳng phân giải nổi phần chi tiết thêm đó, nghĩa là bạn trả gấp bốn lần dữ liệu
+cho hình ảnh mà mắt bạn vứt đi.
+
+Hai điều thực sự giúp ích. Chọn bản SD hoặc 720p ở nơi nhà cung cấp có sẵn. Và ưu tiên,
+khi bạn có quyền chọn,
+[một codec hiện đại hơn](/vi/blog/vi-sao-mot-so-kenh-khong-phat/): HEVC mang gần như
+cùng chất lượng hình ở khoảng một nửa bitrate của H.264, tức chia đôi mọi dòng ở bảng
+trên.
+
+## Băng thông không phải là dung lượng
+
+Một phân biệt cuối, vì lẫn lộn hai thứ này gây ra khá nhiều lo lắng thừa. **Băng thông**
+là đường truyền của bạn nhanh đến đâu — liệu 6 Mbps đó có tới được không, đều đặn, không
+đứt quãng. **Dung lượng** là tổng số dồn lại suốt cả tháng.
+
+Đường cáp quang dư dả cái đầu và thường không giới hạn cái sau. Kết nối di động thường
+đủ nhanh nhưng có trần cứng ở tổng số. Và
+[một đoạn Wi-Fi yếu](/vi/blog/iptv-dung-hinh-tren-wifi/) có thể hỏng ở cái đầu mà không
+tiêu nhiều cái sau hơn một đoạn hoàn hảo — luồng đứng hình không có nghĩa là nó thôi làm
+bạn tốn tiền.
+
+Biết thứ nào đang thiếu sẽ cho bạn biết nên với tay tới cách chữa nào: một đường sóng
+tốt hơn, hay một con số nhỏ hơn trong bảng.

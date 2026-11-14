@@ -1,0 +1,137 @@
+---
+title: "La télévision en direct sur iPhone et iPad : ce que change iOS"
+description: "Même playlist, même fournisseur, d'autres règles. Les contraintes d'iOS qui changent vraiment la configuration et le visionnage — et celles qui n'ont finalement aucune importance."
+urlSlug: iptv-sur-iphone-et-ipad
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["produit", "lecture"]
+keywords: ["lecteur iptv pour iphone", "regarder iptv sur ipad", "lecteur m3u ios", "application iptv iphone"]
+heroImageAlt: "Un iPhone et un iPad côte à côte lisant le même flux ; l'iPad est dressé dans un étui à clavier."
+---
+
+Une playlist ignore quel type d'appareil la lit. Les mêmes identifiants Xtream, le
+même lien M3U et les mêmes chaînes se comportent sous iOS exactement comme sous
+Android, parce qu'un format reste un format. Ce qui change, c'est tout ce qui
+*entoure* le lecteur : comment le logiciel arrive sur l'appareil, comment un
+fichier parvient à l'application, comment la puce décode la vidéo, et comment
+l'image finit sur le téléviseur.
+
+L'essentiel de ces différences appartient à la plateforme, pas à l'application.
+Voici celles qui changent réellement ce que vous allez faire.
+
+## Une seule porte d'entrée, et c'est l'App Store
+
+Apple n'a pas d'équivalent au chargement latéral. Sous Android, on peut remettre
+un paquet directement à un boîtier télé — c'est exactement ainsi qu'
+[une version pour téléviseur atteint un appareil](/fr/blog/lecteur-iptv-sur-android-tv/)
+dépourvu de boutique d'applications digne de ce nom. Sous iOS, il y a une voie
+d'installation, une revue, une compilation.
+
+Deux conséquences pratiques en découlent. Les mises à jour arrivent quand la revue
+le dit, pas quand la compilation est prête. Et il n'existe aucun moyen d'installer
+un lecteur sur une Apple TV qu'Apple n'a pas approuvée pour cet appareil — raison
+pour laquelle, dans une pièce où le téléviseur est l'écran principal, un boîtier
+Android bon marché reste une réponse plus solide qu'un iPhone et un câble.
+
+## Ajouter une playlist sur un appareil sans gestionnaire de fichiers
+
+Il y a trois entrées vers un lecteur : les identifiants Xtream, un lien M3U ou
+M3U8 distant, et un fichier de playlist déjà présent sur l'appareil. Sous Android,
+la troisième est une routine : on indique un chemin à l'application. Sous iOS, il
+n'y a pas de chemin à indiquer.
+
+C'est moins une limite qu'une autre forme. Le fichier local passe par l'app
+Fichiers ou par iCloud Drive, remis par le système au lieu d'être récupéré par le
+lecteur. Cela fonctionne, mais c'est la plus pénible des trois voies sur cette
+plateforme — et la seule qui vieillit : un fichier copié une fois ne se met jamais
+à jour quand le fournisseur change la liste.
+
+Sous iOS, les deux voies distantes sont tout simplement meilleures.
+[Les identifiants Xtream comme une URL](/fr/blog/xtream-codes-ou-m3u/) se
+retéléchargent d'eux-mêmes, et aucun des deux ne dépend de l'endroit où se trouve
+un fichier. Si vous
+[configurez une source pour la première fois](/fr/blog/configurer-sa-premiere-playlist/),
+commencez par là.
+
+## La batterie : une contrainte qu'un boîtier télé ne connaît pas
+
+Un appareil de télévision est branché au mur et peut se permettre d'être peu
+efficace. Un téléphone, non. Et ici, le matériel d'Apple compte davantage que son
+logiciel.
+
+Les puces Apple décodent H.264 et HEVC dans un bloc dédié du silicium : rapide, et
+quasiment gratuit en énergie. Un flux dans n'importe quel autre format doit être
+décodé par le processeur ; cela marche, mais cela se sent. Le téléphone chauffe,
+la batterie descend, et sur un flux long le système commence à se brider pour se
+protéger. C'est le mécanisme derrière
+[une chaîne qui se lit mais épuise l'appareil](/fr/blog/pourquoi-certaines-chaines-ne-se-lisent-pas/),
+et la raison pour laquelle une même playlist paraît légère sur une chaîne et
+punitive sur la suivante.
+
+Le mode économie d'énergie aggrave la chose d'une façon inattendue : il abaisse les
+fréquences dont dépend un décodeur logiciel, si bien qu'un flux qui tenait tout
+juste devient inregardable au moment où la batterie passe sous les 20 % et où
+l'alerte s'affiche. Si l'image se délite à un pourcentage de batterie
+suspicieusement rond, vous savez désormais pourquoi.
+
+## L'envoyer sur le téléviseur
+
+Sans application native sur le téléviseur, le pont est AirPlay — et il vaut la
+peine de dire ce que c'est. La recopie d'écran envoie l'affichage entier, réencodé,
+sur votre Wi-Fi : elle hérite de chaque faiblesse
+[de la liaison radio](/fr/blog/iptv-qui-fige-en-wifi/) et y ajoute un second
+encodage. C'est vraiment pratique pour montrer quelque chose à la pièce pendant
+dix minutes. C'est une base médiocre pour regarder tous les soirs.
+
+Pour l'écran principal, la recommandation honnête est un appareil conçu pour ça :
+[une application télé pilotée à la télécommande](/fr/blog/lecteur-iptv-sur-android-tv/),
+en laissant au téléphone
+[ce qu'un téléphone fait bien](/fr/blog/telephone-comme-telecommande-tv/) —
+chercher, saisir, choisir ; rien de tout cela n'est le fort d'une croix
+directionnelle.
+
+## L'iPad n'est pas un grand iPhone
+
+La taille d'écran ne change pas seulement les dimensions, mais quelle interface
+est la bonne. Sur un iPad, la liste des chaînes et le flux en cours tiennent
+ensemble : la disposition qu'un téléphone ne peut pas offrir et qu'un téléviseur ne
+veut pas. Split View place un guide des programmes à côté de tout autre chose. Et
+un étui à clavier transforme la recherche, de corvée en manière la plus rapide de
+traverser
+[une liste qu'on ne finit pas de faire défiler](/fr/blog/organiser-une-grande-playlist/).
+
+C'est aussi l'écran qu'on promène réellement dans la maison, et cela pèse dans
+[l'argument en faveur de la tablette](/fr/blog/iptv-sur-tablette/) bien plus que
+sa définition ne l'a jamais fait.
+
+## La langue, et un réglage qu'on oublie
+
+iOS propose un réglage de langue par application — Réglages, puis l'application,
+puis Langue — indépendant de la langue du système. C'est réellement utile si vous
+gardez votre téléphone dans une langue et préférez regarder dans une autre. Cela
+vaut aussi pour la disposition de droite à gauche : une application passée en
+persan, en arabe ou en ourdou inverse sa mise en page sans entraîner l'appareil
+entier.
+
+C'est distinct des
+[pistes audio et des sous-titres](/fr/blog/sous-titres-et-pistes-audio/), qui
+viennent du flux et se choisissent chaîne par chaîne. On les confond souvent, et
+ils se cassent pour des raisons entièrement différentes.
+
+## Ce qui ne change pas
+
+Presque tout ce qui compte. Les formats de playlist sont les mêmes.
+[Le guide des programmes](/fr/blog/epg-guide-des-programmes/), ce sont les mêmes
+données XMLTV ou Xtream, avec les mêmes pièges de fuseau horaire.
+[La chaîne de diagnostic d'un flux qui saccade](/fr/blog/regler-le-buffering-iptv/)
+se déroule dans le même ordre. Et le modèle de sécurité ne s'assouplit pas parce
+qu'une plateforme a la réputation d'être fermée :
+[les identifiants doivent être chiffrés sur l'appareil](/fr/blog/pourquoi-chiffrer-vos-identifiants/),
+quel que soit l'appareil — car la menace n'a jamais été le système d'exploitation.
+
+Vidonzo est sur l'App Store pour iPhone et iPad, et dessous se trouve le même
+lecteur que dans toutes les autres compilations : le même moteur libmpv, les mêmes
+trois entrées, aucun SDK publicitaire et aucun suivi comportemental sur aucune
+plateforme. Les différences ci-dessus, c'est iOS qui fait de l'iOS. Elles valent
+d'être connues, et aucune n'est une raison de regarder sur un écran plus petit que
+celui que vous visiez.

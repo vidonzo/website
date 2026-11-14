@@ -1,0 +1,130 @@
+---
+title: "Quantos dados uma hora de TV ao vivo consome de verdade"
+description: "O bitrate é o único número que importa, e a conta cabe em uma linha. Quanto custa uma hora em cada qualidade, e por que o ao vivo não consegue economizar."
+urlSlug: quantos-dados-a-tv-ao-vivo-consome
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["reprodução", "engenharia"]
+keywords: ["consumo de dados iptv", "quantos gb por hora de streaming", "iptv dados móveis", "quanto de internet gasta assistir tv online"]
+heroImageAlt: "Um medidor de dados desenhado como uma barra que se enche ao lado de uma transmissão em andamento; a barra sobe de forma constante enquanto a imagem corre."
+---
+
+Resolução é o número que todo mundo cita e o número errado para raciocinar. Uma
+transmissão em 1080p pode ter 4 Mbps ou 9 Mbps dependendo de como foi codificada
+— e as duas custam quantidades muito diferentes de dados por uma imagem de aspecto
+idêntico.
+
+O número que determina a sua conta é o **bitrate**: quantos bits por segundo a
+transmissão carrega. Todo o resto decorre daí.
+
+## A conta, em uma linha
+
+Multiplique o bitrate em Mbps por **450** e você tem os megabytes por hora.
+
+É a conta inteira. Uma transmissão de 6 Mbps são 2.700 MB — cerca de 2,7 GB —
+para cada hora em que ela roda. (No gigabyte decimal com que a sua operadora
+conta, não no binário que o gerenciador de arquivos mostra.)
+
+| Transmissão típica | Bitrate | Por hora | Duas horas |
+|---|---|---|---|
+| SD, em torno de 480p | ~1,5 Mbps | ~0,7 GB | ~1,4 GB |
+| 720p | ~3 Mbps | ~1,4 GB | ~2,7 GB |
+| 1080p, comum | ~6 Mbps | ~2,7 GB | ~5,4 GB |
+| 1080p, bitrate alto | ~8 Mbps | ~3,6 GB | ~7,2 GB |
+| 4K | ~20 Mbps | ~9 GB | ~18 GB |
+
+Canais ao vivo variam mais do que esta tabela sugere, principalmente para cima no
+esporte, onde o movimento rápido força o codificador a gastar mais bits. Trate os
+números como a ordem de grandeza certa, não como um orçamento.
+
+Três horas de 1080p por dia dão cerca de 8 GB, ou aproximadamente **240 GB por
+mês** — motivo pelo qual essa pergunta deixa de ser abstrata assim que a conexão
+tem limite.
+
+## Por que uma transmissão ao vivo não consegue economizar
+
+Um serviço sob demanda carrega várias codificações do mesmo filme e desce para uma
+menor quando a sua linha aperta. É por isso que apps de streaming sobrevivem a um
+Wi-Fi ruim ficando borrados em vez de parar.
+
+Um canal ao vivo normalmente não tem essa escada. É uma codificação, produzida
+uma vez, enviada para todo mundo. Não há nada menor para onde recuar, então
+quando a linha não aguenta o bitrate a transmissão não amolece: ela
+[para](/pt/blog/iptv-travando-como-resolver/). É a diferença mais pesada entre
+[um player e um serviço de streaming](/pt/blog/player-iptv-ou-app-de-streaming/)
+para quem tem conexão limitada, e não é algo que o player possa resolver. Ele só
+tem o que a transmissão oferece.
+
+Onde um provedor oferece o mesmo canal em mais de uma qualidade, vale procurar
+essa opção. É a única alavanca que muda o número de forma substancial.
+
+## Para onde vai o resto dos dados
+
+Mais de 95% é vídeo. Os outros componentes só valem a pena conhecer para você
+parar de suspeitar deles:
+
+- **A grade de programação** é um arquivo de texto, normalmente alguns megabytes
+  comprimido, baixado uma ou duas vezes por dia.
+  [O tamanho dela](/pt/blog/epg-guia-de-programacao/) é irrelevante ao lado de
+  vinte minutos de vídeo.
+- **Logos de canais e imagens** chegam de uma vez na primeira vez que você
+  percorre uma lista grande, e depois ficam em cache. Notados uma vez, nunca mais.
+- **Tráfego de anúncios e analytics**, nos players que carregam isso, é pequeno em
+  termos absolutos e pior do que o tamanho sugere, porque compete com o vídeo numa
+  linha que já está sofrendo.
+  [Um player sem nenhum dos dois](/pt/blog/player-sem-anuncios-nem-rastreadores/)
+  gasta cada byte na imagem.
+
+## O buffer não custa dados — zapear, sim
+
+Uma preocupação comum é que um cache grande consuma mais dados. Não consome. Um
+buffer lê *à frente* de onde você está assistindo: os mesmos bytes chegariam de
+qualquer jeito, só que mais cedo. Trocar latência por estabilidade é de graça em
+dados, e numa linha instável é o ajuste mais útil que existe.
+
+O hábito caro é zapear, e ninguém contabiliza. Cada troca de canal baixa alguns
+segundos de vídeo antes que o primeiro quadro apareça, e se você seguir em frente
+esses segundos foram pagos assim mesmo. Trinta trocas de canal numa transmissão de
+6 Mbps, com cinco segundos de pré-buffer cada, são pouco mais de 100 MB gastos em
+vídeo que você nunca viu.
+
+O desperdício realmente grande, porém, é a transmissão que ninguém está
+assistindo. Um player deixado ligado em outro cômodo custa 2,7 GB por hora
+exatamente como se você estivesse sentado na frente: mais dados que uma noite de
+exibição deliberada, gastos num cômodo vazio.
+
+## Nos dados móveis
+
+A conta fica brutal rápido. Um plano de 20 GB por mês comporta aproximadamente:
+
+- **7 horas** de 1080p a 6 Mbps
+- **14 horas** de 720p
+- **pouco mais de 2 horas** de 4K
+
+Compartilhar a conexão com um notebook ou uma TV não muda nada disso; são os
+mesmos bytes. E 4K no celular é o desperdício mais evidente da tabela inteira: a
+tela de um celular não resolve aquele detalhe extra à distância de um braço, então
+você está pagando quatro vezes mais dados por uma imagem que os seus olhos jogam
+fora.
+
+Duas coisas ajudam de verdade. Escolha a variante SD ou 720p onde o provedor
+oferecer. E prefira, quando tiver escolha,
+[um codec moderno](/pt/blog/por-que-alguns-canais-nao-abrem/): o HEVC carrega
+mais ou menos a mesma imagem com cerca de metade do bitrate do H.264, o que corta
+pela metade cada linha lá de cima.
+
+## Banda não é a mesma coisa que dados
+
+Uma última distinção, porque confundir as duas causa bastante preocupação
+desnecessária. **Banda** é quão rápida é a sua linha: se aqueles 6 Mbps conseguem
+sequer chegar, de forma estável, sem interrupção. **Dados** é o total que se
+acumula ao longo do mês.
+
+Uma linha de fibra tem a primeira de sobra e normalmente nenhum limite no segundo.
+Uma conexão móvel costuma ter velocidade suficiente e um teto duro no total. E um
+[enlace de Wi-Fi fraco](/pt/blog/iptv-travando-no-wifi/) pode falhar na primeira
+sem consumir mais do segundo do que um enlace perfeito — a transmissão travar não
+significa que ela parou de te custar.
+
+Saber qual das duas está escassa diz para qual remédio estender a mão: um caminho
+de rádio melhor, ou um número menor na tabela.

@@ -1,0 +1,126 @@
+---
+title: "Live tv op iPhone en iPad: wat iOS anders doet"
+description: "Dezelfde afspeellijst, dezelfde aanbieder, andere regels. De iOS-beperkingen die het instellen en kijken echt veranderen — en die welke niet blijken uit te maken."
+urlSlug: iptv-op-iphone-en-ipad
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["product", "afspelen"]
+keywords: ["iptv speler voor iphone", "iptv kijken op ipad", "m3u speler ios", "iptv app iphone"]
+heroImageAlt: "Een iPhone en een iPad naast elkaar die dezelfde stream afspelen; de iPad staat rechtop in een toetsenbordhoes."
+---
+
+Een afspeellijst weet niet wat voor apparaat haar leest. Dezelfde
+Xtream-inloggegevens, dezelfde M3U-link en dezelfde zenders gedragen zich op iOS
+precies zoals op Android, want een formaat is een formaat. Wat verandert, is alles
+*eromheen*: hoe software op het apparaat belandt, hoe een bestand bij de app komt, hoe
+de chip video decodeert en hoe het beeld op de televisie terechtkomt.
+
+De meeste van die verschillen horen bij het platform, niet bij de app. Dit zijn de
+verschillen die echt veranderen wat je gaat doen.
+
+## Er is één ingang, en dat is de App Store
+
+Apple kent geen equivalent van sideloaden. Op Android kun je een pakket rechtstreeks aan
+een tv-kastje geven — precies zo bereikt
+[een televisiebuild een apparaat](/nl/blog/iptv-speler-op-android-tv/) zonder fatsoenlijke
+appwinkel. Op iOS is er één installatieroute, één beoordeling en één build.
+
+Daar volgen twee praktische dingen uit. Updates komen wanneer de beoordeling dat zegt,
+niet wanneer de build klaar is. En er is geen manier om een speler op een Apple TV te
+krijgen die Apple daarvoor niet heeft goedgekeurd — de reden dat in een kamer waar de
+televisie het hoofdscherm is, een goedkoop Android-kastje nog altijd een steviger antwoord
+is dan een iPhone plus kabel.
+
+## Een afspeellijst toevoegen op een apparaat zonder bestandsbeheer
+
+Er zijn drie ingangen naar een speler: Xtream-inloggegevens, een externe M3U- of
+M3U8-link, en een afspeellijstbestand dat al op het apparaat staat. Op Android is de derde
+doodgewoon: je wijst de app een pad aan. Op iOS zijn er geen paden om aan te wijzen.
+
+Dat is minder een beperking dan een andere vorm. Het lokale bestand komt via de
+Bestanden-app of iCloud Drive, aangereikt door het systeem in plaats van opgehaald door de
+speler. Het werkt, maar het is op dit platform de omslachtigste van de drie — en de enige
+die veroudert: een eenmaal gekopieerd bestand werkt zichzelf nooit bij wanneer de
+aanbieder de lijst wijzigt.
+
+Op iOS zijn de twee externe routes gewoonweg beter.
+[Zowel Xtream-inloggegevens als een URL](/nl/blog/xtream-codes-of-m3u/) halen zichzelf
+opnieuw op, en geen van beide hangt af van waar een bestand toevallig staat. Stel je
+[voor het eerst een bron in](/nl/blog/eerste-afspeellijst-instellen/), begin daar dan.
+
+## De batterij: een beperking die een tv-kastje niet kent
+
+Een televisieapparaat zit aan het stopcontact en mag inefficiënt zijn. Een telefoon niet.
+En hier blijkt Apple's hardware belangrijker dan Apple's software.
+
+Apple-chips decoderen H.264 en HEVC in een eigen blok in het silicium: snel en qua energie
+vrijwel gratis. Een stream in elk ander formaat moet in plaats daarvan door de CPU worden
+gedecodeerd; het werkt, maar je voelt het. De telefoon wordt warm, de batterij zakt, en bij
+een lange stream begint het systeem terug te schakelen om zichzelf te beschermen. Dat is
+het mechanisme achter
+[een zender die wel speelt maar het apparaat leegtrekt](/nl/blog/waarom-sommige-zenders-niet-spelen/),
+en de reden dat dezelfde afspeellijst bij de ene zender licht aanvoelt en bij de volgende
+slopend.
+
+De energiebesparingsmodus maakt dit op een verrassende manier erger: hij verlaagt precies
+de kloksnelheden waarop een softwaredecoder leunt, waardoor een stream die het net
+volhield onkijkbaar wordt op het moment dat de batterij onder de 20% zakt en de melding
+verschijnt. Als het beeld instort bij een verdacht rond batterijpercentage, weet je nu
+waarom.
+
+## Het naar de televisie krijgen
+
+Zonder native app op de televisie is AirPlay de brug — en het is de moeite waard te zeggen
+wat dat is. Schermspiegeling stuurt het hele scherm, opnieuw gecodeerd, over je wifi: het
+erft elke zwakte van
+[de radioverbinding](/nl/blog/iptv-bevriest-op-wifi/) en legt er nog een codering
+bovenop. Om de kamer tien minuten iets te laten zien is het echt handig. Als basis voor
+elke avond kijken is het mager.
+
+Voor het hoofdscherm luidt het eerlijke advies: een apparaat dat daarvoor gemaakt is —
+[een televisie-app die je met de afstandsbediening bedient](/nl/blog/iptv-speler-op-android-tv/),
+terwijl de telefoon doet
+[waar een telefoon goed in is](/nl/blog/telefoon-als-afstandsbediening-tv/): zoeken,
+typen, kiezen. Niets daarvan gaat een richtingskruis goed af.
+
+## De iPad is geen grote iPhone
+
+Schermformaat verandert niet alleen de maten, maar ook welke interface de juiste is. Op
+een iPad passen de zenderlijst en de lopende stream tegelijk — de indeling die een telefoon
+niet kan bieden en een televisie niet wil. Split View zet een programmagids naast iets
+compleet anders. En een toetsenbordhoes maakt van zoeken geen karwei meer, maar de snelste
+manier om door
+[een lijst te komen die je niet uitgescrold krijgt](/nl/blog/grote-afspeellijsten-ordenen/).
+
+Het is bovendien het scherm dat daadwerkelijk door het huis meegaat, en dat weegt in
+[het argument voor de tablet](/nl/blog/iptv-op-een-tablet/) zwaarder dan de resolutie ooit
+deed.
+
+## Taal, en een instelling die wordt gemist
+
+iOS heeft een taalinstelling per app — Instellingen, dan de app, dan Taal — los van de
+systeemtaal. Dat is werkelijk nuttig als je je telefoon in de ene taal houdt maar liever in
+een andere kijkt. Het geldt ook voor rechts-naar-links: een app die je op Perzisch,
+Arabisch of Urdu zet, keert zijn eigen indeling om zonder het hele apparaat mee te slepen.
+
+Dat staat los van
+[audiosporen en ondertiteling](/nl/blog/ondertiteling-en-audiosporen/), die uit de stream
+komen en per zender worden gekozen. Die twee worden vaak verward, en ze gaan om compleet
+verschillende redenen stuk.
+
+## Wat niet verandert
+
+Bijna alles wat ertoe doet. De afspeellijstformaten zijn dezelfde.
+[De programmagids](/nl/blog/epg-uitgelegd-programmagids/) is dezelfde XMLTV- of
+Xtream-data met dezelfde tijdzonevalkuilen.
+[De diagnoseketen van een haperende stream](/nl/blog/iptv-buffering-oplossen/) verloopt in
+dezelfde volgorde. En het beveiligingsmodel wordt niet zachter omdat een platform de naam
+heeft gesloten te zijn:
+[inloggegevens horen op het apparaat versleuteld te worden](/nl/blog/waarom-een-speler-inloggegevens-versleutelt/),
+op welk apparaat dan ook — want de dreiging was nooit het besturingssysteem.
+
+Vidonzo staat in de App Store voor iPhone en iPad, en eronder zit dezelfde speler als in
+elke andere build: dezelfde libmpv-engine, dezelfde drie ingangen, geen advertentie-SDK's
+en geen gedragstracking op welk platform dan ook. De verschillen hierboven zijn iOS dat
+iOS is. Ze zijn het waard om te kennen, en geen ervan is een reden om op een kleiner scherm
+te kijken dan je van plan was.

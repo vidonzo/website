@@ -1,0 +1,127 @@
+---
+title: "Bağlantı değil, codec: neden bir kanal açılır da diğeri açılmaz"
+description: "Listenin çoğu çalışıp birkaç kanal direniyorsa suçlu nadiren ağdır. Hata genellikle cihazınızın çözebildiği biçimlerdedir."
+urlSlug: bazi-kanallar-neden-acilmiyor
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["sorun-giderme", "teknik"]
+keywords: ["iptv kanal açılmıyor", "hevc iptv sorunu", "iptv görüntü var ses yok", "iptv codec desteklenmiyor"]
+heroImageAlt: "Bir sıra kanal karesi; ikisi soluklaştırılmış, altlarında iki bloğu eksik çizilmiş bir kod çözücü yonga."
+---
+
+İnsanları boş yere modemin başına gönderen bir arıza kalıbı vardır: doksan küsur
+kanal kusursuz açılır, dört beş tanesi reddeder — hep aynı dört beş tanesi, günün
+her saatinde, hem Wi-Fi'de hem mobil veride.
+
+Bu tutarlılığın kendisi teşhistir. Ağ sorunu bir *zamanlama* sorunudur: gezinir,
+akşamları kötüleşir, o an ne izliyorsanız onu vurur. Hep aynı kanalların peşinden
+giden ve başka bir cihazda açtığınızda kaybolan bir arıza, ağla ilgili değildir.
+Kod çözmeyle ilgilidir.
+
+## Dosya uzantısı video hakkında hiçbir şey söylemez
+
+Yayın bir *kapsayıcı* içinde gelir: `.ts`, bir `.m3u8` parça listesi ya da
+[bir protokolün sardığı](/tr/blog/hls-dash-rtsp-yayin-protokolleri/) başka bir
+şey. Kapsayıcı bir kutudur. Parçaların nasıl dizildiğini söyler, içlerinde ne
+olduğunu ise hiç söylemez.
+
+İçeride ayrı ayrı kodlanmış en az iki şey vardır: bir video izi ve bir ya da daha
+fazla ses izi, her biri kendi *codec*'inde. Cihazınızın ikisini de anlaması
+gerekir. Sık sık birini anlayıp diğerini anlamaz — arızaların düz bir retten daha
+tuhaf olmasının nedeni budur.
+
+## Video codec'leri, karşılaşma sırasına göre
+
+**H.264 (AVC)** evrensel tabandır. Son on beş yılda üretilmiş her telefon, tablet
+ve TV kutusu bunu donanımda çözer. Açılmayan bir H.264 kanalının başka bir derdi
+vardır.
+
+**HEVC (H.265)** ile sıkıntı başlar. Aynı görüntüyü yarı bant genişliğiyle
+taşıdığı için sağlayıcılar HD ve 4K yayınlarda kullanır ve desteği gerçekten
+eşitsizdir. Yeni telefonlar donanımda fark etmeden halleder. Ucuz televizyon
+kutuları çoğu zaman bazı çözünürlük ve profillerde destekler, bazılarında
+desteklemez — hiçbir arayüzün açıklamadığı bir ayrım, ve bir kutunun bir HEVC
+kanalını açıp bir sonrakinde tıkanmasının nedeni.
+
+**MPEG-2** eski dünyanın kalıntısıdır; daha eski yayın altyapısından gelen
+akışlarda hâlâ karşınıza çıkar. Kadim ve hafiftir, ama başka hiçbir şeyin ihtiyacı
+kalmadığı için modern mobil yongalar donanım desteğini sessizce bıraktı.
+
+**AV1** verimli, yeni ve canlı televizyonda nadir. Karşılaşırsanız ya çok yeni bir
+cihazdasınızdır, ya da hiç karşılaşmazsınız.
+
+## Klasik arıza ses tarafındadır
+
+**AAC** her yerde güvenlidir. **AC-3 ve E-AC-3** — Dolby Digital ve Digital Plus —
+televizyon yayınlarında son derece yaygındır, çünkü yayıncılık bunu taşır. Ve
+hepsinin en kafa karıştırıcı belirtisinin olağan açıklamasıdır: kusursuz bir
+görüntü ve tam bir sessizlik.
+
+Diğer kanallar sorunsuzken bir kanal görüntü verip hiç ses vermiyorsa ses
+seviyesine bakmayın. Yayının ikinci bir ses izi sunup sunmadığına bakın;
+[iz değiştirmek](/tr/blog/iptv-altyazi-ve-ses-secenekleri/) çoğu zaman hemen
+çalan bir AAC alternatifine denk gelir.
+
+## Belirtileri okumak
+
+| Olan | Bozulan yer |
+|---|---|
+| Ses geliyor, görüntü siyah | Video codec'i desteklenmiyor ya da çözücü reddetti |
+| Görüntü var, hiç ses yok | Ses codec'i — genelde AC-3 veya E-AC-3 |
+| Yeşil, pembe ya da yayılmış bloklar | Donanım çözücüye yarım desteklediği bir şey verilmiş |
+| Harekette yatay taraklı çizgiler | Kaynak taramalı, ayrıştırılmamış |
+| Açılıyor ama sürekli takılıyor, cihaz ısınıyor | Yazılım çözmeye düşülmüş |
+| Telefonda çalışıyor, TV kutusunda çalışmıyor | Kutunun çözücü seti daha eski ve dar |
+| Siyah ekran, ardından net bir hata | Çözücü hiç başlatılamadı |
+
+Sondan bir önceki satırın altını çizmek gerek, çünkü çoğu tartışmayı bitiren test
+odur. **Açılmayan kanalı başka bir cihazda açın.** Orada oynuyorsa listenizde,
+hesabınızda ya da bağlantınızda hiçbir sorun yoktur ve ilk cihazdaki hiçbir ayar,
+yongasında bulunmayan bir çözücüyü var edemez.
+
+## Donanım ve yazılım çözme, ve takas
+
+Her cihazda belirli biçimleri belirli çözünürlüklerde çözen sabit işlevli bir
+blok vardır. Hızlıdır, cihazı zar zor ısıtır ve listesi üretim anında
+dondurulmuştur. Bunun dışındaki her şey işlemcide yazılımla çözülmelidir; bu da
+neredeyse icat edilmiş her biçimi kaldırabilir, karşılığında ısı, pil ve belli
+bir çözünürlükten sonra da salt yapılabilirlik ödenir. 1080p'yi yazılımla çözen
+bir telefon idare edebilir. Aynı telefon 4K'yı yazılımla çözemez ve bunu birkaç
+saniyede açıkça belli eder.
+
+Başka türlü sihir gibi görünen iki şeyin gerçek açıklaması budur: beş yıllık bir
+TV kutusunun, iki yıllık bir telefonun hiç yorum yapmadan açtığı kanallarda
+başarısız olması; ve bir oynatıcının, diğerinin pes ettiği yerde başarması. Geniş
+bir yazılım çözücü üzerine kurulmuş bir oynatıcının düşecek bir yeri vardır.
+Vidonzo bu yüzden libmpv üzerine kuruludur — yonganın kaldırabildiği yerde
+donanım çözme, arkasında da daha dar oynatıcıların reddettiğini oynatan bir motor.
+
+## Kimsenin adını koymadığı bozulma: taramalı görüntü
+
+Bazı yayınlar hâlâ 1080p değil 1080**i**'dir: her kare, birbirinden azıcık farklı
+anlara ait iki yarım kare olarak gelir. Hareketin olduğu her yerde — kamera
+kaydırması, top, kalabalık — ayrıştırılmamış 1080i, hareket eden nesnelerin
+kenarlarında ince yatay tarak izleri gösterir.
+
+Bu bir hasar değildir, bağlantınız değildir, codec de değildir. Altmış yıllık bir
+yayın tekniğinin ilerlemeli taramalı bir ekranla buluşmasıdır ve çözümü, yayın
+hakkında değiştirebileceğiniz bir şeye değil, oynatıcının ayrıştırıcısına aittir.
+
+## Hiçbir oynatıcının düzeltemeyeceği şeyler
+
+Üç şey uygulamanın erişiminin dışındadır; aramayı bırakabilmeniz için bilmekte
+fayda var:
+
+- **Yonganızda olmayan bir çözücü**, kanalın ihtiyaç duyduğu çözünürlükte.
+  Yazılıma düşmek bunu esnetir, yürürlükten kaldırmaz.
+- **Kaynağında kötü kodlanmış bir yayın.** Sağlayıcının kodlayıcısı bozuk bir
+  akış üretiyorsa her cihazdaki her oynatıcı aynı bozulmayı gösterir.
+- **Basitçe ölmüş bir kanal.** Hiçbir şey döndürmeyen bir yayın codec sorunu
+  değildir; o,
+  [liste ve hesap teşhisinin](/tr/blog/oynatma-listesi-eklendi-ama-acilmiyor/)
+  alanına girer.
+
+İşe yarayan sınır şudur: **bütün** kanalların başarısız olması bir hesap ya da ağ
+sorusudur. **Bazı** kanalların, tutarlı biçimde, tek bir cihazda başarısız olması
+bir kod çözme sorusudur — ve hangisi olduğunu bildiğiniz anda çözüm tahmin olmaktan
+çıkar.

@@ -1,0 +1,142 @@
+---
+title: "Liste eklendi ama hiçbir kanal açılmıyor: sırayla teşhis"
+description: "Boş bir kanal listesi ile açılmayan bir kanal farklı arızalardır, nedenleri de farklıdır. Hiçbir ayarı değiştirmeden önce hangisi olduğunu ayırt edin."
+urlSlug: oynatma-listesi-eklendi-ama-acilmiyor
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["sorun-giderme", "oynatma-listesi"]
+keywords: ["iptv liste yükleniyor ama açılmıyor", "xtream giriş hatası", "iptv kanallar görünmüyor", "m3u linki çalışmıyor"]
+heroImageAlt: "Bir tomar sayfa olarak gelen oynatma listesi; ortadaki sayfa, diğerleri satır taşırken bomboş çizilmiş."
+---
+
+Bu sorunun asıl sinir bozucu hali, hata mesajı vermeyenidir. Kaynak kaydedilir.
+Uygulama memnun görünür. Sonra ya liste boştur, ya da liste kusursuzdur ve
+dokunduğunuz hiçbir kanal açılmaz.
+
+Bunlar aynı arıza değildir ve bir akşamı harcamanın en hızlı yolu ikisini tek
+şey saymaktır. Bir liste eklemek dört ayrı adımdan geçer ve her biri kendine
+özgü biçimde bozulur:
+
+1. **Çekme** — uygulama sunucudan listeyi ister.
+2. **Ayrıştırma** — uygulama geleni okur.
+3. **Yayın isteği** — uygulama tek bir kanalın videosunu ister.
+4. **Kod çözme** — cihaz o videoyu görüntüye çevirir.
+
+Önce hangi adımda takıldığınızı belirleyin. Aşağıdaki çözümlerin hepsi ancak
+bunu bildikten sonra anlam kazanır.
+
+## Adım 1: çekme — hiçbir şey gelmiyor
+
+Belirtisi, kaynağı kaydettiğiniz anda gelen hatadır: bağlantı hatası, zaman
+aşımı ya da göz açıp kapayana kadar gelen bir ret.
+
+**Bağlantının süresi doldu veya değişti.** Sağlayıcılar sunucu adlarını
+değiştirir ve bağlantıları yeniden verir; bazen planlı, bazen haber vermeden.
+Geçen ay çalışan bir adresin, sizin tarafınızda hiçbir şey değişmemişken bugün
+başarısız olması istisna değil, olağan durumdur.
+
+**Sunucu adresi birazcık yanlış yazılmış.** Xtream'de sunucu alanı, sağlayıcının
+verdiği şeyin aynısını ister — protokol ve port dahil, fazlası değil. İki yaygın
+hata: tarayıcıdan kopyalarken araya bir yol karışması ve sondaki eğik çizginin
+eklenmesi ya da silinmesi. `http://` ile `https://` de birbirinin yerine geçmez;
+birinde dinleyen bir sunucu, diğerinde basitçe yanıt vermez.
+
+**Ad çözülmüyor ya da sunucuya bu ağdan ulaşılamıyor.** Aynı kaynağı başka bir
+bağlantıda deneyin; ev Wi-Fi'si yerine mobil veri en hızlı testtir. Birinde
+çalışıp diğerinde çalışmıyorsa listenizde hiçbir sorun yoktur ve proxy denen
+araç tam olarak bunun için vardır.
+
+## Adım 2: ayrıştırma — bir şey geldi ama o bir liste değil
+
+Buranın belirtisi sessiz olanıdır: kaynak sorunsuzca kaydedilir ve kanal listesi
+boş ya da neredeyse boş çıkar.
+
+Bu genellikle sunucunun liste yerine bir *hata sayfası* döndürmesidir. Süresi
+dolmuş abonelik, aşılmış bir sınır ya da yanlış yazılmış bir kullanıcı adı, çoğu
+zaman bunu anlatan HTML içeren gayet geçerli bir HTTP yanıtı üretir. Uygulama bir
+şey çekti, demek ki çekme başarılı; içinde kanal yoktu, demek ki liste boş.
+"Kaydetme başarılı, kanal sayısı sıfır" birleşimi neredeyse her seferinde burayı
+gösterir.
+
+Ayrıştırma adımının diğer belirtisi görseldir ve şaşmaz: kanalların hepsi
+oradadır ama adları soru işaretlerine ve bozuk harflere dönüşmüştür. Bu bir metin
+kodlaması uyuşmazlığıdır ve
+[M3U ile M3U8 arasındaki farkın tamamı](/tr/blog/m3u-ile-m3u8-farki/) budur.
+
+## Adım 3: yayın isteği — liste kusursuz, hiçbir şey başlamıyor
+
+İnsanların en zorlandığı kategori burasıdır, çünkü her şey *doğru görünür*. Liste
+tam, kategoriler dolu, logolar yüklenmiş. Bir kanala basarsınız, dönen bir
+gösterge gelir, sonra hiçbir şey — ve en önemlisi, **her** kanal birebir aynı
+davranır.
+
+Bu tekdüzelik teşhisin kendisidir. Bütün kanallar aynı hızda aynı şekilde
+başarısız oluyorsa sorun herhangi bir yayında değil, hesabınızdadır.
+
+**Başka biri izliyor.** Aboneliklerin eşzamanlı bağlantı sınırı vardır, çoğu
+zaman bir ya da iki. Evdeki başka bir cihaz — ya da başka bir odada açık
+unuttuğunuz bir cihaz — bağlantıyı tutuyorsa kanalınız reddedilir. "Liste
+duruyor ama hiçbir şey açılmıyor" durumunun en yaygın nedeni budur ve size
+bunu kimse söylemediği için görünmezdir.
+
+**Abonelik sona ermiş.** Bazı sunucular hesap bittikten sonra da kanal listesini
+vermeye devam eder ve yalnızca yayınları reddeder. Baktığınız liste bir hatıra
+olabilir.
+
+**Hesap, bulunmadığınız bir yere kilitli.** Bazı sağlayıcılar erişimi bir adrese
+ya da bölgeye bağlar; evde açılan bir yayın başka bir bağlantıda reddedilirken
+liste normal biçimde yüklenmeye devam eder.
+
+**Her şey ayakta ama sunucu yüklü.** Zamanlamasından ayırt edilir: akşamlara
+yığılır, önce popüler kanalları vurur ve reddetmekten çok
+[donma gibi görünür](/tr/blog/iptv-donma-sorunu-cozumu/).
+
+## Adım 4: kod çözme — çoğu çalışıyor, birkaçı çalışmıyor
+
+Liste açılıyor ama belirli kanallar açılmıyorsa bu yazının alanından çıktınız.
+*Bazı* kanalları vurup diğerlerini vurmayan bir arıza neredeyse hiçbir zaman
+hesap değildir, neredeyse hiçbir zaman ağ değildir —
+[cihazınızın neyi çözebildiğidir](/tr/blog/bazi-kanallar-neden-acilmiyor/).
+
+## Belirti tablosu
+
+| Gördüğünüz | Bozulan adım |
+|---|---|
+| Kaynağı kaydeder kaydetmez hata | Çekme |
+| Kaynak kaydediliyor, liste boş | Ayrıştırma — genelde bir hata sayfası |
+| Kanal adları bozuk görünüyor | Ayrıştırma — metin kodlaması |
+| Liste tam, her kanal anında başarısız | Yayın isteği — genelde bağlantı sınırı |
+| Liste tam, akşamları her şey takılıyor | Yayın isteği — sunucu yükü |
+| Çoğu kanal açılıyor, birkaçı reddediyor | Kod çözme |
+
+## Ne, hangi sırayla değiştirilir
+
+Tek seferde tek şeyi değiştirin ve her birinden sonra yeniden deneyin. Cevap
+olma sıklığına göre kabaca:
+
+1. **Her yerde oynatmayı durdurun**, sonra tekrar deneyin. Başka bir şeye
+   dokunmadan önce bağlantıyı serbest bırakın.
+2. **Kaynağı yapıştırmak yerine elle yeniden girin**; sondaki eğik çizgiye ve
+   protokole dikkat ederek.
+3. **Başka bir ağda deneyin.** Bu, "siz ve operatörünüz" ile "sağlayıcınız"
+   arasını tek adımda ayırır.
+4. **Sağlayıcınıza bağlantının değişip değişmediğini sorun.** Bu bir yenilgi
+   değil; bağlantı değişimi olağandır ve yerelde ne kadar uğraşırsanız uğraşın
+   düzelmez.
+
+## Oynatıcı neyi kontrol eder, neyi etmez
+
+Bir oynatıcı reddedilmiş bir erişimi var edemez ve edebiliyormuş gibi de
+yapmamalıdır: dürüst davranış, hiç sonuçlanmayan bir dönen göstergedense net
+bir hatadır.
+
+Yapabileceği şey, teşhisi mümkün kılmaktır. Birkaç kaynağı yan yana tutmak,
+tahmin yerine birini diğeriyle sınamanızı sağlar. Ayarlanabilir bir önbellek,
+kopuk değil yalnızca zayıf bir hatta gecikmeyi kararlılıkla takas etmenize izin
+verir. Proxy desteği, sizi reddeden bir sağlayıcıyı değil, sunucuyu engelleyen
+bir ağı aşar. Otomatik toparlanma ise üç saniye kopan bir bağlantıda sizi listeye
+geri atmak yerine yayına döndürür.
+
+Bunların hiçbiri süresi dolmuş bir aboneliğin çaresi değildir. Fark şurada: dört
+adımdan hangisinin bozulduğunu bilmek ile bir şey olana kadar rastgele ayar
+değiştirmek arasındaki fark.

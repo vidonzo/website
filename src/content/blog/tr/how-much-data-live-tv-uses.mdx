@@ -1,0 +1,128 @@
+---
+title: "Bir saat canlı yayın gerçekte ne kadar veri harcar?"
+description: "Önemli olan tek sayı bit hızıdır ve hesabı tek satıra sığar. Her kalitede bir saatin maliyeti — ve canlı yayınların neden idare edemediği."
+urlSlug: iptv-ne-kadar-veri-harciyor
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["oynatma", "teknik"]
+keywords: ["iptv veri kullanımı", "canlı yayın ne kadar internet harcar", "iptv mobil veri", "yayın saatte kaç gb"]
+heroImageAlt: "Oynayan bir yayının yanında dolan bir çubuk olarak çizilmiş veri sayacı; görüntü aktıkça çubuk istikrarla yükseliyor."
+---
+
+Herkesin andığı sayı çözünürlüktür ve üzerine düşünülmesi gereken yanlış sayı da
+odur. Bir 1080p yayın, nasıl kodlandığına göre 4 Mbps de olabilir 9 Mbps de — ve
+bu ikisi, birebir aynı görünen bir görüntü için size çok farklı miktarda veriye
+mal olur.
+
+Faturanızı belirleyen sayı **bit hızıdır**: yayının saniyede kaç bit taşıdığı.
+Geri kalan her şey bunun sonucudur.
+
+## Hesap, tek satır
+
+Mbps cinsinden bit hızını **450** ile çarpın; saat başına megabaytı elde edersiniz.
+
+Hesabın tamamı bu. 6 Mbps'lik bir yayın, oynadığı her saat için 2.700 MB — yaklaşık
+2,7 GB. (Operatörünüzün saydığı ondalık gigabaytla; dosya yöneticinizin gösterdiği
+ikili olanla değil.)
+
+| Tipik yayın | Bit hızı | Saatte | İki saat |
+|---|---|---|---|
+| SD, 480p civarı | ~1,5 Mbps | ~0,7 GB | ~1,4 GB |
+| 720p | ~3 Mbps | ~1,4 GB | ~2,7 GB |
+| 1080p, sıradan | ~6 Mbps | ~2,7 GB | ~5,4 GB |
+| 1080p, yüksek bit hızı | ~8 Mbps | ~3,6 GB | ~7,2 GB |
+| 4K | ~20 Mbps | ~9 GB | ~18 GB |
+
+Canlı kanallar bu tablonun ima ettiğinden daha fazla değişir, özellikle de yukarı
+yönde: hızlı hareket kodlayıcıyı daha çok bit harcamaya zorlar. Rakamları bir
+teklif değil, doğru büyüklük mertebesi olarak alın.
+
+Günde üç saat 1080p yaklaşık 8 GB, yani kabaca **ayda 240 GB** eder — sayaçlı bir
+bağlantıda bu sorunun soyut olmaktan çıktığı an.
+
+## Canlı yayın neden idare edemez
+
+Talep üzerine çalışan bir servis aynı filmin birkaç kodlamasını taşır ve hattınız
+zorlandığında küçüğüne iner. Yayın uygulamalarının kötü Wi-Fi'de durmak yerine
+bulanıklaşmasının nedeni budur.
+
+Canlı bir kanalda genelde böyle bir merdiven yoktur. Bir kez üretilmiş tek bir
+kodlama herkese gönderilir. İnilecek daha küçük bir şey olmadığı için, hat bit
+hızını taşıyamadığında yayın yumuşamaz —
+[durur](/tr/blog/iptv-donma-sorunu-cozumu/). Kısıtlı bir bağlantısı olan herkes
+için bu,
+[oynatıcı ile yayın servisi](/tr/blog/iptv-oynatici-ile-yayin-platformu-farki/)
+arasındaki en önemli fark ve oynatıcının düzeltebileceği bir şey değil. Elinde
+yalnızca yayının sunduğu vardır.
+
+Sağlayıcının aynı kanalı birden fazla kalitede sunduğu yerlerde o seçeneği
+bulmaya değer. Sayıyı esaslı biçimde değiştiren tek kol odur.
+
+## Verinin geri kalanı nereye gidiyor
+
+Yüzde 95'ten fazlası videodur. Diğer bileşenleri bilmenin tek faydası, onlardan
+şüphelenmeyi bırakmaktır:
+
+- **Yayın rehberi** bir metin dosyasıdır; sıkıştırılmış hâli genelde birkaç
+  megabayt, günde bir iki kez çekilir.
+  [Boyutu](/tr/blog/epg-yayin-rehberi-nedir/), yirmi dakikalık videonun yanında
+  önemsizdir.
+- **Kanal logoları ve görselleri** büyük bir listeye ilk göz attığınızda toplu
+  hâlde gelir, sonra önbellekte oturur. Bir kez fark edilir, bir daha edilmez.
+- **Reklam ve analitik trafiği**, bunları taşıyan oynatıcılarda mutlak olarak
+  küçüktür ama boyutunun ima ettiğinden daha zararlıdır, çünkü zaten zorlanan bir
+  hatta videoyla yarışır.
+  [İkisini de taşımayan bir oynatıcı](/tr/blog/reklamsiz-ve-takip-etmeyen-oynatici/)
+  her baytı görüntüye harcar.
+
+## Tampon veri harcatmaz — ama kanal gezmek harcatır
+
+Yaygın bir endişe, büyük bir önbellek ayarının daha çok veri tükettiğidir.
+Tüketmez. Tampon, izlediğiniz yerin *ilerisini* okur; aynı baytlar zaten
+gelecektir, sadece daha erken gelir. Gecikmeyi kararlılıkla takas etmek veri
+açısından bedavadır ve dengesiz bir hatta en işe yarar ayardır.
+
+Pahalı alışkanlık kanal gezmektir ve kimse onu saymaz. Her kanal değişiminde ilk
+kare görünmeden önce birkaç saniyelik video çekilir; devam ederseniz o saniyelerin
+bedeli yine ödenmiştir. 6 Mbps'lik bir yayında her seferinde beş saniyelik ön
+tamponla otuz kanal değişimi, hiç görmediğiniz videoya harcanmış 100 MB'ın biraz
+üzerindedir.
+
+Asıl büyük israf ise kimsenin izlemediği yayındır. Başka bir odada açık bırakılmış
+bir oynatıcı, tam karşısında oturuyormuşsunuz gibi saatte 2,7 GB harcar — bir
+akşamlık bilinçli izlemeden daha fazla veri, boş bir odaya.
+
+## Mobil veride
+
+Hesap hızla acımasızlaşır. Aylık 20 GB'lık bir paket kabaca şunu tutar:
+
+- 6 Mbps'te 1080p ile **7 saat**
+- 720p ile **14 saat**
+- 4K ile **iki saatin biraz üzeri**
+
+Dizüstüne ya da televizyona bağlantı paylaşmak bunu değiştirmez; baytlar aynı
+baytlardır. Tablodaki en net israf da telefonda 4K'dır: bir telefon ekranı kol
+mesafesinde o ek ayrıntıyı zaten çözemez, yani gözünüzün attığı bir görüntü için
+dört katı veri ödersiniz.
+
+İki şey gerçekten işe yarar. Sağlayıcı sunuyorsa SD ya da 720p sürümü seçin. Ve
+seçme şansınız olduğunda
+[daha modern bir codec'i tercih edin](/tr/blog/bazi-kanallar-neden-acilmiyor/):
+HEVC, aşağı yukarı aynı görüntüyü H.264'ün yarısı kadar bit hızıyla taşır ve bu
+da yukarıdaki her satırı ikiye böler.
+
+## Bant genişliği ile veri aynı şey değildir
+
+Son bir ayrım, çünkü ikisini karıştırmak epey gereksiz endişeye yol açıyor.
+**Bant genişliği** hattınızın ne kadar hızlı olduğudur — o 6 Mbps'in hiç
+kesilmeden, istikrarlı biçimde gelip gelemediği. **Veri** ise ay boyunca biriken
+toplamdır.
+
+Fiber bir hatta ilkinden bol miktarda vardır ve ikincisinde genellikle sınır
+yoktur. Mobil bir bağlantıda çoğu zaman hız yeterlidir ama toplamda sert bir tavan
+vardır. Ve [zayıf bir Wi-Fi bağlantısı](/tr/blog/iptv-wifi-donma-sorunu/),
+kusursuz bir bağlantıdan daha fazla ikincisini harcamadan birincisinde başarısız
+olabilir — yayının donması, size mal olmayı bıraktığı anlamına gelmez.
+
+Hangisinin kıt olduğunu bilmek, hangi çözüme uzanacağınızı söyler: daha iyi bir
+telsiz yolu mu, yoksa tablodaki daha küçük bir sayı mı.

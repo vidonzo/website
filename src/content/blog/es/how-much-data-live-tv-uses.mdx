@@ -1,0 +1,134 @@
+---
+title: "Cuántos datos consume realmente una hora de televisión en directo"
+description: "El bitrate es el único número que importa, y el cálculo cabe en una línea. Lo que cuesta una hora en cada calidad, y por qué el directo no puede ahorrar."
+urlSlug: cuantos-datos-consume-la-tv-en-directo
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["reproducción", "ingeniería"]
+keywords: ["consumo de datos iptv", "cuantos datos consume ver tv online", "iptv datos móviles", "cuántos gb por hora streaming"]
+heroImageAlt: "Un medidor de datos dibujado como una barra que se llena junto a una emisión en marcha; la barra sube de forma constante mientras corre la imagen."
+---
+
+La resolución es el número que todo el mundo cita y el equivocado con el que
+razonar. Una emisión en 1080p puede ser de 4 Mbps o de 9 Mbps según cómo se
+codificara, y esas dos te cuestan cantidades de datos muy distintas por una
+imagen que se ve idéntica.
+
+El número que determina tu factura es el **bitrate**: cuántos bits por segundo
+transporta la emisión. Todo lo demás se deriva de ahí.
+
+## El cálculo, en una línea
+
+Multiplica el bitrate en Mbps por **450** y tienes los megabytes por hora.
+
+Ese es el cálculo entero. Una emisión de 6 Mbps son 2.700 MB — unos 2,7 GB — por
+cada hora que se reproduce. (Con el gigabyte decimal con el que cuenta tu
+operadora, no el binario que muestra tu explorador de archivos.)
+
+| Emisión típica | Bitrate | Por hora | Dos horas |
+|---|---|---|---|
+| SD, en torno a 480p | ~1,5 Mbps | ~0,7 GB | ~1,4 GB |
+| 720p | ~3 Mbps | ~1,4 GB | ~2,7 GB |
+| 1080p, corriente | ~6 Mbps | ~2,7 GB | ~5,4 GB |
+| 1080p, bitrate alto | ~8 Mbps | ~3,6 GB | ~7,2 GB |
+| 4K | ~20 Mbps | ~9 GB | ~18 GB |
+
+Los canales en directo varían más de lo que sugiere esta tabla, sobre todo hacia
+arriba en deportes, donde el movimiento rápido obliga al codificador a gastar más
+bits. Toma las cifras como el orden de magnitud correcto, no como un
+presupuesto.
+
+Tres horas de 1080p al día son unos 8 GB, es decir, aproximadamente **240 GB al
+mes** — motivo por el cual esta pregunta deja de ser abstracta en cuanto la
+conexión tiene límite.
+
+## Por qué una emisión en directo no puede ahorrar
+
+Un servicio bajo demanda distribuye varias codificaciones de la misma película y
+baja a una más pequeña cuando tu línea sufre. Por eso las apps de streaming
+sobreviven a un wifi malo poniéndose borrosas en vez de parándose.
+
+Un canal en directo normalmente no tiene esa escalera. Es una codificación,
+producida una vez, enviada a todo el mundo. No hay nada más pequeño a lo que
+recurrir, así que cuando la línea no puede con el bitrate la emisión no se
+suaviza: [se para](/es/blog/solucionar-cortes-iptv/). Es la diferencia más
+trascendente entre
+[un reproductor y un servicio de streaming](/es/blog/reproductor-iptv-o-apps-de-streaming/)
+para quien tenga una conexión limitada, y no es algo que el reproductor pueda
+arreglar. Solo tiene lo que la emisión ofrece.
+
+Donde un proveedor sí ofrece el mismo canal en más de una calidad, vale la pena
+buscar esa opción. Es la única palanca que cambia la cifra de forma sustancial.
+
+## Adónde va el resto de los datos
+
+Más del 95 % es vídeo. Los demás componentes solo merece la pena conocerlos para
+dejar de sospechar de ellos:
+
+- **La guía de programación** es un archivo de texto, normalmente unos pocos
+  megabytes comprimido, descargado una o dos veces al día.
+  [Su tamaño](/es/blog/que-es-la-epg-iptv/) es irrelevante al lado de veinte
+  minutos de vídeo.
+- **Los logotipos de canal y las carátulas** llegan de golpe la primera vez que
+  recorres una lista grande, y luego se quedan en la caché. Se notan una vez y
+  nunca más.
+- **El tráfico de publicidad y analítica**, en reproductores que lo llevan, es
+  pequeño en términos absolutos y peor de lo que su tamaño sugiere, porque compite
+  con el vídeo en una línea que ya va justa.
+  [Un reproductor sin ninguna de las dos cosas](/es/blog/sin-anuncios-ni-rastreadores/)
+  gasta cada byte en la imagen.
+
+## El búfer no te cuesta datos — el zapeo sí
+
+Una preocupación habitual es que un ajuste de caché grande consuma más datos. No
+lo hace. Un búfer lee *por delante* de donde estás viendo: los mismos bytes llegan
+igual, solo que antes. Cambiar latencia por estabilidad es gratis en datos, y en
+una línea inestable es el ajuste más útil que existe.
+
+La costumbre cara es el zapeo, y nadie la cuenta. Cada cambio de canal descarga
+varios segundos de vídeo antes de que aparezca el primer fotograma, y si sigues
+adelante, esos segundos se han pagado igualmente. Treinta cambios de canal en una
+emisión de 6 Mbps, con cinco segundos de búfer previo cada uno, son algo más de
+100 MB gastados en vídeo que nunca viste.
+
+El desperdicio realmente grande, sin embargo, es la emisión que nadie está
+viendo. Un reproductor dejado en marcha en otra habitación cuesta 2,7 GB por hora
+exactamente igual que si estuvieras sentado delante: más datos que una tarde de
+visionado deliberado, gastados en una habitación vacía.
+
+## En datos móviles
+
+El cálculo se vuelve brutal enseguida. Una tarifa de 20 GB al mes da para
+aproximadamente:
+
+- **7 horas** de 1080p a 6 Mbps
+- **14 horas** de 720p
+- **poco más de 2 horas** de 4K
+
+Compartir la conexión con un portátil o un televisor no cambia nada de esto: son
+los mismos bytes. Y el 4K en el móvil es el desperdicio más claro de toda la
+tabla: la pantalla de un teléfono no resuelve ese detalle extra a la distancia de
+un brazo, así que estás pagando cuatro veces los datos por una imagen que tus ojos
+descartan.
+
+Dos cosas ayudan de verdad. Elige la variante SD o 720p donde el proveedor la
+ofrezca. Y prefiere, cuando puedas elegir,
+[un códec moderno](/es/blog/por-que-algunos-canales-no-se-reproducen/): HEVC
+transporta más o menos la misma imagen a en torno a la mitad del bitrate de
+H.264, lo que reduce a la mitad cada fila de arriba.
+
+## Ancho de banda no es lo mismo que datos
+
+Una última distinción, porque confundirlas causa bastante preocupación inútil. El
+**ancho de banda** es lo rápida que es tu línea: si esos 6 Mbps pueden llegar
+siquiera, de forma constante y sin interrupciones. Los **datos** son el total que
+se acumula a lo largo del mes.
+
+Una línea de fibra tiene de sobra de lo primero y, normalmente, ningún límite en
+lo segundo. Una conexión móvil suele tener velocidad suficiente y un techo duro en
+el total. Y un [enlace wifi débil](/es/blog/iptv-se-congela-por-wifi/) puede
+fallar en lo primero sin consumir más de lo segundo que uno perfecto: que la
+emisión se congele no significa que haya dejado de costarte.
+
+Saber cuál de las dos escasea te dice a qué solución recurrir: un mejor camino de
+radio, o un número más pequeño de la tabla.

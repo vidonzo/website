@@ -1,0 +1,133 @@
+---
+title: "Wie viel Datenvolumen eine Stunde Live-Fernsehen wirklich kostet"
+description: "Nur die Bitrate zählt, und die Rechnung passt in eine Zeile. Was eine Stunde bei welcher Qualität kostet — und warum Live-Streams nicht sparen können."
+urlSlug: wie-viel-daten-verbraucht-live-tv
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["wiedergabe", "technik"]
+keywords: ["iptv datenverbrauch", "wie viel daten verbraucht streaming pro stunde", "iptv mobile daten", "live tv datenvolumen"]
+heroImageAlt: "Ein Datenzähler als sich füllender Balken neben einem laufenden Stream; der Balken steigt stetig, während das Bild läuft."
+---
+
+Die Auflösung ist die Zahl, die alle nennen, und die falsche, um damit zu
+rechnen. Ein 1080p-Stream kann 4 Mbit/s oder 9 Mbit/s haben, je nachdem, wie er
+kodiert wurde — und die beiden kosten Sie sehr unterschiedlich viel Datenvolumen
+für ein identisch aussehendes Bild.
+
+Die Zahl, die Ihre Rechnung bestimmt, ist die **Bitrate**: wie viele Bit pro
+Sekunde der Stream trägt. Alles andere folgt daraus.
+
+## Die Rechnung, in einer Zeile
+
+Multiplizieren Sie die Bitrate in Mbit/s mit **450**, und Sie haben die Megabyte
+pro Stunde.
+
+Das ist die ganze Rechnung. Ein Stream mit 6 Mbit/s sind 2.700 MB — etwa 2,7 GB
+— für jede Stunde, die er läuft. (Mit dem dezimalen Gigabyte, mit dem Ihr
+Anbieter rechnet, nicht dem binären, das Ihr Dateimanager anzeigt.)
+
+| Typischer Stream | Bitrate | Pro Stunde | Zwei Stunden |
+|---|---|---|---|
+| SD, um 480p | ~1,5 Mbit/s | ~0,7 GB | ~1,4 GB |
+| 720p | ~3 Mbit/s | ~1,4 GB | ~2,7 GB |
+| 1080p, gewöhnlich | ~6 Mbit/s | ~2,7 GB | ~5,4 GB |
+| 1080p, hohe Bitrate | ~8 Mbit/s | ~3,6 GB | ~7,2 GB |
+| 4K | ~20 Mbit/s | ~9 GB | ~18 GB |
+
+Live-Sender schwanken stärker, als diese Tabelle nahelegt, besonders nach oben:
+Bei Sport zwingt schnelle Bewegung den Encoder, mehr Bits auszugeben. Nehmen Sie
+die Werte als richtige Größenordnung, nicht als Angebot.
+
+Drei Stunden 1080p am Tag sind rund 8 GB, also grob **240 GB im Monat** —
+weshalb diese Frage aufhört, abstrakt zu sein, sobald die Verbindung ein Limit
+hat.
+
+## Warum ein Live-Stream nicht sparen kann
+
+Ein Abrufdienst hält mehrere Kodierungen desselben Films bereit und schaltet auf
+eine kleinere herunter, wenn Ihre Leitung schwächelt. Deshalb überleben
+Streaming-Apps schlechtes WLAN, indem sie unscharf werden statt anzuhalten.
+
+Ein Live-Sender hat diese Leiter meist nicht. Es gibt eine Kodierung, einmal
+erzeugt, an alle gesendet. Es gibt nichts Kleineres, worauf man zurückfallen
+könnte — also wird der Stream nicht weicher, wenn die Leitung die Bitrate nicht
+trägt, sondern [bleibt stehen](/de/blog/iptv-ruckeln-beheben/). Das ist der
+folgenreichste Unterschied zwischen
+[einem Player und einem Streamingdienst](/de/blog/iptv-player-oder-streaming-app/)
+für alle mit begrenzter Verbindung, und der Player kann daran nichts ändern. Er
+hat nur, was der Stream hergibt.
+
+Wo ein Anbieter denselben Sender in mehreren Qualitäten anbietet, lohnt es sich,
+diese Wahl zu suchen. Es ist der einzige Hebel, der die Zahl wirklich verändert.
+
+## Wohin der Rest der Daten geht
+
+Über 95 % ist Video. Die übrigen Bestandteile sollten Sie nur kennen, damit Sie
+aufhören, sie zu verdächtigen:
+
+- **Die Programmzeitschrift** ist eine Textdatei, komprimiert meist ein paar
+  Megabyte, ein- bis zweimal täglich abgerufen.
+  [Ihre Größe](/de/blog/epg-programmfuehrer-erklaert/) ist neben zwanzig Minuten
+  Video bedeutungslos.
+- **Senderlogos und Bildmaterial** kommen in einem Schwung, wenn Sie eine große
+  Liste zum ersten Mal durchsehen, und sitzen danach im Cache. Einmal spürbar,
+  nie wieder.
+- **Werbe- und Analyse-Traffic** ist in Playern, die ihn mitführen, absolut
+  gesehen klein und schädlicher, als seine Größe vermuten lässt — weil er auf
+  einer ohnehin kämpfenden Leitung mit dem Video konkurriert.
+  [Ein Player mit keinem von beidem](/de/blog/ohne-werbung-ohne-tracker/) gibt
+  jedes Byte für das Bild aus.
+
+## Der Puffer kostet keine Daten — Zappen schon
+
+Eine verbreitete Sorge ist, dass ein großer Cache mehr Daten verbraucht. Tut er
+nicht. Ein Puffer liest *voraus*; dieselben Bytes kommen so oder so, nur früher.
+Latenz gegen Stabilität zu tauschen ist datenmäßig kostenlos und auf einer
+instabilen Leitung die nützlichste Einstellung überhaupt.
+
+Die teure Gewohnheit ist das Zappen, und niemand zählt es mit. Jeder
+Senderwechsel holt einige Sekunden Video, bevor das erste Bild erscheint, und
+wenn Sie weiterziehen, sind diese Sekunden trotzdem bezahlt. Dreißig
+Senderwechsel bei einem 6-Mbit/s-Stream mit je fünf Sekunden Vorpuffer sind gut
+100 MB für Video, das Sie nie gesehen haben.
+
+Die wirklich große Verschwendung ist aber der Stream, den niemand schaut. Ein
+Player, der in einem anderen Zimmer weiterläuft, kostet 2,7 GB pro Stunde — genau
+so, als säßen Sie davor. Mehr Daten als ein Abend bewusstes Zuschauen, ausgegeben
+für ein leeres Zimmer.
+
+## Im Mobilfunk
+
+Die Rechnung wird schnell hart. Ein Tarif mit 20 GB im Monat fasst ungefähr:
+
+- **7 Stunden** 1080p bei 6 Mbit/s
+- **14 Stunden** 720p
+- **gut 2 Stunden** 4K
+
+Tethering zu Laptop oder Fernseher ändert daran nichts; es sind dieselben Bytes.
+Und 4K auf dem Telefon ist die eindeutigste Verschwendung der ganzen Tabelle: Ein
+Handydisplay löst die zusätzlichen Details auf Armlänge gar nicht auf — Sie zahlen
+also das Vierfache an Daten für ein Bild, das Ihre Augen wegwerfen.
+
+Zwei Dinge helfen wirklich. Wählen Sie die SD- oder 720p-Variante, wo der
+Anbieter eine anbietet. Und bevorzugen Sie, wo Sie die Wahl haben,
+[einen modernen Codec](/de/blog/warum-manche-sender-nicht-laufen/): HEVC trägt
+etwa dasselbe Bild bei rund der halben Bitrate von H.264, was jede Zeile oben
+halbiert.
+
+## Bandbreite ist nicht dasselbe wie Datenvolumen
+
+Noch eine Unterscheidung, weil ihre Vermischung viel unnötige Sorge verursacht.
+**Bandbreite** ist, wie schnell Ihre Leitung ist — ob die 6 Mbit/s überhaupt
+ankommen, stetig, ohne Unterbrechung. **Datenvolumen** ist die Summe, die sich
+über den Monat ansammelt.
+
+Eine Glasfaserleitung hat vom Ersten reichlich und meist keine Grenze beim
+Zweiten. Eine Mobilfunkverbindung hat oft genug Tempo und eine harte Obergrenze
+bei der Summe. Und eine
+[schwache WLAN-Strecke](/de/blog/iptv-friert-im-wlan-ein/) kann beim Ersten
+scheitern, ohne mehr vom Zweiten zu verbrauchen als eine perfekte — dass der
+Stream einfriert, heißt nicht, dass er aufhört, Sie etwas zu kosten.
+
+Zu wissen, welches von beiden knapp ist, sagt Ihnen, zu welcher Abhilfe Sie
+greifen: ein besserer Funkweg oder eine kleinere Zahl in der Tabelle.

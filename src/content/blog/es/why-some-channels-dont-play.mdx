@@ -1,0 +1,133 @@
+---
+title: "Códecs, no conexión: por qué un canal va y el siguiente no"
+description: "Cuando casi toda la lista funciona y un puñado de canales se niega, la red rara vez tiene la culpa. El fallo suele estar en lo que tu dispositivo puede descodificar."
+urlSlug: por-que-algunos-canales-no-se-reproducen
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["solución de problemas", "ingeniería"]
+keywords: ["canal iptv no se reproduce", "hevc no se reproduce", "iptv se ve pero no se oye", "códec no compatible iptv"]
+heroImageAlt: "Una fila de miniaturas de canales con dos atenuadas y, debajo, un chip descodificador al que le faltan dos bloques."
+---
+
+Hay un patrón de fallo que manda a la gente al router sin motivo: noventa y pico
+canales se reproducen de maravilla y cuatro o cinco se niegan — los mismos cuatro
+o cinco, siempre, a cualquier hora del día, tanto en wifi como en datos móviles.
+
+Esa constancia es el diagnóstico entero. Un problema de red es un problema de
+*tiempo*: se mueve, empeora por la tarde, afecta a lo que estés viendo en ese
+momento. Un fallo que persigue a los mismos canales concretos y desaparece cuando
+los abres en otro dispositivo no tiene nada que ver con la red. Tiene que ver con
+la descodificación.
+
+## La extensión no dice nada del vídeo
+
+Una emisión llega dentro de un *contenedor*: `.ts`, una lista de segmentos
+`.m3u8`, o algo
+[que un protocolo envuelve](/es/blog/protocolos-de-streaming-hls-dash-rtsp/). El
+contenedor es una caja. Dice cómo están ordenadas las piezas y absolutamente nada
+sobre qué hay dentro de ellas.
+
+Dentro hay al menos dos cosas codificadas por separado: una pista de vídeo y una o
+más pistas de audio, cada una en su propio *códec*. Tu dispositivo necesita
+entender las dos. Con frecuencia entiende una y no la otra, y por eso los fallos
+son más raros que una simple negativa.
+
+## Códecs de vídeo, en el orden en que te los encontrarás
+
+**H.264 (AVC)** es el suelo universal. Todo teléfono, tableta y aparato de
+televisión de los últimos quince años lo descodifica por hardware. Un canal en
+H.264 que no se reproduce tiene otro problema.
+
+**HEVC (H.265)** es donde empiezan los líos. Reduce a la mitad el ancho de banda
+para la misma imagen, así que los proveedores lo usan en emisiones HD y 4K, y su
+compatibilidad es genuinamente desigual. Los teléfonos recientes lo resuelven por
+hardware sin inmutarse. Los aparatos de televisión baratos a menudo lo admiten en
+unas resoluciones y perfiles y en otros no — una distinción que ninguna interfaz
+explica jamás, y la razón de que un mismo aparato reproduzca un canal HEVC y se
+atragante con el siguiente.
+
+**MPEG-2** es el caso heredado, aún presente en emisiones que vienen de
+infraestructura de difusión más antigua. Es viejo y poco exigente, y los chips
+móviles modernos han abandonado en silencio su compatibilidad por hardware porque
+ya nada más lo necesita.
+
+**AV1** es eficiente, más nuevo y raro en televisión en directo. Si te lo
+encuentras, será en un dispositivo muy reciente, o no te lo encontrarás.
+
+## El fallo clásico vive en el audio
+
+**AAC** es seguro en todas partes. **AC-3 y E-AC-3** — Dolby Digital y Digital
+Plus — son extremadamente comunes en emisiones de televisión, porque es lo que
+transporta la difusión, y son la explicación habitual del síntoma más
+desconcertante de todos: una imagen perfecta con silencio absoluto.
+
+Si un canal reproduce vídeo sin sonido mientras los demás van bien, no mires el
+volumen. Mira si la emisión ofrece una segunda pista de audio;
+[cambiar de pista](/es/blog/subtitulos-y-pistas-de-audio-iptv/) aterriza a menudo
+en una alternativa en AAC que suena de inmediato.
+
+## Leer los síntomas
+
+| Lo que pasa | Dónde se rompió |
+|---|---|
+| Se oye, la imagen está en negro | Códec de vídeo no compatible, o el descodificador lo rechazó |
+| Se ve, no se oye nada | Códec de audio — normalmente AC-3 o E-AC-3 |
+| Bloques verdes, rosas o emborronados | Al descodificador por hardware le dieron algo que admite a medias |
+| Líneas horizontales en peine al moverse | Fuente entrelazada, sin desentrelazar |
+| Se reproduce pero se entrecorta y el aparato se calienta | Ha caído a descodificación por software |
+| Va en el teléfono, falla en el aparato de televisión | El aparato tiene el juego de descodificadores más viejo y estrecho |
+| Pantalla negra y luego un error limpio | El descodificador ni siquiera arrancó |
+
+La penúltima fila merece énfasis, porque es la prueba que zanja casi cualquier
+discusión. **Abre el canal que falla en otro dispositivo.** Si allí se reproduce,
+no hay nada mal en tu lista, tu cuenta ni tu conexión, y ningún ajuste del primer
+dispositivo va a conjurar un descodificador que su chip no tiene.
+
+## Descodificación por hardware y por software, y el trato entre ambas
+
+Todo dispositivo tiene un bloque de función fija que descodifica una lista
+concreta de formatos a resoluciones concretas. Es rápido, apenas calienta el
+aparato, y su lista quedó congelada en fábrica. Todo lo que quede fuera debe
+descodificarse por software en la CPU — que puede con casi cualquier formato
+jamás inventado, a costa de calor, batería y, pasada cierta resolución, pura
+viabilidad. Un teléfono que descodifica 1080p por software puede ir bien. Ese
+mismo teléfono no descodificará 4K por software, y lo dejará claro en segundos.
+
+Esa es la explicación real de dos cosas que si no parecen magia: por qué un
+aparato de televisión de hace cinco años falla en canales que un teléfono de hace
+dos reproduce sin comentarios, y por qué un reproductor triunfa donde otro se
+rinde. Un reproductor construido sobre un descodificador por software amplio tiene
+dónde caer. Vidonzo está construido sobre libmpv por esta razón: descodificación
+por hardware donde el chip puede con ella, y detrás un motor que reproduce lo que
+los reproductores más estrechos rechazan.
+
+## El entrelazado, el artefacto que nadie nombra
+
+Algunas emisiones siguen siendo 1080**i** y no 1080p: cada fotograma llega como
+dos medios fotogramas de momentos ligeramente distintos. En todo lo que tenga
+movimiento — una panorámica, un balón, una multitud — el 1080i sin desentrelazar
+muestra un fino peinado horizontal en los bordes de los objetos que se mueven.
+
+No es un daño, no es tu conexión y no es el códec. Es una técnica de difusión de
+hace sesenta años encontrándose con una pantalla progresiva, y la solución
+pertenece al desentrelazador del reproductor, no a nada que tú puedas cambiar de
+la emisión.
+
+## Lo que ningún reproductor puede arreglar
+
+Tres cosas quedan sencillamente fuera del alcance de la app, y conviene saberlo
+para dejar de buscar:
+
+- **Un descodificador que tu chip no tiene**, a la resolución que el canal
+  necesita. El recurso al software estira esto, pero no deroga la física.
+- **Una emisión mal codificada en origen.** Si el codificador del proveedor está
+  produciendo una emisión rota, todos los reproductores en todos los dispositivos
+  mostrarán los mismos artefactos.
+- **Un canal que simplemente está muerto.** Una emisión que no devuelve nada no
+  es un problema de códec; eso pertenece al
+  [diagnóstico de lista y cuenta](/es/blog/la-lista-se-guarda-pero-no-reproduce/).
+
+El límite útil es este: que fallen **todos** los canales es una cuestión de
+cuenta o de red. Que fallen **algunos**, de forma constante, en un dispositivo, es
+una cuestión de descodificación — y en cuanto sabes cuál de las dos tienes, la
+solución deja de ser una adivinanza.

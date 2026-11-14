@@ -1,0 +1,125 @@
+---
+title: "Hoeveel data een uur live tv werkelijk kost"
+description: "Alleen de bitrate telt, en de berekening past op één regel. Wat een uur kost bij elke kwaliteit, en waarom een live-uitzending niet kan bezuinigen."
+urlSlug: hoeveel-data-kost-live-tv
+publishedAt: 2026-08-14
+sourceLocale: en
+tags: ["afspelen", "techniek"]
+keywords: ["dataverbruik iptv", "hoeveel gb per uur streamen", "iptv mobiele data", "hoeveel data kost tv kijken online"]
+heroImageAlt: "Een datameter getekend als een vollopende balk naast een lopende stream; de balk stijgt gestaag terwijl het beeld draait."
+---
+
+Resolutie is het getal dat iedereen noemt en het verkeerde getal om mee te rekenen. Een
+1080p-stream kan 4 Mbit/s of 9 Mbit/s zijn, afhankelijk van hoe hij gecodeerd is — en die
+twee kosten je zeer verschillende hoeveelheden data voor een beeld dat er identiek uitziet.
+
+Het getal dat je rekening bepaalt is de **bitrate**: hoeveel bits per seconde de stream
+draagt. Al het andere volgt daaruit.
+
+## De berekening, op één regel
+
+Vermenigvuldig de bitrate in Mbit/s met **450** en je hebt de megabytes per uur.
+
+Dat is de hele berekening. Een stream van 6 Mbit/s is 2.700 MB — ongeveer 2,7 GB — voor
+elk uur dat hij loopt. (In de decimale gigabyte waarmee je provider rekent, niet de binaire
+die je bestandsbeheer toont.)
+
+| Typische stream | Bitrate | Per uur | Twee uur |
+|---|---|---|---|
+| SD, rond 480p | ~1,5 Mbit/s | ~0,7 GB | ~1,4 GB |
+| 720p | ~3 Mbit/s | ~1,4 GB | ~2,7 GB |
+| 1080p, gewoon | ~6 Mbit/s | ~2,7 GB | ~5,4 GB |
+| 1080p, hoge bitrate | ~8 Mbit/s | ~3,6 GB | ~7,2 GB |
+| 4K | ~20 Mbit/s | ~9 GB | ~18 GB |
+
+Live zenders variëren sterker dan deze tabel suggereert, vooral naar boven bij sport, waar
+snelle beweging de encoder dwingt meer bits uit te geven. Behandel de cijfers als de juiste
+orde van grootte, niet als een offerte.
+
+Drie uur 1080p per dag is zo'n 8 GB, oftewel ruwweg **240 GB per maand** — de reden dat deze
+vraag ophoudt abstract te zijn zodra de verbinding een limiet heeft.
+
+## Waarom een live-uitzending niet kan bezuinigen
+
+Een on-demanddienst draagt meerdere coderingen van dezelfde film mee en zakt naar een
+kleinere wanneer je lijn het zwaar krijgt. Daarom overleven streaming-apps slechte wifi door
+wazig te worden in plaats van te stoppen.
+
+Een live zender heeft die ladder meestal niet. Er is één codering, één keer gemaakt, naar
+iedereen gestuurd. Er is niets kleiners om op terug te vallen, dus wanneer de lijn de
+bitrate niet aankan, wordt de stream niet zachter maar
+[staat hij stil](/nl/blog/iptv-buffering-oplossen/). Voor iedereen met een beperkte
+verbinding is dat het zwaarstwegende verschil tussen
+[een speler en een streamingdienst](/nl/blog/iptv-speler-of-streaming-app/), en het is niets
+wat de speler kan verhelpen. Hij heeft alleen wat de stream biedt.
+
+Waar een aanbieder dezelfde zender in meer dan één kwaliteit aanbiedt, is die optie het
+zoeken waard. Het is de enige hefboom die het getal wezenlijk verandert.
+
+## Waar de rest van de data heen gaat
+
+Meer dan 95% is video. De overige onderdelen zijn alleen de moeite van het kennen waard om
+ze niet langer te verdenken:
+
+- **De programmagids** is een tekstbestand, gecomprimeerd meestal een paar megabyte, één of
+  twee keer per dag opgehaald.
+  [De omvang ervan](/nl/blog/epg-uitgelegd-programmagids/) is verwaarloosbaar naast twintig
+  minuten video.
+- **Zenderlogo's en beeldmateriaal** komen in één keer binnen wanneer je een grote lijst
+  voor het eerst doorloopt, en zitten daarna in de cache. Eenmalig merkbaar, daarna nooit
+  meer.
+- **Advertentie- en analyticsverkeer** is in spelers die het meedragen absoluut gezien klein
+  en erger dan de omvang doet vermoeden, omdat het op een toch al zwoegende lijn met de
+  video concurreert.
+  [Een speler zonder allebei](/nl/blog/speler-zonder-advertenties-en-trackers/) besteedt
+  elke byte aan het beeld.
+
+## De buffer kost geen data — zappen wel
+
+Een veelgehoorde zorg is dat een grote cache-instelling meer data verbruikt. Dat doet ze
+niet. Een buffer leest *vooruit* op waar je kijkt; dezelfde bytes zouden sowieso komen,
+alleen eerder. Latency inruilen voor stabiliteit is qua data gratis, en op een instabiele
+lijn de nuttigste instelling die er is.
+
+De dure gewoonte is zappen, en niemand telt die mee. Elke zenderwissel haalt enkele
+seconden video op voordat het eerste beeld verschijnt, en als je doorgaat zijn die seconden
+alsnog betaald. Dertig zenderwissels op een stream van 6 Mbit/s, met telkens vijf seconden
+voorbuffer, is ruim 100 MB besteed aan video die je nooit gezien hebt.
+
+De werkelijk grote verspilling is echter de stream waar niemand naar kijkt. Een speler die
+in een andere kamer aan blijft staan kost 2,7 GB per uur, precies alsof je ervoor zat: meer
+data dan een avond bewust kijken, uitgegeven aan een lege kamer.
+
+## Op mobiele data
+
+De rekensom wordt snel meedogenloos. Een bundel van 20 GB per maand is ongeveer goed voor:
+
+- **7 uur** 1080p bij 6 Mbit/s
+- **14 uur** 720p
+- **iets meer dan 2 uur** 4K
+
+Tetheren naar een laptop of televisie verandert daar niets aan; het zijn dezelfde bytes. En
+4K op de telefoon is de duidelijkste verspilling in de hele tabel: een telefoonscherm lost
+dat extra detail op armlengte toch niet op, dus betaal je vier keer zoveel data voor een
+beeld dat je ogen weggooien.
+
+Twee dingen helpen echt. Kies de SD- of 720p-variant waar de aanbieder die biedt. En geef,
+wanneer je de keuze hebt, de voorkeur aan
+[een modernere codec](/nl/blog/waarom-sommige-zenders-niet-spelen/): HEVC draagt ongeveer
+hetzelfde beeld bij ruwweg de helft van de bitrate van H.264, wat elke regel hierboven
+halveert.
+
+## Bandbreedte is niet hetzelfde als data
+
+Nog een laatste onderscheid, want het door elkaar halen veroorzaakt aardig wat overbodige
+zorgen. **Bandbreedte** is hoe snel je lijn is — of die 6 Mbit/s überhaupt kan aankomen,
+gestaag en zonder onderbreking. **Data** is het totaal dat zich over de maand opstapelt.
+
+Een glasvezellijn heeft van het eerste ruim voldoende en meestal geen limiet op het tweede.
+Een mobiele verbinding heeft vaak snelheid genoeg en een hard plafond op het totaal. En een
+[zwakke wifiverbinding](/nl/blog/iptv-bevriest-op-wifi/) kan op het eerste falen zonder meer
+van het tweede te verbruiken dan een perfecte — dat de stream bevriest, betekent niet dat
+hij ophoudt je iets te kosten.
+
+Weten welke van de twee schaars is, vertelt je naar welke oplossing je moet grijpen: een
+betere radioroute, of een kleiner getal uit de tabel.
