@@ -164,6 +164,7 @@ export const en = {
   features: {
     title: 'Features',
     lead: 'Everything Vidonzo does, grouped by what you actually came to do.',
+    metaDescription: 'Vidonzo features: an IPTV player for Xtream Codes and M3U playlists, with a TV guide, global search, phone-as-remote, subtitles and no in-app ads.',
     groups: [
       {
         title: 'Getting your content in',
@@ -233,6 +234,7 @@ export const en = {
   download: {
     title: 'Download',
     lead: 'Install Vidonzo from the right channel for each device. Free, with no account required.',
+    metaDescription: 'Install Vidonzo on Android phones and tablets, Android TV boxes, iPhone and iPad from the right channel for each device. Free, with no account required.',
     recommendedFor: 'Recommended for your device',
     otherPlatforms: 'All platforms',
     googlePlay: 'Get it on Google Play',
@@ -261,6 +263,7 @@ export const en = {
   blog: {
     title: 'Blog',
     lead: 'Guides, release notes, and notes on how Vidonzo is built.',
+    metaDescription: 'The Vidonzo blog: practical IPTV guides on M3U and Xtream playlists, smart TV setup, buffering and EPG fixes, plus notes on privacy and how the app is built.',
     empty: 'No articles in this language yet.',
     allTags: 'All topics',
     taggedWith: 'Tagged',
@@ -270,6 +273,7 @@ export const en = {
   help: {
     title: 'Help centre',
     lead: 'Setup, playlists, TV installs, and what to do when something will not play.',
+    metaDescription: 'Vidonzo help centre: step-by-step guides to adding a playlist, installing on Android TV, using your phone as a remote, and fixing streams that will not play.',
     empty: 'No guides in this language yet.',
     stillStuck: 'Still stuck?',
     stillStuckLead: 'Email support and include the device, the playlist type, and what you saw.',
@@ -278,6 +282,7 @@ export const en = {
   support: {
     title: 'Support',
     lead: 'Need help with setup, playlist import, TV login, or account recovery?',
+    metaDescription: 'Contact Vidonzo support for help with setup, importing an Xtream or M3U playlist, signing in on your TV, or recovering your account, by email.',
     cta: 'support@vidonzo.com',
     responseNote: 'We answer in the order messages arrive, usually within a couple of days.',
     beforeTitle: 'Before you write',

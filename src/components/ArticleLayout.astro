@@ -4,7 +4,7 @@ import AuroraBackground from './AuroraBackground.astro';
 import TranslationNotice from './TranslationNotice.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import { defaultLocale, locales, localizedPath, useTranslations, type Locale, type PageKey } from '../i18n';
-import { site } from '../config/site';
+import { withBrand } from '../config/seo';
 
 // The shared shell for anything that is a document rather than a landing page:
 // blog posts, help guides, and the legal texts.
@@ -13,6 +13,10 @@ interface Props {
   active: PageKey;
   title: string;
   description: string;
+  /** <title> headline when it differs from the h1; see src/config/seo.ts. */
+  seoTitle?: string;
+  /** Meta description when it differs from the visible description. */
+  seoDescription?: string;
   /** Rendered under the title. Blog posts use it for the date and reading time. */
   meta?: string;
   /**
@@ -37,6 +41,8 @@ const {
   active,
   title,
   description,
+  seoTitle,
+  seoDescription,
   meta,
   image,
   imageAlt,
@@ -61,8 +67,8 @@ const contentDir = locales[contentLocale].dir;
 <Base
   locale={locale}
   active={active}
-  title={`${title} | ${site.name}`}
-  description={description}
+  title={withBrand(seoTitle ?? title)}
+  description={seoDescription ?? description}
   localeHrefs={localeHrefs}
   availableLocales={availableLocales}
   canonicalPath={canonicalPath}
