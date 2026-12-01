@@ -24,6 +24,7 @@ npm run check:redirects  # CI: compiled redirects drifted from the JSON ledger
 npm run check:slugs      # CI: stale registry, a `slug` frontmatter field, or a URL collision
 npm run check:links      # CI: internal link checker (runs after the build)
 npm run coverage         # local translation-coverage dashboard, opens in the browser
+npm run indexnow         # AFTER a deploy is live: ping Bing/Yandex via IndexNow (docs/indexnow.md)
 ```
 
 `.github/workflows/ci.yml` runs the four `check:*` scripts plus the build on
@@ -127,3 +128,14 @@ What Vidonzo *says it is* matters more than what it does:
    no channel counts, no "thousands of channels", no playlist sourcing tips.
 5. An EULA or "the user is responsible" disclaimer is **not** a shield — don't
    lean on one in copy.
+
+## SEO limits (Bing Webmaster)
+
+- `<title>` ≤ 65 characters. `ArticleLayout` appends ` | Vidonzo` only when it
+  still fits (`src/config/seo.ts`). When an article's `title` (its h1) is longer,
+  give it a `seoTitle` frontmatter field — main keyword first — instead of
+  shortening the h1.
+- Meta description 140–160 characters (ja/ko: 90–120). When `description` is
+  shorter, add `seoDescription`; static pages use the `metaDescription` UI string
+  of their section, not the visible `lead`.
+- After each production deploy run `npm run indexnow` (see `docs/indexnow.md`).

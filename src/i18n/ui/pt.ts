@@ -164,6 +164,7 @@ export const pt = {
   features: {
     title: 'Recursos',
     lead: 'Tudo o que o Vidonzo faz, agrupado pelo que você realmente veio fazer.',
+    metaDescription: 'Recursos do Vidonzo: um player IPTV para playlists Xtream Codes e M3U, com guia de programação, busca global, celular como controle, legendas e sem anúncios.',
     groups: [
       {
         title: 'Trazendo o seu conteúdo',
@@ -233,6 +234,7 @@ export const pt = {
   download: {
     title: 'Baixar',
     lead: 'Instale o Vidonzo pelo canal certo para cada aparelho. Gratuito, sem necessidade de conta.',
+    metaDescription: 'Instale o Vidonzo em celulares e tablets Android, na Android TV e no iPhone e iPad, pelo canal certo para cada aparelho. Gratuito e sem necessidade de conta.',
     recommendedFor: 'Recomendado para o seu aparelho',
     otherPlatforms: 'Todas as plataformas',
     googlePlay: 'Baixar na Google Play',
@@ -261,6 +263,7 @@ export const pt = {
   blog: {
     title: 'Blog',
     lead: 'Guias, notas de versão e bastidores de como o Vidonzo é construído.',
+    metaDescription: 'O blog do Vidonzo: guias práticos de IPTV sobre playlists M3U e Xtream, configuração na TV, buffering e guia EPG, além de notas sobre privacidade e o app.',
     empty: 'Ainda não há artigos neste idioma.',
     allTags: 'Todos os temas',
     taggedWith: 'Marcado com',
@@ -270,6 +273,7 @@ export const pt = {
   help: {
     title: 'Central de ajuda',
     lead: 'Configuração, playlists, instalação na TV e o que fazer quando algo não reproduz.',
+    metaDescription: 'Central de ajuda do Vidonzo: guias passo a passo para adicionar uma playlist, instalar na Android TV, usar o celular como controle e resolver streams.',
     empty: 'Ainda não há guias neste idioma.',
     stillStuck: 'Ainda travado?',
     stillStuckLead: 'Escreva para o suporte e inclua o aparelho, o tipo de playlist e o que você viu.',
@@ -278,6 +282,7 @@ export const pt = {
   support: {
     title: 'Suporte',
     lead: 'Precisa de ajuda com configuração, importação de playlist, login na TV ou recuperação de conta?',
+    metaDescription: 'Fale com o suporte do Vidonzo por e-mail para ajuda com configuração, importação de playlist Xtream ou M3U, login na TV ou recuperação da sua conta.',
     cta: 'support@vidonzo.com',
     responseNote: 'Respondemos na ordem em que as mensagens chegam, normalmente em alguns dias.',
     beforeTitle: 'Antes de escrever',

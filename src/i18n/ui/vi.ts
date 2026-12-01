@@ -164,6 +164,7 @@ export const vi = {
   features: {
     title: "Tính năng",
     lead: "Tất cả những gì Vidonzo làm được, nhóm theo đúng mục đích bạn tìm đến.",
+    metaDescription: "Tính năng Vidonzo: trình phát IPTV cho playlist Xtream Codes và M3U, có lịch phát sóng (EPG), tìm kiếm toàn cục, điện thoại làm remote, phụ đề, không quảng cáo.",
     groups: [
       {
         title: "Đưa nội dung của bạn vào",
@@ -233,6 +234,7 @@ export const vi = {
   download: {
     title: "Tải xuống",
     lead: "Cài đặt Vidonzo từ kênh phù hợp cho mỗi thiết bị. Miễn phí, không cần tài khoản.",
+    metaDescription: "Cài Vidonzo trên điện thoại và máy tính bảng Android, Android TV, iPhone và iPad từ đúng nguồn cho từng thiết bị. Miễn phí, không cần tạo tài khoản.",
     recommendedFor: "Đề xuất cho thiết bị của bạn",
     otherPlatforms: "Tất cả nền tảng",
     googlePlay: "Tải trên Google Play",
@@ -261,6 +263,7 @@ export const vi = {
   blog: {
     title: "Blog",
     lead: "Hướng dẫn, ghi chú phát hành, và những ghi chép về cách Vidonzo được xây dựng.",
+    metaDescription: "Blog Vidonzo: hướng dẫn IPTV thực tế về playlist M3U và Xtream, cài đặt smart TV, xử lý giật lag và EPG, cùng ghi chép về quyền riêng tư và cách làm ứng dụng.",
     empty: "Chưa có bài viết nào bằng ngôn ngữ này.",
     allTags: "Tất cả chủ đề",
     taggedWith: "Gắn thẻ",
@@ -270,6 +273,7 @@ export const vi = {
   help: {
     title: "Trung tâm trợ giúp",
     lead: "Thiết lập, playlist, cài đặt trên TV, và phải làm gì khi có thứ gì đó không chịu phát.",
+    metaDescription: "Trung tâm trợ giúp Vidonzo: hướng dẫn từng bước để thêm playlist, cài trên Android TV, dùng điện thoại làm điều khiển và xử lý luồng không phát được.",
     empty: "Chưa có hướng dẫn nào bằng ngôn ngữ này.",
     stillStuck: "Vẫn còn mắc kẹt?",
     stillStuckLead: "Gửi email cho bộ phận hỗ trợ và kèm theo thiết bị, loại playlist, cùng những gì bạn đã thấy.",
@@ -278,6 +282,7 @@ export const vi = {
   support: {
     title: "Hỗ trợ",
     lead: "Cần trợ giúp về thiết lập, nhập playlist, đăng nhập TV, hay khôi phục tài khoản?",
+    metaDescription: "Liên hệ bộ phận hỗ trợ Vidonzo qua email support@vidonzo.com khi cần giúp thiết lập, nhập playlist Xtream hoặc M3U, đăng nhập trên TV hay khôi phục tài khoản.",
     cta: "support@vidonzo.com",
     responseNote: "Chúng tôi trả lời theo thứ tự tin nhắn đến, thường trong vòng vài ngày.",
     beforeTitle: "Trước khi bạn viết",

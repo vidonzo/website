@@ -165,6 +165,7 @@ export const es: UiStrings = {
   features: {
     title: 'Funciones',
     lead: 'Todo lo que hace Vidonzo, agrupado según a qué has venido realmente.',
+    metaDescription: 'Funciones de Vidonzo: reproductor IPTV para listas Xtream Codes y M3U, con guía de programación, búsqueda global, móvil como mando, subtítulos y sin anuncios.',
     groups: [
       {
         title: 'Traer tu contenido',
@@ -234,6 +235,7 @@ export const es: UiStrings = {
   download: {
     title: 'Descargar',
     lead: 'Instala Vidonzo desde el canal adecuado para cada dispositivo. Gratis y sin necesidad de cuenta.',
+    metaDescription: 'Instala Vidonzo en móviles y tabletas Android, en Android TV y en iPhone y iPad, desde el canal adecuado para cada dispositivo. Gratis y sin crear una cuenta.',
     recommendedFor: 'Recomendado para tu dispositivo',
     otherPlatforms: 'Todas las plataformas',
     googlePlay: 'Disponible en Google Play',
@@ -262,6 +264,7 @@ export const es: UiStrings = {
   blog: {
     title: 'Blog',
     lead: 'Guías, notas de versión y apuntes sobre cómo se construye Vidonzo.',
+    metaDescription: 'El blog de Vidonzo: guías prácticas de IPTV sobre listas M3U y Xtream, configuración en el televisor, buffering y guía EPG, y notas sobre privacidad y la app.',
     empty: 'Todavía no hay artículos en este idioma.',
     allTags: 'Todos los temas',
     taggedWith: 'Tema',
@@ -271,6 +274,7 @@ export const es: UiStrings = {
   help: {
     title: 'Centro de ayuda',
     lead: 'Configuración, listas, instalación en televisor y qué hacer cuando algo no se reproduce.',
+    metaDescription: 'Centro de ayuda de Vidonzo: guías paso a paso para añadir una lista, instalar en Android TV, usar el móvil como mando y resolver streams que no se reproducen.',
     empty: 'Todavía no hay guías en este idioma.',
     stillStuck: '¿Sigues atascado?',
     stillStuckLead: 'Escribe a soporte e indica el dispositivo, el tipo de lista y qué viste.',
@@ -279,6 +283,7 @@ export const es: UiStrings = {
   support: {
     title: 'Soporte',
     lead: '¿Necesitas ayuda con la configuración, la importación de listas, el inicio de sesión en TV o recuperar tu cuenta?',
+    metaDescription: 'Escribe al soporte de Vidonzo por correo si necesitas ayuda con la configuración, la importación de listas Xtream o M3U, el inicio de sesión en TV o tu cuenta.',
     cta: 'support@vidonzo.com',
     responseNote: 'Respondemos por orden de llegada, normalmente en un par de días.',
     beforeTitle: 'Antes de escribir',

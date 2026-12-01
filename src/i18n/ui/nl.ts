@@ -164,6 +164,7 @@ export const nl = {
   features: {
     title: "Functies",
     lead: "Alles wat Vidonzo doet, gegroepeerd rond waarvoor je eigenlijk gekomen bent.",
+    metaDescription: "Functies van Vidonzo: IPTV-speler voor Xtream Codes- en M3U-afspeellijsten, met tv-gids (EPG), zoeken in alles, telefoon als afstandsbediening, zonder reclame.",
     groups: [
       {
         title: "Je content binnenhalen",
@@ -233,6 +234,7 @@ export const nl = {
   download: {
     title: "Downloaden",
     lead: "Installeer Vidonzo via het juiste kanaal voor elk apparaat. Gratis, zonder account.",
+    metaDescription: "Installeer Vidonzo op Android-telefoon en -tablet (Google Play), Android TV (directe APK), iPhone en iPad (App Store). Gratis en zonder account te gebruiken.",
     recommendedFor: "Aanbevolen voor jouw apparaat",
     otherPlatforms: "Alle platforms",
     googlePlay: "Downloaden in Google Play",
@@ -261,6 +263,7 @@ export const nl = {
   blog: {
     title: "Blog",
     lead: "Handleidingen, releasenotities en aantekeningen over hoe Vidonzo is gebouwd.",
+    metaDescription: "De Vidonzo-blog: praktische IPTV-handleidingen over M3U- en Xtream-afspeellijsten, smart-tv instellen, buffering en EPG oplossen, plus privacy en de techniek.",
     empty: "Nog geen artikelen in deze taal.",
     allTags: "Alle onderwerpen",
     taggedWith: "Onderwerp",
@@ -270,6 +273,7 @@ export const nl = {
   help: {
     title: "Helpcentrum",
     lead: "Instellen, afspeellijsten, tv-installaties en wat te doen als er iets niet afspeelt.",
+    metaDescription: "Helpcentrum van Vidonzo: stapsgewijze uitleg over een afspeellijst toevoegen, installeren op Android TV, je telefoon als afstandsbediening en haperende streams.",
     empty: "Nog geen handleidingen in deze taal.",
     stillStuck: "Nog steeds vast?",
     stillStuckLead: "Mail de support en vermeld het apparaat, het type afspeellijst en wat je zag.",
@@ -278,6 +282,7 @@ export const nl = {
   support: {
     title: "Support",
     lead: "Hulp nodig bij het instellen, het importeren van een afspeellijst, tv-login of accountherstel?",
+    metaDescription: "Neem per e-mail contact op met Vidonzo-support voor hulp bij instellen, een Xtream- of M3U-afspeellijst importeren, inloggen op je tv of je account herstellen.",
     cta: "support@vidonzo.com",
     responseNote: "We antwoorden in de volgorde waarin berichten binnenkomen, meestal binnen een paar dagen.",
     beforeTitle: "Voordat je schrijft",

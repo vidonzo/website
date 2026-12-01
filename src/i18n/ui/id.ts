@@ -166,6 +166,7 @@ export const id: UiStrings = {
   features: {
     title: 'Fitur',
     lead: 'Semua yang dilakukan Vidonzo, dikelompokkan menurut tujuan Anda yang sebenarnya.',
+    metaDescription: 'Fitur Vidonzo: pemutar IPTV untuk playlist Xtream Codes dan M3U, dengan panduan TV (EPG), pencarian global, ponsel sebagai remot, takarir, dan tanpa iklan.',
     groups: [
       {
         title: 'Memasukkan konten Anda',
@@ -235,6 +236,7 @@ export const id: UiStrings = {
   download: {
     title: 'Unduh',
     lead: 'Pasang Vidonzo dari saluran yang tepat untuk setiap perangkat. Gratis, tanpa perlu akun.',
+    metaDescription: 'Pasang Vidonzo di ponsel dan tablet Android, Android TV, iPhone, dan iPad dari saluran yang tepat untuk tiap perangkat. Gratis, tanpa perlu membuat akun.',
     recommendedFor: 'Direkomendasikan untuk perangkat Anda',
     otherPlatforms: 'Semua platform',
     googlePlay: 'Dapatkan di Google Play',
@@ -263,6 +265,7 @@ export const id: UiStrings = {
   blog: {
     title: 'Blog',
     lead: 'Panduan, catatan rilis, dan cerita tentang bagaimana Vidonzo dibangun.',
+    metaDescription: 'Blog Vidonzo: panduan IPTV praktis seputar playlist M3U dan Xtream, penyiapan smart TV, buffering, dan EPG, plus catatan privasi dan cara aplikasi dibangun.',
     empty: 'Belum ada artikel dalam bahasa ini.',
     allTags: 'Semua topik',
     taggedWith: 'Berlabel',
@@ -272,6 +275,7 @@ export const id: UiStrings = {
   help: {
     title: 'Pusat bantuan',
     lead: 'Penyiapan, playlist, pemasangan di TV, dan apa yang harus dilakukan saat sesuatu tak mau diputar.',
+    metaDescription: 'Pusat bantuan Vidonzo: panduan langkah demi langkah menambahkan playlist, memasang di Android TV, memakai ponsel sebagai remot, dan siaran yang tak mau diputar.',
     empty: 'Belum ada panduan dalam bahasa ini.',
     stillStuck: 'Masih terkendala?',
     stillStuckLead: 'Kirim email ke dukungan dan sertakan perangkat, jenis playlist, dan apa yang Anda lihat.',
@@ -280,6 +284,7 @@ export const id: UiStrings = {
   support: {
     title: 'Dukungan',
     lead: 'Butuh bantuan untuk penyiapan, impor playlist, login TV, atau pemulihan akun?',
+    metaDescription: 'Hubungi dukungan Vidonzo lewat surel di support@vidonzo.com untuk bantuan penyiapan, impor playlist Xtream atau M3U, login di TV, atau pemulihan akun.',
     cta: 'support@vidonzo.com',
     responseNote: 'Kami menjawab sesuai urutan pesan masuk, biasanya dalam beberapa hari.',
     beforeTitle: 'Sebelum Anda menulis',
