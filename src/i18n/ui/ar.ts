@@ -165,6 +165,7 @@ export const ar: UiStrings = {
   features: {
     title: 'المزايا',
     lead: 'كل ما يفعله Vidonzo، مرتبا حسب ما جئت لأجله فعلا.',
+    metaDescription: 'مزايا Vidonzo: مشغّل IPTV لقوائم Xtream Codes وM3U، مع دليل البرامج (EPG) وبحث شامل وهاتف يعمل جهاز تحكّم، وترجمة ومسارات صوت، ودون إعلانات داخل التطبيق.',
     groups: [
       {
         title: 'إدخال المحتوى',
@@ -234,6 +235,7 @@ export const ar: UiStrings = {
   download: {
     title: 'التنزيل',
     lead: 'ثبّت Vidonzo من القناة المناسبة لكل جهاز. مجانا، دون الحاجة إلى حساب.',
+    metaDescription: 'ثبّت Vidonzo على هواتف أندرويد وأجهزته اللوحية عبر Google Play، وعلى Android TV بملف APK مباشر، وعلى آيفون وآيباد من App Store. مجاني ودون الحاجة إلى حساب.',
     recommendedFor: 'مقترح لجهازك',
     otherPlatforms: 'كل المنصات',
     googlePlay: 'احصل عليه من Google Play',
@@ -262,6 +264,7 @@ export const ar: UiStrings = {
   blog: {
     title: 'المقالات',
     lead: 'أدلة وملاحظات إصدار وكتابات عن طريقة بناء Vidonzo.',
+    metaDescription: 'مدوّنة Vidonzo: أدلة IPTV عملية عن قوائم M3U وXtream، وإعداد التلفزيون الذكي، وحلول التقطّع ودليل البرامج، إضافة إلى ملاحظات عن الخصوصية وطريقة بناء التطبيق.',
     empty: 'لا مقالات بهذه اللغة بعد.',
     allTags: 'كل المواضيع',
     taggedWith: 'الموضوع',
@@ -271,6 +274,7 @@ export const ar: UiStrings = {
   help: {
     title: 'مركز المساعدة',
     lead: 'الإعداد والقوائم والتثبيت على التلفزيون، وماذا تفعل حين لا يعمل التشغيل.',
+    metaDescription: 'مركز مساعدة Vidonzo: أدلة خطوة بخطوة لإضافة قائمة تشغيل، والتثبيت على Android TV، واستخدام هاتفك جهاز تحكّم للتلفزيون، ومعرفة ما تفعله حين لا يعمل البثّ.',
     empty: 'لا أدلة بهذه اللغة بعد.',
     stillStuck: 'ما زلت متعثرا؟',
     stillStuckLead: 'راسل الدعم واذكر الجهاز ونوع القائمة وما رأيته.',
@@ -279,6 +283,7 @@ export const ar: UiStrings = {
   support: {
     title: 'الدعم',
     lead: 'تحتاج مساعدة في الإعداد أو استيراد القوائم أو تسجيل الدخول على التلفزيون أو استرداد الحساب؟',
+    metaDescription: 'تواصل مع دعم Vidonzo عبر البريد support@vidonzo.com للمساعدة في الإعداد، أو استيراد قائمة Xtream أو M3U، أو تسجيل الدخول على التلفزيون، أو استرداد حسابك.',
     cta: 'support@vidonzo.com',
     responseNote: 'نجيب بترتيب وصول الرسائل، عادة خلال يومين.',
     beforeTitle: 'قبل أن تكتب',
