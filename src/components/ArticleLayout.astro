@@ -94,12 +94,12 @@ const contentDir = locales[contentLocale].dir;
         <h1 lang={contentLocale} dir={contentDir}>{title}</h1>
         {meta && <p class="meta">{meta}</p>}
         {
-          /* Decorative: the headline it would otherwise repeat is the h1 right
-             above it, so it takes an empty alt rather than a second reading of
-             the same sentence. */
+          /* The featured image is the headline set over brand art. Search
+             engines flag an empty alt, so it carries the localized description
+             of the art (heroImageAlt), falling back to the headline. */
           image && (
             <span class="hero">
-              <img src={image.cover} alt="" width="1200" height="630" decoding="async" />
+              <img src={image.cover} alt={imageAlt ?? title} lang={contentLocale} width="1200" height="630" decoding="async" />
             </span>
           )
         }
