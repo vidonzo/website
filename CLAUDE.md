@@ -34,9 +34,8 @@ are **committed**. Never hand-edit one: change the source and re-run its
 `build:`/`sync:` script, or CI fails on the drift.
 
 The featured images are the exception: `public/og/blog/` is git-ignored and
-rebuilt from scratch by `npm run build`, so nothing to commit and no drift
-check. Their inputs — the article title and `heroImageAlt` — are what live in
-git.
+rebuilt by `npm run build`, so nothing to commit and no drift check. Their
+text input — the article title — is what lives in git.
 
 ## Architecture
 
