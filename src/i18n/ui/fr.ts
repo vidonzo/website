@@ -165,6 +165,7 @@ export const fr: UiStrings = {
   features: {
     title: 'Fonctions',
     lead: 'Tout ce que fait Vidonzo, regroupé selon ce pour quoi vous êtes réellement venu.',
+    metaDescription: 'Fonctionnalités de Vidonzo : lecteur IPTV pour playlists Xtream Codes et M3U, avec guide TV (EPG), recherche globale, téléphone en télécommande et sans pub.',
     groups: [
       {
         title: 'Faire entrer vos contenus',
@@ -234,6 +235,7 @@ export const fr: UiStrings = {
   download: {
     title: 'Télécharger',
     lead: 'Installez Vidonzo depuis le canal adapté à chaque appareil. Gratuit, sans compte requis.',
+    metaDescription: 'Installez Vidonzo sur téléphone et tablette Android (Google Play), Android TV (APK direct), iPhone et iPad (App Store). Gratuit, sans compte requis.',
     recommendedFor: 'Recommandé pour votre appareil',
     otherPlatforms: 'Toutes les plateformes',
     googlePlay: 'Disponible sur Google Play',
@@ -262,6 +264,7 @@ export const fr: UiStrings = {
   blog: {
     title: 'Blog',
     lead: 'Guides, notes de version et coulisses du développement de Vidonzo.',
+    metaDescription: 'Le blog Vidonzo : guides IPTV pratiques sur les playlists M3U et Xtream, la configuration des Smart TV, la mise en mémoire tampon, l’EPG et la vie privée.',
     empty: 'Aucun article dans cette langue pour l’instant.',
     allTags: 'Tous les sujets',
     taggedWith: 'Sujet',
@@ -271,6 +274,7 @@ export const fr: UiStrings = {
   help: {
     title: 'Centre d’aide',
     lead: 'Configuration, playlists, installation sur téléviseur, et quoi faire quand rien ne se lance.',
+    metaDescription: 'Centre d’aide Vidonzo : guides pas à pas pour ajouter une playlist, installer l’app sur Android TV, piloter la TV depuis votre téléphone et dépanner un flux.',
     empty: 'Aucun guide dans cette langue pour l’instant.',
     stillStuck: 'Toujours bloqué ?',
     stillStuckLead: 'Écrivez au support en précisant l’appareil, le type de playlist et ce que vous avez vu.',
@@ -279,6 +283,7 @@ export const fr: UiStrings = {
   support: {
     title: 'Support',
     lead: 'Besoin d’aide pour la configuration, l’import de playlist, la connexion TV ou la récupération de compte ?',
+    metaDescription: 'Contactez le support Vidonzo par e-mail pour la configuration, l’import d’une playlist Xtream ou M3U, la connexion sur votre TV ou la récupération de compte.',
     cta: 'support@vidonzo.com',
     responseNote: 'Nous répondons dans l’ordre d’arrivée, généralement sous quelques jours.',
     beforeTitle: 'Avant d’écrire',

@@ -166,6 +166,7 @@ export const de: UiStrings = {
   features: {
     title: 'Funktionen',
     lead: 'Alles, was Vidonzo kann, gruppiert nach dem, weswegen du wirklich gekommen bist.',
+    metaDescription: 'Vidonzo-Funktionen: IPTV-Player für Xtream Codes und M3U-Playlists, mit TV-Guide (EPG), globaler Suche, Handy als Fernbedienung, Untertiteln und ohne Werbung.',
     groups: [
       {
         title: 'Inhalte hereinholen',
@@ -235,6 +236,7 @@ export const de: UiStrings = {
   download: {
     title: 'Download',
     lead: 'Installiere Vidonzo über den passenden Kanal für jedes Gerät. Kostenlos, ohne Konto.',
+    metaDescription: 'Installiere Vidonzo auf Android-Handy und -Tablet (Google Play), Android TV (direkte APK), iPhone und iPad (App Store). Kostenlos und ganz ohne Konto nutzbar.',
     recommendedFor: 'Empfohlen für dein Gerät',
     otherPlatforms: 'Alle Plattformen',
     googlePlay: 'Bei Google Play laden',
@@ -263,6 +265,7 @@ export const de: UiStrings = {
   blog: {
     title: 'Blog',
     lead: 'Anleitungen, Release Notes und Notizen dazu, wie Vidonzo gebaut ist.',
+    metaDescription: 'Der Vidonzo-Blog: praktische IPTV-Anleitungen zu M3U- und Xtream-Playlists, Smart-TV-Einrichtung, Puffern und EPG-Fehlern sowie zu Datenschutz und App-Technik.',
     empty: 'Noch keine Artikel in dieser Sprache.',
     allTags: 'Alle Themen',
     taggedWith: 'Thema',
@@ -272,6 +275,7 @@ export const de: UiStrings = {
   help: {
     title: 'Hilfe-Center',
     lead: 'Einrichtung, Playlists, TV-Installation und was zu tun ist, wenn etwas partout nicht abspielt.',
+    metaDescription: 'Vidonzo-Hilfe-Center: Anleitungen zum Hinzufügen einer Playlist, zur Installation auf Android TV, zum Handy als Fernbedienung und für Streams, die nicht laufen.',
     empty: 'Noch keine Anleitungen in dieser Sprache.',
     stillStuck: 'Immer noch nicht weiter?',
     stillStuckLead: 'Schreib dem Support und nenne das Gerät, die Playlist-Art und was du gesehen hast.',
@@ -280,6 +284,7 @@ export const de: UiStrings = {
   support: {
     title: 'Support',
     lead: 'Brauchst du Hilfe bei Einrichtung, Playlist-Import, TV-Login oder Konto-Wiederherstellung?',
+    metaDescription: 'Vidonzo-Support per E-Mail: Hilfe bei Einrichtung, Import einer Xtream- oder M3U-Playlist, Anmeldung am Fernseher oder Wiederherstellung deines Kontos.',
     cta: 'support@vidonzo.com',
     responseNote: 'Wir antworten in der Reihenfolge des Eingangs, meist innerhalb weniger Tage.',
     beforeTitle: 'Bevor du schreibst',

@@ -164,6 +164,7 @@ export const hi = {
   features: {
     title: "फ़ीचर्स",
     lead: "Vidonzo जो कुछ करता है, वह सब उसी हिसाब से बाँटा गया है जिसके लिए आप असल में आए हैं।",
+    metaDescription: "Vidonzo की खूबियाँ: Xtream Codes और M3U प्लेलिस्ट के लिए IPTV प्लेयर, टीवी गाइड (EPG), ग्लोबल सर्च, फ़ोन से टीवी रिमोट, सबटाइटल, और ऐप में कोई विज्ञापन नहीं।",
     groups: [
       {
         title: "अपना कॉन्टेंट अंदर लाना",
@@ -233,6 +234,7 @@ export const hi = {
   download: {
     title: "डाउनलोड",
     lead: "हर डिवाइस के लिए सही चैनल से Vidonzo इंस्टॉल करें। मुफ़्त, बिना किसी अकाउंट के।",
+    metaDescription: "Vidonzo को Android फ़ोन और टैबलेट (Google Play), Android TV (सीधी APK), iPhone और iPad (App Store) पर इंस्टॉल करें। मुफ़्त, और कोई अकाउंट ज़रूरी नहीं।",
     recommendedFor: "आपके डिवाइस के लिए सुझाया गया",
     otherPlatforms: "सभी प्लेटफ़ॉर्म",
     googlePlay: "Google Play पर पाएँ",
@@ -261,6 +263,7 @@ export const hi = {
   blog: {
     title: "ब्लॉग",
     lead: "गाइड, रिलीज़ नोट्स, और Vidonzo कैसे बना है इस पर नोट्स।",
+    metaDescription: "Vidonzo ब्लॉग: M3U और Xtream प्लेलिस्ट, स्मार्ट टीवी सेटअप, बफ़रिंग और EPG की दिक्कतों पर काम की IPTV गाइड, साथ में प्राइवेसी और ऐप के बनने पर नोट्स।",
     empty: "इस भाषा में अभी कोई लेख नहीं है।",
     allTags: "सभी विषय",
     taggedWith: "टैग",
@@ -270,6 +273,7 @@ export const hi = {
   help: {
     title: "मदद केंद्र",
     lead: "सेटअप, प्लेलिस्ट, टीवी इंस्टॉल, और जब कुछ न चले तो क्या करें।",
+    metaDescription: "Vidonzo मदद केंद्र: प्लेलिस्ट जोड़ने, Android TV पर इंस्टॉल करने, फ़ोन को रिमोट बनाने और न चलने वाली स्ट्रीम ठीक करने की आसान, कदम-दर-कदम गाइड।",
     empty: "इस भाषा में अभी कोई गाइड नहीं है।",
     stillStuck: "अब भी अटके हैं?",
     stillStuckLead: "सपोर्ट को ईमेल करें और डिवाइस, प्लेलिस्ट का प्रकार, और आपने जो देखा वह शामिल करें।",
@@ -278,6 +282,7 @@ export const hi = {
   support: {
     title: "सपोर्ट",
     lead: "सेटअप, प्लेलिस्ट इम्पोर्ट, टीवी लॉगिन, या अकाउंट रिकवरी में मदद चाहिए?",
+    metaDescription: "सेटअप, Xtream या M3U प्लेलिस्ट इम्पोर्ट, टीवी पर साइन-इन या अकाउंट रिकवरी में मदद चाहिए? Vidonzo सपोर्ट से support@vidonzo.com पर ईमेल करें।",
     cta: "support@vidonzo.com",
     responseNote: "हम संदेशों का जवाब उनके आने के क्रम में देते हैं, आमतौर पर कुछ ही दिनों में।",
     beforeTitle: "लिखने से पहले",

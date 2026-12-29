@@ -164,6 +164,7 @@ export const ja = {
   features: {
     title: '機能',
     lead: 'Vidonzoができることのすべてを、あなたが本当にやりたいことごとにまとめました。',
+    metaDescription: 'Vidonzoの機能：Xtream CodesとM3Uのプレイリストに対応したIPTVプレイヤー。番組表（EPG）、全体検索、スマホをリモコンに、字幕と音声トラックの切り替え、アプリ内広告なし。',
     groups: [
       {
         title: 'コンテンツを取り込む',
@@ -233,6 +234,7 @@ export const ja = {
   download: {
     title: 'ダウンロード',
     lead: 'それぞれのデバイスに適したチャネルからVidonzoをインストール。無料で、アカウントは不要です。',
+    metaDescription: 'VidonzoをAndroidのスマートフォンとタブレット、Android TV、iPhoneとiPadにインストール。Google Play、APK、App Storeから端末に合った方法で入れられ、無料でアカウントも不要です。',
     recommendedFor: 'お使いのデバイスにおすすめ',
     otherPlatforms: 'すべてのプラットフォーム',
     googlePlay: 'Google Playで手に入れよう',
@@ -261,6 +263,7 @@ export const ja = {
   blog: {
     title: 'ブログ',
     lead: 'ガイド、リリースノート、そしてVidonzoの作り方についてのメモ。',
+    metaDescription: 'Vidonzoブログ：M3UとXtreamのプレイリスト、スマートテレビでの設定、止まる映像や番組表（EPG）の直し方など、IPTVの実用ガイドと、プライバシーやアプリの作り方についてのメモ。',
     empty: 'この言語の記事はまだありません。',
     allTags: 'すべてのトピック',
     taggedWith: 'タグ',
@@ -270,6 +273,7 @@ export const ja = {
   help: {
     title: 'ヘルプセンター',
     lead: 'セットアップ、プレイリスト、TVへのインストール、そして再生できないときの対処法。',
+    metaDescription: 'Vidonzoヘルプセンター：プレイリストの追加、Android TVへのインストール、スマートフォンをリモコンにする方法、配信が再生されないときの対処を、手順を追って案内します。',
     empty: 'この言語のガイドはまだありません。',
     stillStuck: 'それでも解決しませんか？',
     stillStuckLead: 'サポートにメールで、デバイス、プレイリストの種類、表示された内容を添えてお知らせください。',
@@ -278,6 +282,7 @@ export const ja = {
   support: {
     title: 'サポート',
     lead: 'セットアップ、プレイリストのインポート、TVログイン、アカウント復旧でお困りですか？',
+    metaDescription: 'Vidonzoサポートへのお問い合わせ：初期設定、XtreamやM3Uのプレイリストの取り込み、テレビでのサインイン、アカウントの復旧について、support@vidonzo.comへメールでご相談ください。',
     cta: 'support@vidonzo.com',
     responseNote: 'メッセージは届いた順にお答えしており、通常は数日以内に返信します。',
     beforeTitle: 'お問い合わせの前に',

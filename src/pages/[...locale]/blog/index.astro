@@ -26,7 +26,7 @@ const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
   locale={locale}
   active="blog"
   title={`${t.blog.title} | ${site.name}`}
-  description={t.blog.lead}
+  description={t.blog.metaDescription}
 >
   <section class="page-head">
     <AuroraBackground subtle />
@@ -53,6 +53,7 @@ const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
                 meta={`${dateFormat.format(post.entry.data.publishedAt)} · ${readingTime(post.entry.body ?? '')} ${t.common.minRead}`}
                 tags={post.entry.data.tags}
                 image={featuredImage(post.isFallback ? defaultLocale : locale, post.key, post.entry.data.heroImage)}
+                imageAlt={post.entry.data.heroImageAlt}
                 delay={index % 3}
                 contentLang={post.isFallback ? defaultLocale : undefined}
                 contentDir={post.isFallback ? locales[defaultLocale].dir : undefined}

@@ -164,6 +164,7 @@ export const ko = {
   features: {
     title: '기능',
     lead: 'Vidonzo가 하는 모든 것을, 당신이 실제로 하러 온 일에 따라 묶었습니다.',
+    metaDescription: 'Vidonzo 기능: Xtream Codes와 M3U 재생목록을 위한 IPTV 플레이어. 편성표(EPG), 통합 검색, 휴대폰 리모컨, 자막과 오디오 트랙 전환, 앱 내 광고 없음까지 갖췄습니다.',
     groups: [
       {
         title: '콘텐츠 불러오기',
@@ -233,6 +234,7 @@ export const ko = {
   download: {
     title: '다운로드',
     lead: '각 기기에 맞는 경로로 Vidonzo를 설치하세요. 무료이며 계정이 필요 없습니다.',
+    metaDescription: 'Android 휴대폰과 태블릿, Android TV, iPhone과 iPad에 Vidonzo를 설치하세요. Google Play, APK, App Store 중 기기에 맞는 경로로, 무료이며 계정이 필요 없습니다.',
     recommendedFor: '당신의 기기에 추천',
     otherPlatforms: '모든 플랫폼',
     googlePlay: 'Google Play에서 받기',
@@ -261,6 +263,7 @@ export const ko = {
   blog: {
     title: '블로그',
     lead: '가이드, 릴리스 노트, 그리고 Vidonzo가 어떻게 만들어지는지에 대한 이야기.',
+    metaDescription: 'Vidonzo 블로그: M3U와 Xtream 재생목록, 스마트 TV 설정, 버퍼링과 편성표 문제 해결 등 실용적인 IPTV 가이드와 개인정보 보호, 앱 개발 이야기를 전합니다.',
     empty: '아직 이 언어로 된 글이 없습니다.',
     allTags: '모든 주제',
     taggedWith: '주제',
@@ -270,6 +273,7 @@ export const ko = {
   help: {
     title: '도움말 센터',
     lead: '설정, 재생목록, TV 설치, 그리고 무언가 재생되지 않을 때 할 일.',
+    metaDescription: 'Vidonzo 도움말 센터: 재생목록 추가, Android TV 설치, 휴대폰을 리모컨으로 쓰기, 스트림이 재생되지 않을 때의 해결 방법을 단계별로 차근차근 안내합니다.',
     empty: '아직 이 언어로 된 가이드가 없습니다.',
     stillStuck: '여전히 막히셨나요?',
     stillStuckLead: '지원팀에 이메일을 보내며 기기, 재생목록 종류, 그리고 본 내용을 함께 알려주세요.',
@@ -278,6 +282,7 @@ export const ko = {
   support: {
     title: '지원',
     lead: '설정, 재생목록 가져오기, TV 로그인, 또는 계정 복구에 도움이 필요하신가요?',
+    metaDescription: 'Vidonzo 고객 지원: 초기 설정, Xtream 또는 M3U 재생목록 가져오기, TV 로그인, 계정 복구에 대해 support@vidonzo.com으로 이메일을 보내 주시면 도와드립니다.',
     cta: 'support@vidonzo.com',
     responseNote: '메시지가 도착한 순서대로 답변하며, 보통 며칠 이내입니다.',
     beforeTitle: '문의하기 전에',

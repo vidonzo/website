@@ -165,6 +165,7 @@ export const tr: UiStrings = {
   features: {
     title: 'Özellikler',
     lead: 'Vidonzo’nun yaptığı her şey, aslında ne için geldiğinize göre gruplandı.',
+    metaDescription: 'Vidonzo özellikleri: Xtream Codes ve M3U listeleri için IPTV oynatıcı; TV rehberi (EPG), genel arama, telefonla kumanda, altyazı ve uygulama içi reklam yok.',
     groups: [
       {
         title: 'İçeriğinizi getirmek',
@@ -234,6 +235,7 @@ export const tr: UiStrings = {
   download: {
     title: 'İndir',
     lead: 'Vidonzo’yu her cihaz için doğru kanaldan kurun. Ücretsiz, hesap gerekmez.',
+    metaDescription: 'Vidonzo’yu Android telefon ve tabletlere Google Play’den, Android TV’ye doğrudan APK ile, iPhone ve iPad’e App Store’dan kurun. Ücretsiz, hesap gerekmez.',
     recommendedFor: 'Cihazınız için önerilen',
     otherPlatforms: 'Tüm platformlar',
     googlePlay: 'Google Play’den alın',
@@ -262,6 +264,7 @@ export const tr: UiStrings = {
   blog: {
     title: 'Blog',
     lead: 'Rehberler, sürüm notları ve Vidonzo’nun nasıl geliştirildiğine dair yazılar.',
+    metaDescription: 'Vidonzo blogu: M3U ve Xtream listeleri, akıllı TV kurulumu, donma ve EPG sorunları için IPTV rehberleri; ayrıca gizlilik ve uygulamanın yapımına dair notlar.',
     empty: 'Bu dilde henüz yazı yok.',
     allTags: 'Tüm konular',
     taggedWith: 'Konu',
@@ -271,6 +274,7 @@ export const tr: UiStrings = {
   help: {
     title: 'Yardım merkezi',
     lead: 'Kurulum, listeler, televizyona yükleme ve bir şey oynamadığında ne yapılacağı.',
+    metaDescription: 'Vidonzo yardım merkezi: liste ekleme, Android TV’ye kurulum, telefonu kumanda olarak kullanma ve oynamayan yayınları düzeltme için adım adım rehberler.',
     empty: 'Bu dilde henüz rehber yok.',
     stillStuck: 'Hâlâ takıldınız mı?',
     stillStuckLead: 'Desteğe yazın; cihazı, liste türünü ve gördüğünüz şeyi ekleyin.',
@@ -279,6 +283,7 @@ export const tr: UiStrings = {
   support: {
     title: 'Destek',
     lead: 'Kurulum, liste içe aktarma, TV girişi veya hesap kurtarma konusunda yardım mı gerekiyor?',
+    metaDescription: 'Kurulum, Xtream veya M3U listesi içe aktarma, TV’de giriş ya da hesap kurtarma için Vidonzo destek ekibine support@vidonzo.com adresinden e-postayla ulaşın.',
     cta: 'support@vidonzo.com',
     responseNote: 'Mesajlara geliş sırasına göre, genelde birkaç gün içinde yanıt veriyoruz.',
     beforeTitle: 'Yazmadan önce',

@@ -11,6 +11,8 @@ interface Props {
   delay?: number;
   /** Featured image for this article in the reader's language. */
   image?: { social: string; cover: string };
+  /** Localized description of {@link image}; falls back to the title. */
+  imageAlt?: string;
   /** Language of the title and description, when it is not the page's. */
   contentLang?: string;
   contentDir?: 'ltr' | 'rtl';
@@ -24,6 +26,7 @@ const {
   tags = [],
   delay = 0,
   image,
+  imageAlt,
   contentLang,
   contentDir,
 } = Astro.props;
@@ -34,7 +37,7 @@ const {
     {
       image && (
         <span class="thumb">
-          <img src={image.cover} alt="" width="1200" height="630" loading="lazy" decoding="async" />
+          <img src={image.cover} alt={imageAlt ?? title} lang={contentLang} width="1200" height="630" loading="lazy" decoding="async" />
         </span>
       )
     }

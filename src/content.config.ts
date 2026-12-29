@@ -10,6 +10,17 @@ import { glob } from 'astro/loaders';
 const common = {
   title: z.string(),
   description: z.string(),
+  /**
+   * Optional <title> headline when `title` (the on-page h1) is too long for a
+   * search result. Keep it ≤ 65 characters, main keyword first. The brand suffix
+   * is appended automatically only when it still fits (src/config/seo.ts).
+   */
+  seoTitle: z.string().optional(),
+  /**
+   * Optional meta description (140–160 characters) when `description` — which
+   * is also shown on cards and under the h1 — is too short for a search snippet.
+   */
+  seoDescription: z.string().optional(),
   /** Set once, when the English original is published. */
   publishedAt: z.coerce.date(),
   updatedAt: z.coerce.date().optional(),
